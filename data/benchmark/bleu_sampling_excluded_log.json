@@ -1,0 +1,758 @@
+{
+  "total_pool_sentences": 1327,
+  "sampled_count": 150,
+  "valid_1to1_aligned_count": 0,
+  "excluded_count": 150,
+  "excluded_details": [
+    {
+      "id": "art50_sent30",
+      "source_th": "การปรับระบบสาธารณูปโภคให้มีความหลากหลายมากขึ้น ปรับพื้นที่",
+      "reason": "Chunk #4 asymmetry: 7 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art10_sent1",
+      "source_th": "เกษตรฯ",
+      "reason": "Chunk #1 asymmetry: 9 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art2_sent19",
+      "source_th": "ผู้อำนวยการสำนักช่าง เทศบาลนครเชียงใหม่ ได้มีการระดมทีมงานเทศบาลนครเชียงใหม่ ผู้เชี่ยวชาญ และนักวิชาการ ร่วมตั้งวอร์รูม (WAR ROOM) ริมสะพานนวรัตน์ กลางเมืองเชียงใหม่ เพื่อมอนิเตอร์ระดับน้ำ",
+      "reason": "Chunk #3 asymmetry: 10 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art18_sent24",
+      "source_th": "ระบบนิเวศเสื่อมโทรม ทำให้เกิดภาวะ water banking คือความต้องการใช้น้ำเกินกว่าทรัพยากรที่มี ซึ่งส่งผลกระทบต่อเศรษฐกิจ คุณภาพชีวิต และความมั่นคงของเมืองโดยตรง 2.",
+      "reason": "Chunk #3 asymmetry: 9 Thai fragments collapsed into 5 English sentences"
+    },
+    {
+      "id": "art16_sent17",
+      "source_th": "โดยในช่วงบ่ายของวันเดียวกันได้มีการจัดส่งรถแบ็คโฮเพิ่มเติมไปยังบริเวณชุมชนเทพประทานและเกาะสวรรค์เพื่อเร่งดำเนินการให้ครอบคลุม ทางด้าน",
+      "reason": "Chunk #2 asymmetry: 10 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art15_sent87",
+      "source_th": "แต่วันนี้กระบวนการ",
+      "reason": "Chunk #7 asymmetry: 19 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art11_sent18",
+      "source_th": "ชี้แจงว่ารวมอยู่ในเงินเยียวยาครัวเรือนละ 9,000 บาทแล้ว",
+      "reason": "Chunk #2 asymmetry: 11 Thai fragments collapsed into 1 English sentences"
+    },
+    {
+      "id": "art8_sent15",
+      "source_th": "โดยเฉพาะพื้นที่ลาดเชิงเขาใกล้ทางน้ำไหลผ่านและพื้นที่ลุ่มไว้ด้วย อนึ่ง พายุไต้ฝุ่น บาหวี่ (BAVI) บริเวณมหาสมุทรแปซิฟิก",
+      "reason": "Chunk #2 asymmetry: 8 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art40_sent16",
+      "source_th": "มีจำนวนโอนสำเร็จสูงสุด 243,770 ครัวเรือน ขณะที่มีเอกสารถูกตีกลับ 872 ราย และอยู่ระหว่างตรวจสอบอีก 8,947 ครัวเรือน ด้านการป้องกันและแก้ไขปัญหาระยะยาว",
+      "reason": "Chunk #3 asymmetry: 6 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art7_sent2",
+      "source_th": "และการช่วยเหลือภาคเอกชนที่ประสบปัญหาจากน้ำท่วมจนหมดเนื้อหมดตัวก็ยังไม่มี",
+      "reason": "Chunk #1 asymmetry: 10 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art46_sent4",
+      "source_th": "มีสถานการณ์ในพื้นที่ 2 อำเภอ ได้แก่ กันตัง และเมืองฯ 19 ตำบล 132 หมู่บ้าน ประชาชนได้รับผลกระทบ 3,274 ครัวเรือน ระดับน้ำลดลง จ.สงขลา",
+      "reason": "Chunk #1 asymmetry: 5 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art31_sent7",
+      "source_th": "หรือแม้แต่ความช่วยเหลือทั้งเครื่องอุปโภค บริโภค ขณะที่ระบบสาธารณูปโภค",
+      "reason": "Chunk #1 asymmetry: 10 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art2_sent33",
+      "source_th": "สัญจรผ่านได้จำนวน 9 สายทาง และสัญจรผ่านไม่ได้ จำนวน 12 สายทาง ดังนี้ ทั้งนี้ ทช. ได้เร่งช่วยเหลืออำนวยความสะดวกให้กับประชาชนผู้ใช้ทางอย่างต่อเนื่อง พร้อมเฝ้าระวังสถานการณ์จนกว่าจะคลี่คลาย โดยขอให้ประชาชนผู้ใช้ทางโปรดใช้ความระมัดระวังในการเดินทาง",
+      "reason": "Chunk #4 asymmetry: 9 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art2_sent29",
+      "source_th": "เปิดเผยว่า เนื่องจากขณะนี้ฝนตกหนักอย่างต่อเนื่อง",
+      "reason": "Chunk #4 asymmetry: 9 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art7_sent15",
+      "source_th": "นี้เหลือเวลา 2 เดือนจะถึงหน้ามรสุมซึ่งประชาชนหาดใหญ่นั่ง-นอนหวาดผวา",
+      "reason": "Chunk #2 asymmetry: 8 Thai fragments collapsed into 1 English sentences"
+    },
+    {
+      "id": "art15_sent77",
+      "source_th": "ต้องคำนวณก่อนเสนอสำนักงบประมาณ ผมจึงอยากฝากยังผู้บริหาร กทม.ว่า โครงการนี้เกิดการคำนวนราคาผิดพลาด",
+      "reason": "Chunk #7 asymmetry: 19 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art15_sent106",
+      "source_th": "หรือหน้างานไม่ตรงกับแบบ ?",
+      "reason": "Chunk #9 asymmetry: 9 Thai fragments collapsed into 4 English sentences"
+    },
+    {
+      "id": "art39_sent23",
+      "source_th": "ผู้อำนวยการสำนักงานเขตพื้นที่การศึกษามัธยมศึกษาสงขลา สตูล (ผอ.สพม.สงขลา สตูล) กล่าวว่า จากสถานการณ์น้ำท่วมที่ผ่านมา",
+      "reason": "Chunk #4 asymmetry: 9 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art47_sent4",
+      "source_th": "หลังจาก เปิ้ล นาคร ศิลาชัย ลงพื้นที่หาดใหญ่",
+      "reason": "Chunk #1 asymmetry: 15 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art2_sent22",
+      "source_th": "นอกจากนี้ สำนักงานป้องกันบรรเทาสาธารณภัย (ปภ.) จังหวัดเชียงใหม่",
+      "reason": "Chunk #3 asymmetry: 10 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art42_sent6",
+      "source_th": "รวมทั้งสิ้น 1,556,880 ครัวเรือน เป็นเงินกว่า 14,011,920,000 บาท โดยจ.สงขลามีผู้ได้รับการช่วยเหลือมากที่สุด จำนวน 531,515 ครัวเรือน (เฉพาะอำเภอหาดใหญ่ 185,650 ครัวเรือน) รองลงมา ได้แก่ จ.นครศรีธรรมราช 428,807 ครัวเรือน จ.พัทลุง 183,696 ครัวเรือน จ.ปัตตานี 176,985 ครัวเรือน จ.ยะลา 78,445 ครัวเรือน จ.นราธิวาส 74,642 ครัวเรือน จ.สตูล 58,683 ครัวเรือน จ.ตรัง 16,147 ครัวเรือน และจ.สุราษฎร์ธานี 7,960 ครัวเรือน",
+      "reason": "Chunk #2 asymmetry: 3 Thai fragments collapsed into 1 English sentences"
+    },
+    {
+      "id": "art15_sent37",
+      "source_th": "ของบฯ ได้ไปแล้ว",
+      "reason": "Chunk #4 asymmetry: 19 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art31_sent2",
+      "source_th": "บรรเทาความเดือดร้อนน้ำท่วม",
+      "reason": "Chunk #1 asymmetry: 10 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art15_sent81",
+      "source_th": "สิ่งสำคัญคือ นอกเหนือจากราคากลางแล้ว",
+      "reason": "Chunk #7 asymmetry: 19 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art34_sent10",
+      "source_th": "ขณะเดียวกันที่หาดทรายดำ",
+      "reason": "Chunk #1 asymmetry: 11 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art46_sent1",
+      "source_th": "เมื่อวันที่ 12 ธันวาคม นายธีรพัฒน์ คัชมาตย์ อธิบดีกรมป้องกันและบรรเทาสาธารณภัย (ปภ.) เปิดเผยว่า จากการติดตามสถานการณ์น้ำท่วมในพื้นที่ภาคใต้",
+      "reason": "Chunk #1 asymmetry: 5 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art18_sent30",
+      "source_th": "ความจำเป็นในการบูรณาการ ซึ่งต้องเปลี่ยนจากการมองเป็น โครงการเดี่ยว ไปสู่การมองเป็น ระบบ ที่มีการทำงานร่วมกัน 3.",
+      "reason": "Chunk #4 asymmetry: 7 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art1_sent14",
+      "source_th": "เพิ่มพื้นที่ชลประทานกว่า 15,450 ไร่ สร้างความมั่นคงด้านน้ำในอนาคต",
+      "reason": "Chunk #5 asymmetry: 7 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art13_sent1",
+      "source_th": "เมื่อวันที่ 20 พฤษภาคม ผู้สื่อข่าวรายงานว่า ความคืบหน้ากรณีเกิดอุทกภัยจากฝนตกหนักต่อเนื่องในเขตพื้นที่อำเภอเมืองเพชรบูรณ์",
+      "reason": "Chunk #1 asymmetry: 4 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art31_sent8",
+      "source_th": "ปัจจุบันสามารถผลิตและส่งจ่ายน้ำประปาให้บริการประชาชนได้แล้ว 100% ส่วนการไฟฟ้าส่วนภูมิภาค",
+      "reason": "Chunk #1 asymmetry: 10 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art21_sent21",
+      "source_th": "การฟื้นฟูปัจจุบันยังไม่แล้วเสร็จ",
+      "reason": "Chunk #5 asymmetry: 9 Thai fragments collapsed into 4 English sentences"
+    },
+    {
+      "id": "art12_sent29",
+      "source_th": "ส่งผลให้ประชาชนได้รับความเดือดร้อนเป็นวงกว้าง",
+      "reason": "Chunk #3 asymmetry: 5 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art15_sent70",
+      "source_th": "เพื่อแก้ไขปัญหาน้ำท่วม",
+      "reason": "Chunk #6 asymmetry: 16 Thai fragments collapsed into 7 English sentences"
+    },
+    {
+      "id": "art21_sent14",
+      "source_th": "จำเป็นต้องวางแผนระบบการระบายน้ำที่มีประสิทธิภาพและสู่ทะเลอย่างรวดเร็ว",
+      "reason": "Chunk #4 asymmetry: 7 Thai fragments collapsed into 4 English sentences"
+    },
+    {
+      "id": "art7_sent13",
+      "source_th": "จึงได้ขอรัฐบาลหาเงินกู้ดอกเบี้ยต่ำโดยปราศจากเรียกเก็บดอกเบี้ยในปีแรก ให้นักธุรกิจรายใหญ่รายละ 40 ล้านบาทกู้ ซึ่งได้ทำหนังสือเสนอรัฐบาลไปแล้วเมื่อประมาณ 6-7 เดือน",
+      "reason": "Chunk #2 asymmetry: 8 Thai fragments collapsed into 1 English sentences"
+    },
+    {
+      "id": "art26_sent1",
+      "source_th": "กทม.เตือน!",
+      "reason": "Chunk #1 asymmetry: 10 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art8_sent4",
+      "source_th": "และอ่าวไทยจะมีกำลังแรง ส่งผลให้คลื่นลมบริเวณทะเลอันดามันตอนบนมีกำลังแรง",
+      "reason": "Chunk #1 asymmetry: 9 Thai fragments collapsed into 1 English sentences"
+    },
+    {
+      "id": "art23_sent8",
+      "source_th": "เนื่องจากโอนเงินไม่ผ่าน",
+      "reason": "Chunk #1 asymmetry: 9 Thai fragments collapsed into 1 English sentences"
+    },
+    {
+      "id": "art21_sent29",
+      "source_th": "ดังนั้น แผนการลำเลียงน้ำจึงต้องเกิดขึ้น",
+      "reason": "Chunk #6 asymmetry: 10 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art47_sent8",
+      "source_th": "เนื่องจากเจ็ตสกีน้ำเข้า ติดอยู่บนหลังคาบ้านหลังหนึ่ง",
+      "reason": "Chunk #1 asymmetry: 15 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art18_sent2",
+      "source_th": "ฟ้าใหม่ Forum อจ.ชูโมเดล แก้ท่วม กทม. แนะแบ่ง 6 โซนเสี่ยง จัดการนำ้ทั้งระบบ แทนแก้เป็นจุด",
+      "reason": "Chunk #1 asymmetry: 12 Thai fragments collapsed into 6 English sentences"
+    },
+    {
+      "id": "art2_sent56",
+      "source_th": "นอกจากนี้ ครม. ยังได้อนุมัติมาตรการพักชำระหนี้ให้กับลูกหนี้รายย่อยตามนโยบายรัฐบาล",
+      "reason": "Chunk #7 asymmetry: 5 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art35_sent6",
+      "source_th": "นางนงค์ลักษณ์ กอวรกุล รองเลขาธิการสำนักงานประกันสังคม",
+      "reason": "Chunk #1 asymmetry: 7 Thai fragments collapsed into 5 English sentences"
+    },
+    {
+      "id": "art39_sent87",
+      "source_th": "อีกทั้งความรู้ที่ได้รับยังช่วยส่งเสริมการควบคุมตนเอง",
+      "reason": "Chunk #11 asymmetry: 3 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art10_sent28",
+      "source_th": "ขอย้ำว่า แนวทางของกระทรวงเกษตรและสหกรณ์ในครั้งนี้ คือ ไม่รอให้เกิดความเสียหายแล้วจึงเข้าไปเยียวยา แต่ต้องใช้ข้อมูลเพื่อป้องกันและลดความเสียหายล่วงหน้า",
+      "reason": "Chunk #4 asymmetry: 6 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art25_sent6",
+      "source_th": "รายงานว่า เนื่องจากมีพายุฤดูร้อน ทำให้เกิดฝนตกหนัก ส่งผลให้น้ำท่วมสูงหลายจุด",
+      "reason": "Chunk #1 asymmetry: 8 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art6_sent10",
+      "source_th": "ขณะเดียวกันในเขตปกครองตนเองกว่างซีจ้วงทางตอนใต้ อิทธิพลจากพายุโซนร้อน ไมสัก ส่งผลให้เกิดฝนตกหนักถึงขั้นวิกฤตทั่วนครหนานนิง เมืองเอกของกว่างซี ตั้งแต่วันที่ 4-6 ก.ค. ที่ผ่านมา เวย เจียง รองนายกเทศมนตรีนครหนานนิง แถลงข่าวในช่วงเย็นวันจันทร์ว่า ปริมาณน้ำฝนที่ตกลงมาอย่างบ้าคลั่งส่งผลให้อ่างเก็บน้ำหลิ่วหลาน และอ่างเก็บน้ำอวิ๋นเปียว ในเมืองเหิงโจว เกิดเอ่อล้นและพนังกั้นน้ำแตกพังทลาย",
+      "reason": "Chunk #3 asymmetry: 4 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art41_sent10",
+      "source_th": "และผู้ประกันตน ม.33 /ม.39 โดยได้รับความเห็นชอบจากคณะกรรมการประกันสังคมเรียบร้อยแล้ว",
+      "reason": "Chunk #2 asymmetry: 6 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art18_sent61",
+      "source_th": "เป้าหมายสูงสุดจึงไม่ใช่แค่การเป็นเมืองฟองน้ำ (Sponge City) แต่ต้องเป็นเมืองที่ปรับตัวอยู่ร่วมกับน้ำได้",
+      "reason": "Chunk #8 asymmetry: 11 Thai fragments collapsed into 4 English sentences"
+    },
+    {
+      "id": "art50_sent8",
+      "source_th": "ไม่สามารถรองรับน้ำได้ทัน",
+      "reason": "Chunk #1 asymmetry: 15 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art49_sent7",
+      "source_th": "วิศวกรโยธาของท้องถิ่นต่างๆ สามารถมาช่วยประเมินได้",
+      "reason": "Chunk #1 asymmetry: 8 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art23_sent13",
+      "source_th": "184,532,768.29 บาท คาดว่าจะได้รับเงินในช่วงต้นเดือนมีนาคมที่จะถึงนี้",
+      "reason": "Chunk #2 asymmetry: 8 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art44_sent2",
+      "source_th": "กกต.ไฟเขียวงบกว่า 2.2 พันล้าน",
+      "reason": "Chunk #1 asymmetry: 10 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art15_sent23",
+      "source_th": "และสำนักงานเขตอื่นๆ เพื่อขอความอนุเคราะห์ช่วยดำเนินการออกแบบและประมาณราคา",
+      "reason": "Chunk #3 asymmetry: 11 Thai fragments collapsed into 7 English sentences"
+    },
+    {
+      "id": "art5_sent7",
+      "source_th": "ซึ่งรับน้ำจากพื้นที่อำเภอบ่อไร่ ก่อนไหลเข้าท่วม 4 หมู่บ้านในพื้นที่ของ ต.สะตอ ได้แก่ หมู่ 3 หมู่ 4 หมู่ 7 และหมู่ 9 ส่งผลให้บ้านเรือนประชาชนได้รับความเดือดร้อน",
+      "reason": "Chunk #1 asymmetry: 10 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art2_sent61",
+      "source_th": "เพื่อให้สะดวกต่อการช่วยเหลือผู้ประสบภัย รวมถึงเตรียมใช้ในการลงทะเบียนรับเงินเยียวยา พร้อมทั้งเร่งรัดให้กรมป้องกันและบรรเทาสาธารณะภัย (ปภ.) เร่งดำเนินการใช้ระบบเตือนภัยฉุกเฉิน หรือ Cell Broadcast Service เพื่อให้การเตือนภัยให้ประชาชนเป็นไปอย่างมีประสิทธิภาพ",
+      "reason": "Chunk #8 asymmetry: 2 Thai fragments collapsed into 1 English sentences"
+    },
+    {
+      "id": "art15_sent96",
+      "source_th": "และสามารถจบงานก่อสร้างนี้ได้",
+      "reason": "Chunk #8 asymmetry: 12 Thai fragments collapsed into 5 English sentences"
+    },
+    {
+      "id": "art18_sent53",
+      "source_th": "2. เปลี่ยนจาก แก้เป็นจุด สู่ การเชื่อมต่อทั้งระบบ",
+      "reason": "Chunk #8 asymmetry: 11 Thai fragments collapsed into 4 English sentences"
+    },
+    {
+      "id": "art6_sent12",
+      "source_th": "บ้านเรือนและรถยนต์จำนวนมากจมอยู่ใต้บาดาล",
+      "reason": "Chunk #3 asymmetry: 4 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art8_sent12",
+      "source_th": "โดยในช่วงวันที่ 11-14 กรกฎาคม 2569 ภาคใต้ฝั่งตะวันตก ด้านตะวันตกของภาคกลาง และภาคตะวันออกมีฝนตกหนักถึงหนักมากบางแห่ง",
+      "reason": "Chunk #2 asymmetry: 8 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art34_sent19",
+      "source_th": "นายเติมศักดิ์",
+      "reason": "Chunk #2 asymmetry: 10 Thai fragments collapsed into 1 English sentences"
+    },
+    {
+      "id": "art50_sent22",
+      "source_th": "ซึ่งในอดีตจะสร้างพื้นที่รับน้ำไว้ เช่น เขื่อน อ่างเก็บน้ำ ซึ่งต้องใช้พื้นที่",
+      "reason": "Chunk #3 asymmetry: 3 Thai fragments collapsed into 1 English sentences"
+    },
+    {
+      "id": "art23_sent20",
+      "source_th": "พบว่า หลังผู้ว่าฯสงขลาเข้ามาให้การสนับสนุนเครื่องคอมพิวเตอร์ เจ้าหน้าที่ และชุดช่างประเมินค่าเสียหายเพิ่มเติมทำให้เทศบาลนครหาดใหญ่สามารถคีย์ข้อมูลและประเมินค่าเสียหายเข้าระบบได้มาถึง 3,000 ครัวเรือนต่อวัน",
+      "reason": "Chunk #3 asymmetry: 6 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art13_sent8",
+      "source_th": "พร้อมให้การช่วยเหลือประชาชนผู้ได้รับผลกระทบอย่างต่อเนื่อง โดย กอปภ.จ.เพชรบูรณ์ จะติดตามสถานการณ์และรายงานความคืบหน้าอย่างใกล้ชิดต่อไป",
+      "reason": "Chunk #3 asymmetry: 2 Thai fragments collapsed into 1 English sentences"
+    },
+    {
+      "id": "art23_sent31",
+      "source_th": "และจะเร่งดำเนินการให้ครบทุกครัวเรือนภายในเดือนมีนาคม",
+      "reason": "Chunk #5 asymmetry: 4 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art22_sent16",
+      "source_th": "วันนี้มีหลายบ้านแล้วที่เข้าไปเขียน",
+      "reason": "Chunk #2 asymmetry: 7 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art15_sent59",
+      "source_th": "ซึ่งขณะนี้มีการแก้ปัญหาส่วนนั้นเรียบร้อยแล้ว",
+      "reason": "Chunk #6 asymmetry: 16 Thai fragments collapsed into 7 English sentences"
+    },
+    {
+      "id": "art18_sent7",
+      "source_th": "โดยวิทยากรผู้เชี่ยวชาญเรื่องน้ำ ได้แก่ ผศ.ดร.สิตางศุ์ พิลัยหล้า",
+      "reason": "Chunk #1 asymmetry: 12 Thai fragments collapsed into 6 English sentences"
+    },
+    {
+      "id": "art5_sent11",
+      "source_th": "โดยเฉพาะบ้านทุ่งกรบอก หมู่ที่ 7 ซึ่งเป็นแอ่งรับน้ำ",
+      "reason": "Chunk #2 asymmetry: 6 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art47_sent19",
+      "source_th": "ตอนนี้แนงสบายแล้วนะ แนงรอดแล้วนะ มาตามที่ทุกคนขอร้องแล้วนะ ที่ทุกคนเป็นห่วงมันนะ",
+      "reason": "Chunk #2 asymmetry: 5 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art50_sent21",
+      "source_th": "ผมจึงขอเสนอบทเรียนการบริหารจัดการน้ำของประเทศเนเธอร์แลนด์มาให้พิจารณา ผมได้มีโอกาสได้ไปดูงานที่ Dalta Work ที่ Rotterdam และไปที่ Institute for Housing and Urban Development Studies (IHS) Erasmus University Netherland ซึ่งมีการศึกษาวิจัยการบริหารจัดการน้ำเพื่อสร้างเครื่องมือแก้ไขปัญหาน้ำท่วมในเมืองต่างๆ โดยการเน้นการอยู่ร่วมกันระหว่างคนกับน้ำอย่างมีประสิทธิภาพผมได้ฟังบรรยายจาก Dr. Ogenis Brilhante ได้อธิบายถึงสภาพภูมิอากาศ โลกปัจจุบันทำให้ฝนตกในปริมาณที่ มากกว่าที่คำนวณไว้",
+      "reason": "Chunk #3 asymmetry: 3 Thai fragments collapsed into 1 English sentences"
+    },
+    {
+      "id": "art14_sent17",
+      "source_th": "จังหวัดที่ต้องเผชิญความเสี่ยงทั้งน้ำท่วมและภัยแล้งในพื้นที่เดียว",
+      "reason": "Chunk #2 asymmetry: 14 Thai fragments collapsed into 1 English sentences"
+    },
+    {
+      "id": "art39_sent82",
+      "source_th": "เพราะช่วยให้จิตใจสงบ มีสมาธิ และได้รับความรู้",
+      "reason": "Chunk #10 asymmetry: 15 Thai fragments collapsed into 4 English sentences"
+    },
+    {
+      "id": "art14_sent1",
+      "source_th": "เมื่อวันที่ 6 พฤษภาคม นายยศชนัน วงศ์สวัสดิ์ รองนายกรัฐมนตรีและ รมว.การอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรม (อว.) พร้อมด้วยนายวัชระพล",
+      "reason": "Chunk #1 asymmetry: 7 Thai fragments collapsed into 5 English sentences"
+    },
+    {
+      "id": "art35_sent12",
+      "source_th": "การอำนวยความสะดวกด้านเอกสารจากเจ้าหน้าที่สำนักงานประกันสังคม รวมถึงสิทธิประโยชน์กรณีว่างงานเนื่องจากเหตุสุดวิสัยให้ผู้ประกันตนที่นำส่งเงินสมทบมาแล้วไม่น้อยกว่า 6 เดือนภายในระยะเวลา 15 เดือนก่อนประสบเหตุ",
+      "reason": "Chunk #3 asymmetry: 2 Thai fragments collapsed into 1 English sentences"
+    },
+    {
+      "id": "art25_sent8",
+      "source_th": "ขอให้ทุกท่านขับขี่ด้วยความระมัดระวัง ช่วงนี้ จนท.ฝ่ายป้องกันฯ อยู่ระหว่างการตรวจระดับน้ำในหลายจุด",
+      "reason": "Chunk #1 asymmetry: 8 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art18_sent13",
+      "source_th": "ทั้งนี้ รศ.ดร.กอบเกียรติ กล่าวว่า การปรับตัวสู่การบริหารจัดการน้ำเชิงระบบและยั่งยืน เพื่อรับมือกับความไม่แน่นอนจากสภาพภูมิอากาศในกรุงเทพมหานครและลุ่มน้ำเจ้าพระยานอกจากนี้มีความจำเป็นในการเปลี่ยนแปลงแนวคิดและวิธีการบริหารจัดการน้ำของประเทศไทย",
+      "reason": "Chunk #2 asymmetry: 7 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art50_sent31",
+      "source_th": "สวนสาธารณะเป็นพื้นที่รับน้ำได้ สร้างสนามฟุตบอลสามารถแปลงเป็นสภาพอ่างเก็บน้ำได้ สร้างถนนหรือทางเดินให้น้ำสามารถซึมผ่านได้ (ใช้ระบบการก่ออิฐให้มีระยะห่าง) การสร้าง สวนสำหรับน้ำฝนภายในบ้าน และการปลูกพืชและเพิ่มพื้นที่สีเขียวในเขตเมืองโดยเน้นพืช พื้นเมือง ที่สำคัญได้ไปฟัง",
+      "reason": "Chunk #5 asymmetry: 7 Thai fragments collapsed into 4 English sentences"
+    },
+    {
+      "id": "art41_sent20",
+      "source_th": "เป็นระยะเวลา 6 เดือน",
+      "reason": "Chunk #3 asymmetry: 6 Thai fragments collapsed into 1 English sentences"
+    },
+    {
+      "id": "art15_sent79",
+      "source_th": "จึงต้องขอขยาย",
+      "reason": "Chunk #7 asymmetry: 19 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art19_sent28",
+      "source_th": "หากหน่วยงานภาครัฐเร่งปรับปรุงประสิทธิภาพสถานีเตือนภัยล่วงหน้า",
+      "reason": "Chunk #4 asymmetry: 4 Thai fragments collapsed into 1 English sentences"
+    },
+    {
+      "id": "art3_sent20",
+      "source_th": "ทั้งนี้ ทางคณะกรรมการฯ ยืนยันว่า จนถึงขณะนี้ยังไม่มีรายงานผู้ได้รับบาดเจ็บหรือเสียชีวิตจากเหตุการณ์ดังกล่าว. ที่มา Xinhua / China Daily",
+      "reason": "Chunk #3 asymmetry: 5 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art15_sent99",
+      "source_th": "และไม่เกี่ยวกับราคากลางที่เกิดจากความผิดพลาดของเจ้าหน้าที่ นายสุทธิชัย",
+      "reason": "Chunk #8 asymmetry: 12 Thai fragments collapsed into 5 English sentences"
+    },
+    {
+      "id": "art19_sent10",
+      "source_th": "และฐานข้อมูลหมู่บ้านเสี่ยงที่ยังไม่เป็นปัจจุบัน ส่งผลให้ประชาชนในพื้นที่เสี่ยงขาดการแจ้งเตือนภัยล่วงหน้าอย่างทันท่วงที 2.ระบบเตือนภัยล่วงหน้าไม่เป็นไปตามวัตถุประสงค์โครงการและประชาชนรับรู้ข้อมูลไม่ทั่วถึง",
+      "reason": "Chunk #2 asymmetry: 9 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art28_sent16",
+      "source_th": "สำหรับการเร่งให้ความช่วยเหลือนั้น",
+      "reason": "Chunk #2 asymmetry: 7 Thai fragments collapsed into 6 English sentences"
+    },
+    {
+      "id": "art18_sent9",
+      "source_th": "และอาจารย์จากคณะวิศวกรรมศาสตร์",
+      "reason": "Chunk #1 asymmetry: 12 Thai fragments collapsed into 6 English sentences"
+    },
+    {
+      "id": "art4_sent21",
+      "source_th": "ส่วนกระทรวงทรัพยากรน้ำของจีนเตือนว่า พื้นที่ในกว่างซีและบางส่วนของมณฑลกวางตุ้งยังคงเผชิญฝนตกหนักต่อเนื่อง และต้องเฝ้าระวังน้ำท่วมและดินถล่มอย่างใกล้ชิด. ที่มา : channelnewsasia คลิกอ่านข่าวเกี่ยวกับ ข่าวต่างประเทศ",
+      "reason": "Chunk #3 asymmetry: 5 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art15_sent62",
+      "source_th": "ส่วนอุปสรรคที่กล่าวมา 2-3 เรื่องนั้น",
+      "reason": "Chunk #6 asymmetry: 16 Thai fragments collapsed into 7 English sentences"
+    },
+    {
+      "id": "art43_sent4",
+      "source_th": "เมื่อเวลา 19.02 น.",
+      "reason": "Chunk #1 asymmetry: 14 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art19_sent8",
+      "source_th": "สาเหตุหลักคือข้อจำกัดด้านเทคโนโลยีในการติดตั้งสถานีในพื้นที่ต้นน้ำ",
+      "reason": "Chunk #2 asymmetry: 9 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art15_sent65",
+      "source_th": "นายวิรัตน์ ส.ก.เขตมีนบุรี ได้ลุกขึ้นกล่าวขอบคุณที่แจ้งข้อเท็จจริง โดยเสนอแนะเรื่องการทำเอกสารให้ครบถ้วน และตรวจสอบก่อน",
+      "reason": "Chunk #6 asymmetry: 16 Thai fragments collapsed into 7 English sentences"
+    },
+    {
+      "id": "art39_sent11",
+      "source_th": "ผู้อำนวยการสำนักงานเขตพื้นที่การศึกษามัธยมศึกษาสงขลา สตูล (ผอ.สพม.สงขลา สตูล), นายวัฒนชัย",
+      "reason": "Chunk #2 asymmetry: 6 Thai fragments collapsed into 10 English sentences"
+    },
+    {
+      "id": "art28_sent5",
+      "source_th": "โดยระบุว่า ขณะนี้ระดับน้ำในคลองสะตอได้เพิ่มระดับสูงขึ้นอย่างต่อเนื่อง",
+      "reason": "Chunk #1 asymmetry: 11 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art50_sent37",
+      "source_th": "และทำให้ น้ำไม่ท่วมตั้งแต่นั้นเป็นต้นมา ซึ่งทำให้เห็นแง่คิดในการเปรียบเทียบกับประเทศไทยมากมาย",
+      "reason": "Chunk #5 asymmetry: 7 Thai fragments collapsed into 4 English sentences"
+    },
+    {
+      "id": "art35_sent5",
+      "source_th": "เลขาธิการสำนักงานประกันสังคม",
+      "reason": "Chunk #1 asymmetry: 7 Thai fragments collapsed into 5 English sentences"
+    },
+    {
+      "id": "art12_sent3",
+      "source_th": "เช้านี้เร่งเคลียร์พื้นที่ทำความสะอาด",
+      "reason": "Chunk #1 asymmetry: 13 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art18_sent3",
+      "source_th": "เมื่อวันที่ 20 เมษายน ที่ห้องประชุมชั้น 3 พรรคประชาธิปัตย์(ปชป.) จัดเสวนา ฟ้าใหม่",
+      "reason": "Chunk #1 asymmetry: 12 Thai fragments collapsed into 6 English sentences"
+    },
+    {
+      "id": "art16_sent21",
+      "source_th": "สำหรับเรื่องความปลอดภัย โดยเฉพาะบริเวณแนวทางเดินท่อแก๊สนั้น พล.ต.ท.คำรณวิทย์",
+      "reason": "Chunk #3 asymmetry: 6 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art40_sent3",
+      "source_th": "โดยมีนายโสภณ ทองไสย",
+      "reason": "Chunk #1 asymmetry: 8 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art17_sent30",
+      "source_th": "ทั้งนี้ ผู้ว่าฯ กทม. ได้เน้นย้ำการเร่งรัดงานตามแผน ควบคู่กับการควบคุมคุณภาพอย่างเข้มงวด",
+      "reason": "Chunk #4 asymmetry: 4 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art45_sent5",
+      "source_th": "ทั้งนี้ ตั้งแต่วันที่ 12 ธันวาคม 2568 เป็นต้นไป ตามคำสั่งระบุว่า ผู้ใหญ่บ้านรายดังกล่าวถูกกล่าวหาว่าเรียกรับผลประโยชน์จากเงินช่วยเหลือผู้ประสบอุทกภัย ซึ่งรัฐจ่ายให้ครัวเรือนละ 9,000 บาท",
+      "reason": "Chunk #1 asymmetry: 8 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art32_sent7",
+      "source_th": "โดยที่ประชุมรับทราบแนวทางการขับเคลื่อนผ่านคณะกรรมการกำกับโครงการ (JCC) และคณะทำงาน 4 ด้าน ได้แก่ ด้านแผนแม่บท ด้านการออกแบบระบบ ด้านการวางผังเมือง และด้านการปรับปรุงประสิทธิภาพ",
+      "reason": "Chunk #2 asymmetry: 3 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art45_sent3",
+      "source_th": "มีคำสั่งอำเภอหัวไทรให้ ผู้ใหญ่บ้านหมู่ 7 ต.หน้าสตน",
+      "reason": "Chunk #1 asymmetry: 8 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art28_sent12",
+      "source_th": "หมู่ที่ 4 น้ำท่วมบ้านเรือน 2 หลังคาเรือน และมีบ้านเรือนถูกตัดขาด 11 หลังคาเรือน เส้นทางบริเวณซอยท่าฉางระดับน้ำท่วมสูง",
+      "reason": "Chunk #2 asymmetry: 7 Thai fragments collapsed into 6 English sentences"
+    },
+    {
+      "id": "art23_sent14",
+      "source_th": "อย่างไรก็ตาม ขณะนี้ทางอำเภอหาดใหญ่ได้ติดตามเร่งรัดไปยังเทศบาลนครหาดใหญ่ และองค์กรปกครองส่วนท้องถิ่นข้างเคียงให้รีบจัดส่งเอกสารมาถึงอำเภอโดยเร็ว เพื่อนำเข้าที่ประชุม ก.ช.ภ.อ.ในแต่ละสัปดาห์",
+      "reason": "Chunk #2 asymmetry: 8 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art11_sent16",
+      "source_th": "เพราะเป็นรอยแตกเก่า ทั้งที่ยืนยันไปแล้วว่าเป็นร่องรอยใหม่",
+      "reason": "Chunk #2 asymmetry: 11 Thai fragments collapsed into 1 English sentences"
+    },
+    {
+      "id": "art39_sent32",
+      "source_th": "การได้รับหนังสือในครั้งนี้จึงถือเป็นโอกาสสำคัญที่จะช่วยฟื้นฟูการเรียนรู้ทั้งในและนอกห้องเรียน",
+      "reason": "Chunk #5 asymmetry: 8 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art38_sent22",
+      "source_th": "จุดฟันหลอ ให้แล้วเสร็จโดยเร็ว",
+      "reason": "Chunk #3 asymmetry: 5 Thai fragments collapsed into 1 English sentences"
+    },
+    {
+      "id": "art7_sent10",
+      "source_th": "ครม.สัญจรก็ยกเลิกไปไม่มีกำหนดสิ้นหวัง",
+      "reason": "Chunk #1 asymmetry: 10 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art3_sent2",
+      "source_th": "เกิดความเสี่ยงขั้นรุนแรงที่เกี่ยวข้องกับอุทกภัย",
+      "reason": "Chunk #1 asymmetry: 10 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art9_sent9",
+      "source_th": "เร่งรัดดำเนินการขุดลอกคูคลองป้องกันอุทกภัยหาดใหญ่ ซึ่งถือเป็นเรื่องเร่งด่วนที่จะต้องดำเนินการ",
+      "reason": "Chunk #2 asymmetry: 6 Thai fragments collapsed into 4 English sentences"
+    },
+    {
+      "id": "art12_sent24",
+      "source_th": "ทำให้ปริมาณน้ำในคลองกลาง เริ่มลดระดับลง",
+      "reason": "Chunk #2 asymmetry: 13 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art50_sent6",
+      "source_th": "ปริมาณน้ำฝนรวมกว่า 630 มิลลิเมตร ภายใน 72 ชั่วโมง",
+      "reason": "Chunk #1 asymmetry: 15 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art13_sent2",
+      "source_th": "โดยเฉพาะแนวเทือกเขาเพชรบูรณ์ฝั่งตะวันตก หลังฝนกระหน่ำอย่างหนักตั้งแต่ช่วงเย็นถึงค่ำของวันที่ 19 พฤษภาคมที่ผ่านมา",
+      "reason": "Chunk #1 asymmetry: 4 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art46_sent16",
+      "source_th": "ตลอดจนส่งทีม MCATT ลงพื้นที่ชุมชน เพื่อดูแลสุขภาพจิตของผู้ประสบภัย",
+      "reason": "Chunk #2 asymmetry: 11 Thai fragments collapsed into 4 English sentences"
+    },
+    {
+      "id": "art4_sent16",
+      "source_th": "การพังทลายของคันกั้นน้ำ และโครงสร้างอาคารเสียหาย",
+      "reason": "Chunk #2 asymmetry: 11 Thai fragments collapsed into 4 English sentences"
+    },
+    {
+      "id": "art26_sent11",
+      "source_th": "ตั้งแต่วันนี้ 6 ธ.ค. ไปจนถึงวันที่ 12 ธันวาคม 2568 ระหว่างเวลาประมาณ 08.00-14.00 น. (ข้อมูลจาก กรมอุทกศาสตร์ กองทัพเรือ) สำหรับ บ้านเรือนนอกแนวคันกั้นน้ำ คือ บ้านเรือนที่อยู่ ภายนอกพื้นที่แนวเขื่อนริมน้ำ",
+      "reason": "Chunk #2 asymmetry: 4 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art26_sent4",
+      "source_th": "และช่วยเหลือประชาชนเหตุน้ำทะเลหนุน สืบเนื่องข้อมูลจากสำนักการระบายน้ำระบุว่า กรุงเทพมหานครมี 11 ชุมชน นอกแนวคันป้องกันน้ำท่วมริมแม่น้ำเจ้าพระยา คลองบางกอกน้อย",
+      "reason": "Chunk #1 asymmetry: 10 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art46_sent15",
+      "source_th": "รวมถึงเร่งแจกจ่ายหน้ากากอนามัย ยารักษาโรคน้ำกัดเท้า และโรคอื่นๆ ที่เกี่ยวข้อง",
+      "reason": "Chunk #2 asymmetry: 11 Thai fragments collapsed into 4 English sentences"
+    },
+    {
+      "id": "art36_sent7",
+      "source_th": "นายภราดร กล่าวอีกว่า นายกรัฐมนตรีขอขอบคุณทุกภาคส่วน ทั้งเจ้าหน้าที่ ผู้บริหารท้องถิ่น",
+      "reason": "Chunk #2 asymmetry: 4 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art39_sent72",
+      "source_th": "กรมราชทัณฑ์ได้พิจารณามอบให้กับเรือนจำในพื้นที่ เขต 8 และเขต 9 ซึ่งเป็นเรือนจำในจังหวัดภาคใต้ รวมประมาณ 27 แห่ง",
+      "reason": "Chunk #10 asymmetry: 15 Thai fragments collapsed into 4 English sentences"
+    },
+    {
+      "id": "art17_sent6",
+      "source_th": "นางปาณิสรา เนตรธารธร",
+      "reason": "Chunk #1 asymmetry: 7 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art41_sent13",
+      "source_th": "น.ส.กาญจนา พูลแก้ว",
+      "reason": "Chunk #2 asymmetry: 6 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art1_sent24",
+      "source_th": "หากแล้วเสร็จจะมีพื้นที่ป้องกันน้ำท่วม 2,469 ไร่ และครัวเรือนรับประโยชน์ 4,234 ครัวเรือน จ.นครศรีธรรมราช ได้แก่ โครงการเพิ่มประสิทธิภาพการระบายน้ำและการกระจายน้ำ",
+      "reason": "Chunk #6 asymmetry: 5 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art10_sent7",
+      "source_th": "และมีข้อสั่งการจากนายกรัฐมนตรี รวมถึงข้อเสนอแนะของท่านองคมนตรี",
+      "reason": "Chunk #1 asymmetry: 9 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art39_sent88",
+      "source_th": "การปรับเปลี่ยนนิสัย และเป็นส่วนสำคัญของกระบวนการแก้ไขฟื้นฟู เพื่อให้ผู้ต้องขังสามารถกลับไปใช้ชีวิตในสังคมได้อย่างมีคุณภาพ",
+      "reason": "Chunk #11 asymmetry: 3 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art50_sent33",
+      "source_th": "ได้เปรียบเทียบการบริหารจัดการน้ำระหว่างประเทศไทยกับประเทศเนเธอร์แลนด์",
+      "reason": "Chunk #5 asymmetry: 7 Thai fragments collapsed into 4 English sentences"
+    },
+    {
+      "id": "art18_sent62",
+      "source_th": "โดยใช้กลไกธรรมชาติ (Nature-Based Solution) เข้ามาช่วย 4. บริหารจัดการด้วยการ แบ่งโซนตามหน้าที่ (Function-Based Zoning) ไม่สามารถจัดการทุกพื้นที่ด้วยวิธีเดียวกันได้",
+      "reason": "Chunk #8 asymmetry: 11 Thai fragments collapsed into 4 English sentences"
+    },
+    {
+      "id": "art33_sent11",
+      "source_th": "งานตรวจสอบ และภารกิจฉุกเฉิน",
+      "reason": "Chunk #2 asymmetry: 10 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art12_sent34",
+      "source_th": "และยืนยันความพร้อมในการปฏิบัติภารกิจช่วยเหลือประชาชนในทุกสถานการณ์ ตามเจตนารมณ์",
+      "reason": "Chunk #4 asymmetry: 5 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art34_sent20",
+      "source_th": "เสริฐศรี กำนัน ต.เกาะช้างใต้ กล่าวว่า บริเวณบ้านเรือนของบ้านบางเบ้าที่มีท่าเรือเพื่อการท่องเที่ยว",
+      "reason": "Chunk #2 asymmetry: 10 Thai fragments collapsed into 1 English sentences"
+    },
+    {
+      "id": "art1_sent7",
+      "source_th": "และเร่งดำเนินการพิจารณาจัดสรรงบประมาณช่วยเหลือเยียวยาผู้ได้รับผลกระทบโดยเร็วที่สุด",
+      "reason": "Chunk #2 asymmetry: 3 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art17_sent31",
+      "source_th": "เพื่อให้ทุกโครงการเกิดประโยชน์สูงสุดต่อประชาชน สร้างความอุ่นใจให้กับประชาชนในเขตดินแดงและพื้นที่ใกล้เคียง",
+      "reason": "Chunk #4 asymmetry: 4 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art39_sent14",
+      "source_th": "นอกจากนี้ ยังส่งมอบแก่ เทศบาลนครยะลา ด้วย ในการนี้ ผู้บริหารในเครือมติชนให้การต้อนรับ นำโดย นายสมหมาย ปาริจฉัตต์ รองประธาน บมจ. มติชนพร้อมด้วย",
+      "reason": "Chunk #3 asymmetry: 7 Thai fragments collapsed into 8 English sentences"
+    },
+    {
+      "id": "art14_sent32",
+      "source_th": "เพื่อความแม่นยำในการตัดสินใจและลดความสูญเสียของพี่น้องประชาชน",
+      "reason": "Chunk #4 asymmetry: 6 Thai fragments collapsed into 1 English sentences"
+    },
+    {
+      "id": "art39_sent28",
+      "source_th": "เมื่อกลับเข้ามาดูพื้นที่ก็พบแต่คราบโคลนอยู่ในห้องเรียน",
+      "reason": "Chunk #4 asymmetry: 9 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art9_sent2",
+      "source_th": "กล่าวถึงการเลื่อนประชุม ครม.สัญจร ที่ จ.สงขลา",
+      "reason": "Chunk #1 asymmetry: 6 Thai fragments collapsed into 1 English sentences"
+    },
+    {
+      "id": "art50_sent1",
+      "source_th": "รื้อระบบบริหารจัดการ น้ำท่วม ของไทยผ่านมุมมองบทเรียนรู้จากเนเธอร์แลนด์",
+      "reason": "Chunk #1 asymmetry: 15 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art18_sent72",
+      "source_th": "ไม่ใช่เพื่อปกป้อง กทม. โดยตรง",
+      "reason": "Chunk #10 asymmetry: 11 Thai fragments collapsed into 4 English sentences"
+    },
+    {
+      "id": "art50_sent29",
+      "source_th": "และสวน ดอกไม้ไปพร้อมๆ กัน",
+      "reason": "Chunk #4 asymmetry: 7 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art24_sent5",
+      "source_th": "แต่ล่าสุดได้จัดส่งไปยัง ก.ช.ภ.จ. แล้วกว่า 7,000 ครัวเรือนเป็นเงิน 135 ล้านบาทซึ่งคาดว่าทั้ง 7,000 ครัวเรือนจะได้รับเงินในเร็วๆ นี้",
+      "reason": "Chunk #1 asymmetry: 5 Thai fragments collapsed into 4 English sentences"
+    },
+    {
+      "id": "art13_sent5",
+      "source_th": "กองอำนวยการป้องกันและบรรเทาสาธารณภัยจังหวัดเพชรบูรณ์ (กอปภ.จ.เพชรบูรณ์) รายงานผลการสำรวจเบื้องต้นว่า พบพื้นที่ได้รับผลกระทบรวม 4 ตำบล 13 หมู่บ้าน ได้แก่ ตำบลชอนไพร หมู่ 2 ตำบลสะเดียง หมู่ 5 ตำบลบ้านโตก หมู่ 1, 2, 3, 4, 5, 7, 12 และ 13 รวมถึงตำบลป่าเลา หมู่ 6, 9 และ 13 โดยขณะนี้เจ้าหน้าที่ยังคงเร่งสำรวจจำนวนบ้านเรือนและประเมินความเสียหายที่เกิดขึ้นอย่างละเอียด ขณะเดียวกัน นายสมพงษ์ ทองหนูนุ้ย นายอำเภอเมืองเพชรบูรณ์ ได้ลงพื้นที่ติดตามสถานการณ์อย่างใกล้ขิด พร้อมสั่งการให้ทุกหน่วยงานที่เกี่ยวข้องเร่งให้ความช่วยเหลือประชาชน และติดตามผลกระทบอย่างใกล้ชิด ควบคู่กับการสำรวจความเสียหายเพื่อเร่งฟื้นฟูพื้นที่ประสบภัย",
+      "reason": "Chunk #2 asymmetry: 2 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art40_sent4",
+      "source_th": "หัวหน้าสำนักงานป้องกันและบรรเทาสาธารณภัยจังหวัดสงขลา พร้อมด้วยหัวหน้าส่วนราชการ",
+      "reason": "Chunk #1 asymmetry: 8 Thai fragments collapsed into 3 English sentences"
+    },
+    {
+      "id": "art39_sent75",
+      "source_th": "บางแห่งหนังสือเปียก หนังสือชื้น",
+      "reason": "Chunk #10 asymmetry: 15 Thai fragments collapsed into 4 English sentences"
+    },
+    {
+      "id": "art1_sent2",
+      "source_th": "เพิ่มพื้นที่กักเก็บน้ำ สร้างระบบป้องกันท่วม และรักษาระบบนิเวศ สทนช.แจงรัฐบาลห่วงพื้นที่ท่วมซ้ำซากภาคใต้ กางแผนงาน/โครงการป้องกันอุทกภัยตลอดแนวใต้ตอนบนจนถึงล่างสุด",
+      "reason": "Chunk #1 asymmetry: 5 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art46_sent21",
+      "source_th": "จ.ชุมพร จ.สุราษฎร์ธานี จ.นครศรีธรรมราช จ.พัทลุง จ.สงขลา จ.ปัตตานี จ.ยะลา และ จ.นราธิวาส โดยประชาชนสามารถติดตามประกาศการแจ้งเตือนภัยที่แอปพลิเคชัน THAI DISASTER ALERT",
+      "reason": "Chunk #3 asymmetry: 7 Thai fragments collapsed into 1 English sentences"
+    },
+    {
+      "id": "art19_sent27",
+      "source_th": "เมื่อวันที่ 24 พฤศจิกายน 2568 โดยมีแผนสำคัญคือ การศึกษาทบทวนการติดตั้งสถานีให้สอดคล้องกับสถานการณ์ สำรวจและรวบรวมปัญหาเพื่อปรับปรุงกระบวนการทำงาน เทคโนโลยี และเกณฑ์การตั้งค่าการแจ้งเตือนภัย ศึกษาพัฒนาเทคโนโลยีที่ทันสมัยเพื่อลดข้อจำกัดในการติดตั้งในพื้นที่ลาดชัน/เชิงเขา และมีแผนจัดอบรมให้ความรู้แก่เจ้าหน้าที่และเครือข่ายการเตือนภัยอย่างต่อเนื่อง",
+      "reason": "Chunk #4 asymmetry: 4 Thai fragments collapsed into 1 English sentences"
+    },
+    {
+      "id": "art38_sent12",
+      "source_th": "นายชัชชาติ ได้กำชับสำนักการระบายน้ำเร่งดำเนินโครงการให้เป็นไปตามกรอบเวลา",
+      "reason": "Chunk #2 asymmetry: 9 Thai fragments collapsed into 2 English sentences"
+    },
+    {
+      "id": "art2_sent7",
+      "source_th": "ทำให้ประเทศไทยมีฝนลดลง แต่ยังคงมีฝนตกหนักบางแห่ง ด้าน",
+      "reason": "Chunk #1 asymmetry: 9 Thai fragments collapsed into 1 English sentences"
+    },
+    {
+      "id": "art10_sent2",
+      "source_th": "กางแผน 5 ด้านรับมือภัยพิบัติ มั่นใจ ปีนี้สถานการณ์น้ำไม่น่าห่วง",
+      "reason": "Chunk #1 asymmetry: 9 Thai fragments collapsed into 2 English sentences"
+    }
+  ]
+}

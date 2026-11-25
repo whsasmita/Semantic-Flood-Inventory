@@ -1,40 +1,43 @@
+"""
+Hierarchical Geocoding Module (Fase 3).
+
+Menggunakan struktur hierarki parent-path dari tahap Fusion untuk melakukan
+geocoding presisi tinggi ke OpenStreetMap Nominatim:
+1. Query utama menggunakan parent_path_str lengkap (mis. 'Bo Rai, Trat, Thailand')
+2. Fallback bertingkat (Tier 1: English Clean Hierarchy -> Tier 2: Thai Script -> Tier 3: Parent Fallback)
+3. Caching agresif berbasis node_id untuk mencegah panggilan API berulang
+4. Rate limiting ketat (1 req/detik) & User-Agent riset akademik sesuai kebijakan OSM
+5. Menyematkan lat/lng, formatted_address, dan geocode_confidence ke setiap node hierarki
+"""
+
+import os
+import sys
 import json
 import time
 import logging
 from pathlib import Path
+
+# Ensure project root is in sys.path
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 from geopy.geocoders import Nominatim
 from geopy.extra.rate_limiter import RateLimiter
 from geopy.exc import GeocoderTimedOut, GeocoderServiceError
 
-# ---------------------------------------------------------------------------
-# Logging
-# ---------------------------------------------------------------------------
-
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger(__name__)
 
-# ---------------------------------------------------------------------------
-# Paths
-# ---------------------------------------------------------------------------
+# Default file paths
+DEFAULT_INPUT_FILE = "data/processed/fusion/dataset_fusion_hierarchical.json"
+DEFAULT_OUTPUT_FILE = "data/processed/geocoder/geo_dataset_hierarchical.json"
+DEFAULT_CACHE_FILE = "data/processed/geocoder/geocode_cache.json"
 
-INPUT_FILE  = "../../data/processed/nlp_results/ner_dataset.json"
-OUTPUT_FILE = "../../data/processed/geocoder/geo_dataset.json"
-CACHE_FILE  = "../../data/processed/geocoder/geocode_cache.json"
-
-# ---------------------------------------------------------------------------
-# Nominatim OSM Setup
-#
-# OSM Usage Policy (https://operations.osmfoundation.org/policies/nominatim/):
-#   1. Max 1 request per second — we use RateLimiter to enforce this
-#   2. user_agent MUST identify your app + contact info (not a generic string)
-#   3. Cache results aggressively — do NOT re-query the same string
-#   4. No bulk/automated querying without caching
-#
-# IMPORTANT: Change USER_AGENT to include your real name/email.
-# Using a generic user_agent risks getting IP-banned by OSM.
-# ---------------------------------------------------------------------------
-
-USER_AGENT = "flood_research_thai/1.0 (your_email@example.com)"  # <-- CHANGE THIS
+# Nominatim OSM Configuration
+USER_AGENT = "flood_research_thai_thesis/1.0 (academic_research@university.ac.th)"
+DELAY_ON_429 = 60.0
+MAX_RETRIES = 3
 
 geolocator = Nominatim(
     user_agent=USER_AGENT,
@@ -42,121 +45,67 @@ geolocator = Nominatim(
 )
 
 # RateLimiter enforces OSM policy: strictly 1 req/sec with automatic retry
-geocode = RateLimiter(
+geocode_api = RateLimiter(
     geolocator.geocode,
-    min_delay_seconds=1.1,       # slightly above 1s to be safe
+    min_delay_seconds=1.1,
     max_retries=3,
-    error_wait_seconds=5.0,      # wait 5s on transient error before retry
-    swallow_exceptions=False,    # let us handle exceptions ourselves
+    error_wait_seconds=5.0,
+    swallow_exceptions=False,
 )
 
-# Additional safety delays on top of RateLimiter
-DELAY_ON_429  = 60.0    # seconds to wait on rate-limit (HTTP 429)
-MAX_RETRIES   = 3
 
-# ---------------------------------------------------------------------------
-# LOC quality filters
-#
-# Context: all data is Thai news about floods in Thailand.
-# Helsinki (Thai→EN) translation introduces many mistranslated/garbage names.
-# We filter these and always append ", Thailand" to geocode queries.
-# ---------------------------------------------------------------------------
+from src.nlp.ner.thai_gazetteer import is_foreign_article
+from src.geocoder.geocoder import (
+    is_within_thailand_bounds,
+    clean_whitespace_and_invisible,
+    extract_bilingual_components,
+    strip_admin_affixes,
+    expand_transliteration_variants,
+    build_hierarchical_candidate_queries,
+    geocode_single_node as enhanced_geocode_single_node
+)
 
-FORBIDDEN_LOC_WORDS = {
-    # Geographic generics
-    "earth", "world", "globe", "sea", "ocean", "gulf", "river", "canal",
-    "road", "street", "lane", "floor", "field", "beach", "mountain", "island",
-    # Noise from Helsinki mistranslation artifacts
-    "house", "building", "hospital", "school", "office", "mall", "market",
-    "station", "center", "camp", "base",
-    # Wrong countries detected from mistranslated Thai media names
-    "united states", "america", "americas", "england", "united kingdom",
-    "south africa", "middle east", "red sea", "dead sea", "dead more",
-    "korea city", "shanghai",
-    # Directional words that leaked through translation
-    "north", "south", "east", "west", "central",
-    # Wrong country context
-    "indonesia",
+# Thailand Bounding Box Constraints (Batas Wilayah Geografis Thailand)
+THAI_LAT_MIN = 5.6
+THAI_LAT_MAX = 20.5
+THAI_LNG_MIN = 97.3
+THAI_LNG_MAX = 105.6
+
+
+def is_within_thailand(lat: float | None, lng: float | None) -> bool:
+    return is_within_thailand_bounds(lat, lng)
+
+
+# Daftar nama negara / toponim asing global yang tidak boleh dicari dengan embel-embel ', Thailand'
+KNOWN_FOREIGN_TOPONYMS: set[str] = {
+    'china', "people's republic of china", 'guangxi', 'guangzhou', 'sichuan', 'gansu',
+    'hangzhou', 'zhejiang', 'wenzhou', 'shenzhen', 'yantai', 'merinshan', 'zhao',
+    'india', 'chennai', 'chenai', 'shillong', 'ganges', 'assam', 'bihar', 'navratna bridge',
+    'nepal', 'kathmandu',
+    'sri lanka', 'peradeniya', 'sinhala',
+    'malaysia', 'perak', 'selangor', 'kuala lumpur',
+    'indonesia', 'jakarta', 'sumatra', 'yogyakarta',
+    'japan', 'tokyo', 'osaka',
+    'philippines', 'manila',
+    'netherlands', 'rotterdam', 'amsterdam',
+    'peru', 'lima',
+    'united states', 'usa', 'texas',
+    'united arab emirates', 'uae', 'dubai',
+    'brazil', 'praia'
 }
 
-# Whitelist — known valid Thai + neighboring country locations, always kept
-ALWAYS_KEEP_LOCS = {
-    "thailand", "bangkok", "yala", "pattani", "songkhla", "narathiwat",
-    "satun", "trang", "nakhon si thammarat", "phatthalung", "surat thani",
-    "suratthani", "krabi", "phuket", "ranong", "chumphon",
-    "chiang mai", "chiang rai", "ayutthaya", "nonthaburi", "pathum thani",
-    "nakhon ratchasima", "ubon ratchathani", "khon kaen", "udon thani",
-    "chonburi", "rayong", "prachin buri", "nakhon pathom",
-    "samut prakan", "samut sakhon", "gulf of thailand",
-    "vietnam", "myanmar", "laos", "cambodia", "malaysia",
-}
-
-MIN_LOC_LENGTH = 3
-MIN_LOC_SCORE  = 0.75
-
-
-# ---------------------------------------------------------------------------
-# LOC filtering & deduplication
-# ---------------------------------------------------------------------------
-
-def is_valid_loc(loc: dict) -> bool:
-    """Return True if a LOC entity is worth attempting to geocode."""
-    word  = loc.get("word", "").strip()
-    score = loc.get("score", 0.0)
-    wl    = word.lower().rstrip(".,;-")
-
-    if len(word) < MIN_LOC_LENGTH:
-        return False
-    if word.isdigit():
-        return False
-    if score < MIN_LOC_SCORE:
-        return False
-    if wl in ALWAYS_KEEP_LOCS:
-        return True
-    if wl in FORBIDDEN_LOC_WORDS:
-        return False
-    # Short tokens (≤4 chars) outside the whitelist are usually mistranslation noise
-    if len(wl) <= 4:
-        return False
-    # Sentence fragments are not place names
-    if word.count(" ") > 3:
-        return False
-
-    return True
-
-
-def deduplicate_locs(locs: list[dict]) -> list[str]:
-    """
-    Filter valid LOC entities, sort by NER score (highest first),
-    and return deduplicated name strings.
-    """
-    valid   = [loc for loc in locs if is_valid_loc(loc)]
-    sorted_ = sorted(valid, key=lambda x: x.get("score", 0), reverse=True)
-
-    seen, result = set(), []
-    for loc in sorted_:
-        key = loc["word"].lower().strip()
-        if key not in seen:
-            seen.add(key)
-            result.append(loc["word"].strip())
-
-    return result
-
-
-# ---------------------------------------------------------------------------
-# Persistent cache helpers
-#
-# Cache is the #1 protection against OSM bans — every unique query is stored
-# (including None/failed results) so it is NEVER sent to OSM twice.
-# ---------------------------------------------------------------------------
 
 def load_cache(cache_file: str) -> dict:
     path = Path(cache_file)
     if path.exists():
-        with open(path, "r", encoding="utf-8") as f:
-            cache = json.load(f)
-        logger.info(f"Cache loaded: {len(cache)} entries from {cache_file}")
-        return cache
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                cache = json.load(f)
+            logger.info(f"Cache loaded: {len(cache)} entries from {cache_file}")
+            return cache
+        except Exception as e:
+            logger.warning(f"Failed to load cache: {e}. Starting with empty cache.")
+            return {}
     return {}
 
 
@@ -167,175 +116,293 @@ def save_cache(cache: dict, cache_file: str):
         json.dump(cache, f, indent=2, ensure_ascii=False)
 
 
-# ---------------------------------------------------------------------------
-# Geocoding (with cache + OSM-compliant rate limiting)
-# ---------------------------------------------------------------------------
+def clean_query_component(name: str) -> str:
+    """Bersihkan descriptor administratif agar sesuai dengan indeks OSM."""
+    if not name:
+        return ""
+    import re
+    cleaned = re.sub(
+        r'\s+(?:Province|District|Subdistrict|Village|Community)$',
+        '',
+        name,
+        flags=re.IGNORECASE,
+    )
+    return cleaned.strip()
 
-def geocode_location(query: str, cache: dict, cache_file: str, retries: int = 0) -> dict | None:
+
+def build_candidate_queries(node: dict, is_foreign: bool = False) -> list[tuple[str, str, float]]:
     """
-    Geocode a single location name with caching and OSM-compliant rate limiting.
-
-    - Always appends ", Thailand" for correct geographic context.
-    - Cache is checked FIRST — no network call if result already cached.
-    - None results are also cached to prevent repeat failed lookups.
-    - RateLimiter (above) enforces the 1 req/sec OSM policy automatically.
+    Enhanced Candidate Queries: delegates to build_hierarchical_candidate_queries
+    with bilingual splitting and multi-tier administrative fallback.
     """
-    cache_key = query.lower().strip()
-
-    # --- Cache hit: no network call needed ---
-    if cache_key in cache:
-        cached = cache[cache_key]
-        if cached:
-            logger.info(f"    [cache hit] '{query}' → {cached['display_name'][:60]}")
-        else:
-            logger.info(f"    [cache hit] '{query}' → not found (cached)")
-        return cached
-
-    if retries >= MAX_RETRIES:
-        logger.warning(f"    Giving up after {MAX_RETRIES} retries for: '{query}'")
-        cache[cache_key] = None
-        save_cache(cache, cache_file)
-        return None
-
-    # --- Network call ---
-    try:
-        full_query = f"{query}, Thailand"
-        # RateLimiter handles the 1 req/sec delay automatically
-        location   = geocode(full_query)
-
-        result = {
-            "display_name": location.address,
-            "lat":          location.latitude,
-            "lon":          location.longitude,
-            "source_query": query,
-        } if location else None
-
-        # Always cache — including None to avoid re-querying
-        cache[cache_key] = result
-        save_cache(cache, cache_file)
-
-        if result:
-            logger.info(f"    ✓ '{query}' → {result['display_name'][:70]}")
-        else:
-            logger.info(f"    ✗ '{query}' → not found on OSM")
-
-        return result
-
-    except GeocoderTimedOut:
-        logger.warning(f"    Timeout for '{query}', retrying ({retries+1}/{MAX_RETRIES})...")
-        time.sleep(2.0)
-        return geocode_location(query, cache, cache_file, retries + 1)
-
-    except GeocoderServiceError as e:
-        if "429" in str(e):
-            wait = DELAY_ON_429 * (retries + 1)
-            logger.warning(f"    Rate limited (429). Waiting {wait:.0f}s before retry...")
-            time.sleep(wait)
-            return geocode_location(query, cache, cache_file, retries + 1)
-        logger.error(f"    OSM service error for '{query}': {e}")
-        time.sleep(2.0)
-        return None
-
-    except Exception as e:
-        logger.error(f"    Unexpected error for '{query}': {e}")
-        return None
+    return build_hierarchical_candidate_queries(node, is_foreign=is_foreign)
 
 
-# ---------------------------------------------------------------------------
-# Main processor
-# ---------------------------------------------------------------------------
+def geocode_single_node(
+    node: dict,
+    cache: dict,
+    cache_file: str,
+    is_foreign: bool = False,
+    retries: int = 0,
+) -> dict:
+    return enhanced_geocode_single_node(
+        node=node,
+        cache=cache,
+        cache_file=cache_file,
+        is_foreign=is_foreign,
+        retries=retries
+    )
 
-def process_geocoding(input_file: str, output_file: str, cache_file: str) -> list:
+def _legacy_geocode_single_node(
+    node: dict,
+    cache: dict,
+    cache_file: str,
+    is_foreign: bool = False,
+    retries: int = 0,
+) -> dict:
     """
-    Load NER dataset, geocode LOC entities per record, and save.
-
-    Geocoding strategy:
-      - Candidates sorted by NER confidence score (highest first)
-      - First successful geocode result is used; remaining candidates skipped
-      - Cache checked before every network call — only new queries hit OSM
-      - All articles about Thai floods → ", Thailand" appended to every query
-
-    Output adds a "geocoding" field to each record:
-    {
-        "display_name": str,    # full address string from Nominatim/OSM
-        "lat":          float,
-        "lon":          float,
-        "source_query": str     # which LOC name produced this result
-    }
-    or null if no valid location was found / all candidates failed.
+    Geocode satu node lokasi menggunakan multi-tiered hierarchical query + cache + hard geofence validation.
     """
-    try:
-        with open(input_file, "r", encoding="utf-8") as f:
-            records = json.load(f)
-    except FileNotFoundError:
-        logger.error(f"File not found: {input_file}")
-        return []
-    except json.JSONDecodeError as e:
-        logger.error(f"JSON parse error: {e}")
-        return []
+    node_id = node.get('node_id', '')
 
-    cache = load_cache(cache_file)
+    # 1. Cek Cache berdasarkan node_id (dengan validasi geofence)
+    if node_id in cache:
+        cached = cache[node_id]
+        if isinstance(cached, dict):
+            c_lat = cached.get('lat')
+            c_lng = cached.get('lng')
+            if not is_foreign and c_lat is not None and c_lng is not None:
+                if not is_within_thailand(c_lat, c_lng):
+                    # Cache lama memiliki koordinat OOB yang salah sasaran, invalidate!
+                    logger.warning(f"    [Cache Invalidation: OOB] Node {node_id} ({c_lat}, {c_lng}) rejected.")
+                else:
+                    addr = cached.get('formatted_address') or 'no address'
+                    logger.info(f"    [cache hit: {node_id}] '{node.get('text_en')}' → {addr[:60]}")
+                    return cached
+            else:
+                addr = cached.get('formatted_address') or 'no address'
+                logger.info(f"    [cache hit: {node_id}] '{node.get('text_en')}' → {addr[:60]}")
+                return cached
 
-    logger.info(f"Processing {len(records)} records")
-    logger.info(f"Cache already has {len(cache)} entries — these will NOT hit OSM\n")
+    candidate_queries = build_candidate_queries(node, is_foreign=is_foreign)
 
-    results     = []
-    geo_success = 0
-    geo_skipped = 0
-    geo_failed  = 0
+    for q_str, level, base_conf in candidate_queries:
+        q_cache_key = f"q:{q_str.strip().lower()}"
 
-    for i, record in enumerate(records):
-        title     = record.get("title", "")[:65]
-        raw_locs  = record.get("ner_entities", {}).get("LOC", [])
-        loc_names = deduplicate_locs(raw_locs)
-
-        logger.info(f"[{i+1}/{len(records)}] {title}")
-
-        out = dict(record)
-
-        if not loc_names:
-            logger.info("  → No valid LOC entities, skipping geocode.")
-            out["geocoding"] = None
-            results.append(out)
-            geo_skipped += 1
+        # Cek Cache query string
+        if q_cache_key in cache:
+            cached_res = cache[q_cache_key]
+            if isinstance(cached_res, dict):
+                c_lat = cached_res.get('lat')
+                c_lng = cached_res.get('lng')
+                if not is_foreign and c_lat is not None and c_lng is not None and not is_within_thailand(c_lat, c_lng):
+                    # Invalidate OOB query cache
+                    pass
+                else:
+                    result = dict(cached_res)
+                    result["geocode_level"] = level
+                    result["geocode_confidence"] = base_conf
+                    cache[node_id] = result
+                    save_cache(cache, cache_file)
+                    addr = result.get('formatted_address') or 'no address'
+                    logger.info(f"    [query cache hit] '{q_str}' → {addr[:60]}")
+                    return result
             continue
 
-        logger.info(f"  → Candidates (by score): {loc_names}")
+        try:
+            loc = geocode_api(q_str)
+            if loc:
+                res_lat = loc.latitude
+                res_lng = loc.longitude
 
-        geo_result = None
-        for loc_name in loc_names:
-            geo_result = geocode_location(loc_name, cache, cache_file)
-            if geo_result:
-                break   # stop at first successful result
+                # HARD GEOFENCE VALIDATION untuk artikel domestik
+                if not is_foreign and not is_within_thailand(res_lat, res_lng):
+                    logger.warning(f"    ✗ [OOB REJECTED] '{q_str}' → ({res_lat:.4f}, {res_lng:.4f}) outside Thailand! Trying fallback...")
+                    # Coba fallback ke parent jika ada
+                    clean_parents = [clean_query_component(p) for p in node.get('parent_path', []) if clean_query_component(p)]
+                    if clean_parents and level != "PARENT_FALLBACK":
+                        parent_q = f"{', '.join(clean_parents)}, Thailand"
+                        p_loc = geocode_api(parent_q)
+                        if p_loc and is_within_thailand(p_loc.latitude, p_loc.longitude):
+                            fallback_res = {
+                                "lat": p_loc.latitude,
+                                "lng": p_loc.longitude,
+                                "formatted_address": p_loc.address,
+                                "geocode_confidence": 0.70,
+                                "geocode_level": "PARENT_FALLBACK",
+                                "geocode_source": "Nominatim_OSM (Parent Fallback from OOB)",
+                                "source_query": parent_q,
+                            }
+                            cache[node_id] = fallback_res
+                            save_cache(cache, cache_file)
+                            logger.info(f"    ✓ [PARENT_FALLBACK_OOB] '{parent_q}' → ({p_loc.latitude:.5f}, {p_loc.longitude:.5f})")
+                            return fallback_res
 
-        out["geocoding"] = geo_result
-        results.append(out)
+                    # Jika tidak ada parent fallback valid, tolak sepenuhnya
+                    oob_failed = {
+                        "lat": None,
+                        "lng": None,
+                        "formatted_address": None,
+                        "geocode_confidence": 0.0,
+                        "geocode_level": "REJECTED_OUT_OF_BOUNDS",
+                        "geocode_source": "Nominatim_OSM",
+                        "source_query": q_str,
+                    }
+                    cache[node_id] = oob_failed
+                    save_cache(cache, cache_file)
+                    return oob_failed
 
-        if geo_result:
-            geo_success += 1
-        else:
-            geo_failed += 1
-            logger.info(f"  ✗ All candidates failed: {loc_names}")
+                result = {
+                    "lat": res_lat,
+                    "lng": res_lng,
+                    "formatted_address": loc.address,
+                    "geocode_confidence": base_conf,
+                    "geocode_level": level,
+                    "geocode_source": "Nominatim_OSM",
+                    "source_query": q_str,
+                }
+                cache[node_id] = result
+                cache[q_cache_key] = result
+                save_cache(cache, cache_file)
+                logger.info(f"    ✓ [{level}] '{q_str}' → ({loc.latitude:.5f}, {loc.longitude:.5f})")
+                return result
+            else:
+                cache[q_cache_key] = None
+                save_cache(cache, cache_file)
+                logger.info(f"    ✗ '{q_str}' not found on OSM")
 
-    # Save output
+        except GeocoderTimedOut:
+            if retries < MAX_RETRIES:
+                logger.warning(f"    Timeout for '{q_str}', retrying ({retries+1}/{MAX_RETRIES})...")
+                time.sleep(2.0)
+                return geocode_single_node(node, cache, cache_file, is_foreign, retries + 1)
+
+        except GeocoderServiceError as e:
+            if "429" in str(e):
+                logger.warning(f"    Rate limited (429). Waiting {DELAY_ON_429}s...")
+                time.sleep(DELAY_ON_429)
+                return geocode_single_node(node, cache, cache_file, is_foreign, retries + 1)
+            logger.error(f"    OSM service error on '{q_str}': {e}")
+            time.sleep(2.0)
+
+        except Exception as e:
+            logger.error(f"    Unexpected geocoding error on '{q_str}': {e}")
+
+    failed_result = {
+        "lat": None,
+        "lng": None,
+        "formatted_address": None,
+        "geocode_confidence": 0.0,
+        "geocode_level": "FAILED",
+        "geocode_source": "Nominatim_OSM",
+        "source_query": candidate_queries[0][0] if candidate_queries else "",
+    }
+    cache[node_id] = failed_result
+    save_cache(cache, cache_file)
+    return failed_result
+
+
+def enrich_tree_with_geocoding(tree_nodes: list[dict], geocoded_nodes_map: dict[str, dict]):
+    """Update rekursif koordinat pada tree hierarchy di seluruh level kedalaman."""
+    def _enrich_node(node: dict):
+        n_id = node.get('node_id')
+        if n_id in geocoded_nodes_map:
+            geo = geocoded_nodes_map[n_id]
+            node['lat'] = geo.get('lat')
+            node['lng'] = geo.get('lng')
+            node['formatted_address'] = geo.get('formatted_address')
+            node['geocode_confidence'] = geo.get('geocode_confidence')
+            node['geocode_level'] = geo.get('geocode_level')
+        
+        for ch in node.get('children', []):
+            _enrich_node(ch)
+
+    for root in tree_nodes:
+        _enrich_node(root)
+
+
+def process_hierarchical_geocoding(
+    input_file: str = DEFAULT_INPUT_FILE,
+    output_file: str = DEFAULT_OUTPUT_FILE,
+    cache_file: str = DEFAULT_CACHE_FILE,
+) -> list[dict]:
+    """
+    Eksekusi proses Geocoding untuk seluruh artikel dan node lokasi ter-fusi.
+    """
+    logger.info(f"Loading hierarchical fusion dataset from: {input_file}")
+    with open(input_file, "r", encoding="utf-8") as f:
+        records = json.load(f)
+
+    cache = load_cache(cache_file)
+    logger.info(f"Processing geocoding on {len(records)} articles...")
+
+    total_nodes = 0
+    success_exact = 0
+    success_thai = 0
+    success_fallback = 0
+    failed_count = 0
+
+    geocoded_records = []
+    global_geocoded_nodes: dict[str, dict] = {}
+
+    for i, record in enumerate(records):
+        title = record.get("title", "")[:60]
+        thai_text = f"{record.get('title_th', '')} {record.get('content_th', '')}".strip()
+        is_foreign = is_foreign_article(thai_text)
+        fused_nodes = record.get("location_fused_nodes", [])
+        logger.info(f"\n[{i+1}/{len(records)}] {title} (Nodes: {len(fused_nodes)}, Foreign: {is_foreign})")
+
+        enriched_nodes = []
+        for node in fused_nodes:
+            total_nodes += 1
+            geo_res = geocode_single_node(node, cache, cache_file, is_foreign=is_foreign)
+
+            enriched_node = dict(node)
+            enriched_node.update(geo_res)
+            enriched_nodes.append(enriched_node)
+            global_geocoded_nodes[enriched_node['node_id']] = geo_res
+
+            lvl = geo_res.get('geocode_level')
+            if lvl in ('EXACT_HIERARCHICAL', 'EXACT_FOREIGN'):
+                success_exact += 1
+            elif lvl in ('THAI_HIERARCHICAL', 'THAI_FOREIGN', 'THAI_EXACT'):
+                success_thai += 1
+            elif lvl == 'PARENT_FALLBACK':
+                success_fallback += 1
+            else:
+                failed_count += 1
+
+        out_rec = dict(record)
+        out_rec["location_fused_nodes"] = enriched_nodes
+
+        # Update juga hierarchy_tree dengan koordinat
+        hierarchy_tree = [dict(r) for r in record.get("location_hierarchy_tree", [])]
+        enrich_tree_with_geocoding(hierarchy_tree, global_geocoded_nodes)
+        out_rec["location_hierarchy_tree"] = hierarchy_tree
+
+        geocoded_records.append(out_rec)
+
+    # Simpan hasil output ke output_file dan backward-compatible geo_dataset.json
     Path(output_file).parent.mkdir(parents=True, exist_ok=True)
     with open(output_file, "w", encoding="utf-8") as f:
-        json.dump(results, f, indent=2, ensure_ascii=False)
+        json.dump(geocoded_records, f, indent=2, ensure_ascii=False)
 
-    logger.info(f"\n{'='*55}")
-    logger.info(f"✓ Done → {output_file}")
-    logger.info(f"  Total records          : {len(results)}")
-    logger.info(f"  Geocoded successfully  : {geo_success}")
-    logger.info(f"  Skipped (no valid LOC) : {geo_skipped}")
-    logger.info(f"  Failed (LOC not found) : {geo_failed}")
-    logger.info(f"  Cache size (total)     : {len(cache)} entries")
+    legacy_out = "data/processed/geocoder/geo_dataset.json"
+    with open(legacy_out, "w", encoding="utf-8") as f:
+        json.dump(geocoded_records, f, indent=2, ensure_ascii=False)
 
-    return results
+    logger.info(f"\n{'='*60}")
+    logger.info(f"✓ Hierarchical Geocoding complete → {output_file}")
+    logger.info(f"  Total Location Nodes Geocoded: {total_nodes}")
+    logger.info(f"  Exact Hierarchical Matches   : {success_exact} ({(success_exact/max(total_nodes,1))*100:.1f}%)")
+    logger.info(f"  Thai Script Matches          : {success_thai} ({(success_thai/max(total_nodes,1))*100:.1f}%)")
+    logger.info(f"  Parent Fallback Matches      : {success_fallback} ({(success_fallback/max(total_nodes,1))*100:.1f}%)")
+    logger.info(f"  Total Successful Geocodes    : {total_nodes - failed_count} ({((total_nodes - failed_count)/max(total_nodes,1))*100:.1f}%)")
+    logger.info(f"  Failed / Unresolved          : {failed_count} ({(failed_count/max(total_nodes,1))*100:.1f}%)")
+    logger.info(f"  Cache Total Entries          : {len(cache)}")
 
+    return geocoded_records
 
-# ---------------------------------------------------------------------------
-# Entry point
-# ---------------------------------------------------------------------------
 
 if __name__ == "__main__":
-    process_geocoding(INPUT_FILE, OUTPUT_FILE, CACHE_FILE)
+    process_hierarchical_geocoding()

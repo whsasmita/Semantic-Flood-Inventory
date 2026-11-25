@@ -1,0 +1,9 @@
+pythainlp>=5.3.4
+python-crfsuite>=0.9.11
+tqdm>=4.66.0
+transformers>=4.44.0
+torch>=2.2.0
+tiktoken>=0.5.1
+geopy>=2.4.1
+sentencepiece>=0.2.0
+sacremoses>=0.1.1

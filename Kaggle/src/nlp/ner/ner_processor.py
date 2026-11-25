@@ -1,10 +1,24 @@
+import sys
 import json
 import re
 import logging
 from pathlib import Path
 
+# Setup paths for root and local package resolution
+BASE_DIR = Path(__file__).resolve().parents[3]
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
+NER_DIR = Path(__file__).resolve().parent
+if str(NER_DIR) not in sys.path:
+    sys.path.insert(0, str(NER_DIR))
+
 import torch
 from transformers import AutoTokenizer, pipeline
+
+try:
+    from src.nlp.ner.thai_gazetteer import extract_thai_locations
+except ImportError:
+    from thai_gazetteer import extract_thai_locations
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger(__name__)
@@ -13,8 +27,8 @@ logger = logging.getLogger(__name__)
 # Config
 # ---------------------------------------------------------------------------
 
-INPUT_FILE  = "../../data/interim/helsinki_results/dataset_translate.json"
-OUTPUT_FILE = "../../data/processed/nlp_results/ner_dataset.json"
+INPUT_FILE  = BASE_DIR / "data" / "interim" / "nllb_results" / "dataset_translate_nllb.json"
+OUTPUT_FILE = BASE_DIR / "data" / "processed" / "nlp_results" / "dataset_ner.json"
 
 MODEL_NAME          = "dslim/bert-base-NER"
 MAX_TEXT_LENGTH     = 512
@@ -22,84 +36,89 @@ LOC_SCORE_THRESHOLD = 0.75
 
 # ---------------------------------------------------------------------------
 # Buddhist Era (BE) ↔ Common Era (CE) conversion
-#
-# Thailand officially uses the Buddhist Era calendar (พุทธศักราช / พ.ศ.)
-# BE = CE + 543  →  CE = BE - 543
-#
-# Valid BE range in this dataset context: 2500–2599 (CE 1957–2056)
-# Years like 2006 in EN content = Helsinki mistranslated 2549 BE → 2006 CE
-# We detect BE years and attach the CE equivalent for clarity.
 # ---------------------------------------------------------------------------
 
-BE_OFFSET   = 543
-BE_MIN      = 2400   # sanity lower bound
-BE_MAX      = 2599   # sanity upper bound
+BE_OFFSET = 543
+BE_MIN    = 2400
+BE_MAX    = 2599
 
 
 def be_to_ce(be_year: int) -> int:
-    """Convert Buddhist Era year to Common Era year."""
     return be_year - BE_OFFSET
 
 
 def ce_to_be(ce_year: int) -> int:
-    """Convert Common Era year to Buddhist Era year."""
     return ce_year + BE_OFFSET
 
 
 def is_be_year(year: int) -> bool:
-    """Return True if the year integer looks like a Buddhist Era year."""
     return BE_MIN <= year <= BE_MAX
 
 
 # ---------------------------------------------------------------------------
 # Blacklist — Helsinki (Thai→EN) mistranslation artifacts
 #
-# Known root causes from dataset inspection:
-#   "ไทยรัฐออนไลน์" → "U.S." / "according to the U.S."
-#   "ภาคเหนือ/ภาคใต้" → "northern/southern regions of the United States"
+# NOTE: dslim/bert-base-NER is trained on CoNLL-2003 (Western news), so it
+# happily tags any capitalized noun phrase as LOC — including proper nouns
+# that Helsinki-NLP invented because it couldn't translate an OOV Thai
+# toponym. Example seen in real data: "คลองยะกัง" (a local canal in
+# Narathiwat) was mistranslated as "Yangtze River" / "Yangtze Gorge".
+# This list is a living blacklist — keep adding terms as you spot them
+# during manual review of the NER output.
 # ---------------------------------------------------------------------------
 
 FORBIDDEN_NER_LOCS = {
-    # Helsinki artifacts
     "u.s", "u.s.", "u.s.a", "u.s.a.", "united states", "america", "american",
     "u. s", "u. s.",
-    # Generic non-place words
     "road", "street", "floor", "river", "canal", "building", "office",
     "hospital", "school", "market", "mall", "center",
     "north", "south", "east", "west", "northern", "southern", "eastern", "western", "central",
-    # Thai institutional terms mis-tagged as places
     "government", "ministry", "department", "bureau", "committee", "parliament", "senate", "cabinet",
+    # Known Helsinki-NLP mistranslation artifacts (real-world places outside
+    # Thailand that show up because the model hallucinated a substitute for
+    # an untranslatable Thai proper noun):
+    "yangtze", "yangtze river", "yangtze gorge", "great wall", "beijing",
+    "china", "the great wall",
 }
 
 # ---------------------------------------------------------------------------
-# TIME regex patterns (English + Buddhist Era)
+# TIME regex patterns (English + Buddhist Era) — OPTIMIZED v2
 # ---------------------------------------------------------------------------
 
-_MONTHS = (r'(?:January|February|March|April|May|June|July|August|'
-           r'September|October|November|December)')
-_MONTHS_SHORT = (r'(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)')
-_WEEKDAYS = r'(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)'
+_MONTHS = (
+    r'(?:January|February|March|April|May|June|July|August|'
+    r'September|October|November|December)'
+)
+_MONTHS_SHORT = r'(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)'
+_WEEKDAYS     = r'(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)'
+_ORD          = r'(?:st|nd|rd|th)'   # ordinal suffix
 
 TIME_PATTERNS = [
-    # Standard CE dates: "January 12, 2026" / "12 January 2026"
-    rf'\b{_MONTHS}\s+\d{{1,2}},?\s+\d{{4}}\b',
-    rf'\b\d{{1,2}}\s+{_MONTHS}\s+\d{{4}}\b',
-    # Short month: "Nov 21" / "21 Nov 2025"
-    rf'\b{_MONTHS_SHORT}\.?\s+\d{{1,2}},?\s*\d{{0,4}}\b',
-    # Weekdays
-    rf'\b{_WEEKDAYS}\b',
-    # Clock time
-    r'\bat\s+\d{1,2}[:.]\d{2}\s*(?:AM|PM|am|pm)?\b',
-    # ISO date
-    r'\b\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2}))?\b',
-    # Buddhist Era year standalone: "2568" / "in 2568" / "year 2568"
-    r'\b(?:in\s+|year\s+|B\.?E\.?\s*)?(?:25[0-9]{2})\b',
-    # Month + BE year: "November 2568"
+    rf'\b{_MONTHS}\s+\d{{1,2}}{_ORD}?,?\s+\d{{4}}\b',
+    rf'\b\d{{1,2}}{_ORD}?\s+{_MONTHS}\s+\d{{4}}\b',
+    rf'\b{_MONTHS_SHORT}\.?\s+\d{{1,2}}{_ORD}?,?\s+\d{{4}}\b',
+    rf'\b\d{{1,2}}{_ORD}?\s+{_MONTHS_SHORT}\.?\s+\d{{4}}\b',
+
     rf'\b{_MONTHS}\s+25[0-9]{{2}}\b',
     rf'\b{_MONTHS_SHORT}\.?\s+25[0-9]{{2}}\b',
-    # Thai fiscal/rainy season references
+
+    rf'\b{_MONTHS}\s+\d{{1,2}}{_ORD}?\b',
+    rf'\b\d{{1,2}}{_ORD}?\s+{_MONTHS}\b',
+    rf'\b{_MONTHS_SHORT}\.?\s+\d{{1,2}}{_ORD}?\b',
+    rf'\b\d{{1,2}}{_ORD}?\s+{_MONTHS_SHORT}\.?\b',
+
+    rf'\b{_WEEKDAYS}\b',
+
+    r'\bat\s+\d{1,2}[:.]\d{2}\s*(?:AM|PM|am|pm)?\b',
+
+    r'\b\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2}))?\b',
+
+    r'\b(?:in\s+|year\s+|B\.?E\.?\s*)?(?:25[0-9]{2})\b',
+
     r'\brainy\s+season\s+(?:of\s+)?(?:25[0-9]{2}|\d{4})\b',
     r'\b(?:fiscal|budget)\s+year\s+(?:25[0-9]{2}|\d{4})\b',
+
+    r'\b(?:last|next|this)\s+(?:week|month|year)\b',
 ]
 
 # ---------------------------------------------------------------------------
@@ -107,23 +126,16 @@ TIME_PATTERNS = [
 # ---------------------------------------------------------------------------
 
 QUANTITY_PATTERNS = [
-    # Water level / depth
     r'\b(?:up\s+to|as\s+high\s+as|depth\s+of|about|approximately|nearly|reaching|around)'
     r'\s+\d[\d.,]*\s*(?:cm|centimeter|meter|meters|m|km|kilometer|kilometers)\b',
     r'\b\d[\d.,]*\s*(?:cm|centimeter|meter|meters)\s*(?:deep|high|tall)?\b',
-    # People / households
     r'\b\d[\d.,]*\s*(?:people|persons|residents|victims|evacuees|refugees)\b',
     r'\b\d[\d.,]*\s*(?:families|households|HH)\b',
-    # Properties
     r'\b\d[\d.,]*\s*(?:houses|buildings|units|structures|villages)\b',
-    # Admin areas
     r'\b\d[\d.,]*\s*(?:districts|subdistricts|provinces|counties|municipalities)\b',
-    # Money (Baht / international)
     r'\b\d[\d.,]*\s*(?:million|billion|thousand)\s*(?:baht|THB|USD|dollars?|฿)?\b',
     r'\b฿\s*\d[\d.,]*(?:\s*(?:million|billion|thousand))?\b',
-    # Percentages
     r'\b\d[\d.,]*\s*(?:percent|%)\b',
-    # Land area
     r'\b\d[\d.,]*\s*(?:rai|hectares?|acres?|sq\.?\s*km|square\s*kilometers?)\b',
 ]
 
@@ -132,11 +144,6 @@ QUANTITY_PATTERNS = [
 # ---------------------------------------------------------------------------
 
 def is_good_translation(content_en: str, content_th: str) -> bool:
-    """
-    Reject content_en if:
-    - Length ratio vs Thai source < 15% (truncated/failed translation)
-    - >25% of chars are digits/commas (number spam from Helsinki chunking bug)
-    """
     if not content_en or not content_en.strip():
         return False
     if content_th and len(content_th) > 100:
@@ -147,27 +154,33 @@ def is_good_translation(content_en: str, content_th: str) -> bool:
 
 
 # ---------------------------------------------------------------------------
-# Regex extractor
+# Regex extractor — with span-aware dedup (longest match wins)
 # ---------------------------------------------------------------------------
 
 def extract_by_regex(text: str, patterns: list, label: str) -> list:
-    """Extract entities using regex patterns, dedup overlapping matches."""
-    results = []
-    seen_spans = set()
+    raw_matches = []
     for pat in patterns:
         for match in re.finditer(pat, text, re.IGNORECASE):
-            span = (match.start(), match.end())
-            if span in seen_spans:
-                continue
-            seen_spans.add(span)
-            results.append({
+            raw_matches.append({
                 "word":         match.group().strip(),
                 "entity_group": label,
                 "score":        1.0,
                 "start":        match.start(),
                 "end":          match.end(),
             })
-    return sorted(results, key=lambda x: x["start"])
+
+    raw_matches.sort(key=lambda x: (x["start"], -(x["end"] - x["start"])))
+
+    results, last_end = [], -1
+    for m in raw_matches:
+        if m["start"] >= last_end:
+            results.append(m)
+            last_end = m["end"]
+        elif m["end"] > last_end and (m["end"] - m["start"]) > (results[-1]["end"] - results[-1]["start"]):
+            results[-1] = m
+            last_end = m["end"]
+
+    return results
 
 
 # ---------------------------------------------------------------------------
@@ -175,17 +188,9 @@ def extract_by_regex(text: str, patterns: list, label: str) -> list:
 # ---------------------------------------------------------------------------
 
 def enrich_be_years(time_entities: list) -> list:
-    """
-    For each TIME entity containing a Buddhist Era year (25xx),
-    attach the CE equivalent and flag it.
-
-    Example:
-      word="2568" → word="2568 BE (2025 CE)"
-    """
     enriched = []
     for ent in time_entities:
         word = ent["word"]
-        # Find all 4-digit numbers that look like BE years
         be_matches = re.findall(r'\b(25\d{2})\b', word)
         if be_matches:
             new_word = word
@@ -201,11 +206,16 @@ def enrich_be_years(time_entities: list) -> list:
 
 
 # ---------------------------------------------------------------------------
-# LOC post-processing (mirrors IndoBERT pipeline structure)
+# LOC post-processing
 # ---------------------------------------------------------------------------
 
 def fix_remaining_subwords(entities: list) -> list:
-    """Merge leftover ## subword tokens from BERT tokenization."""
+    """
+    Safety net only: with aggregation_strategy="simple" the HF pipeline
+    already reconstructs wordpieces (no leading "##" in `word`). This function
+    should rarely do anything in practice, but is kept in case the pipeline
+    config ever changes to "none"/"first".
+    """
     if not entities:
         return []
     fixed   = []
@@ -228,7 +238,6 @@ def fix_remaining_subwords(entities: list) -> list:
 
 
 def dedup_by_span(entities: list) -> list:
-    """Remove overlapping spans, keeping the higher-scored entity."""
     if not entities:
         return []
     sorted_ents = sorted(entities, key=lambda e: e["start"])
@@ -247,7 +256,6 @@ def dedup_by_span(entities: list) -> list:
 
 
 def filter_loc_entities(entities: list) -> list:
-    """Filter low-quality, forbidden, or artifact LOC entities."""
     clean = []
     for ent in entities:
         word = ent["word"].strip()
@@ -266,7 +274,6 @@ def filter_loc_entities(entities: list) -> list:
 
 
 def process_loc_entities(raw_ner: list) -> list:
-    """Full LOC pipeline: extract → fix subwords → quality filter → dedup → format."""
     loc_raw      = [e for e in raw_ner if e.get("entity_group") in {"LOC", "GPE", "PLC"}]
     loc_fixed    = fix_remaining_subwords(loc_raw)
     loc_filtered = filter_loc_entities(loc_fixed)
@@ -282,6 +289,52 @@ def process_loc_entities(raw_ner: list) -> list:
         }
         for ent in loc_deduped
     ]
+
+
+def fuse_dual_track_locations(thai_text: str, track2_locs: list) -> tuple[list, list, list]:
+    """
+    Dual-Track Entity Fusion (Track 3):
+    - Track 1 (Thai): Lokasi diekstrak langsung dari teks Thai asli via gazetteer + transliterasi RTGS.
+    - Track 2 (English): Lokasi diekstrak via dslim/bert-base-NER dari teks terjemahan Inggris.
+    - Track 3 (Fusion): Menggabungkan kedua track, dengan memprioritaskan Track 1 untuk memastikan
+      akurasi toponim administratif Thailand dan menghindari distorsi terjemahan.
+    """
+    track1_ents = extract_thai_locations(thai_text)
+    fused = []
+    seen_keys = set()
+
+    # 1. Prioritaskan seluruh entitas Track 1 Thai Gazetteer
+    for ent in track1_ents:
+        en_name = ent["text_en"]
+        norm_key = re.sub(r'\b(?:province|district|subdistrict|village|river|canal|basin)\b', '', en_name, flags=re.I).strip().lower()
+        seen_keys.add(norm_key)
+        fused.append({
+            "word":         en_name,
+            "text_th":      ent["text_th"],
+            "category":     ent["category"],
+            "entity_group": "LOC",
+            "score":        round(float(ent["confidence"]), 4),
+            "source":       ent["source"],
+            "track":        "TRACK_1_THAI_GAZETTEER",
+        })
+
+    # 2. Tambahkan entitas Track 2 English BERT NER yang valid & non-duplikat (mis. lokasi internasional/non-gazetteer)
+    for ent in track2_locs:
+        word = ent["word"].strip()
+        norm_word = re.sub(r'\b(?:province|district|subdistrict|village|river|canal|basin)\b', '', word, flags=re.I).strip().lower()
+        if norm_word and norm_word not in seen_keys and len(norm_word) >= 3:
+            seen_keys.add(norm_word)
+            fused.append({
+                "word":         word,
+                "text_th":      "",
+                "category":     "GENERAL_LOCATION",
+                "entity_group": "LOC",
+                "score":        round(float(ent.get("score", 0.8)), 4),
+                "source":       "BERT_NER",
+                "track":        "TRACK_2_ENGLISH_NER",
+            })
+
+    return fused, track1_ents, track2_locs
 
 
 # ---------------------------------------------------------------------------
@@ -301,29 +354,45 @@ class EnglishBERTNERProcessor:
             device=device,
         )
         logger.info("Model loaded.\n")
+        self._schema_warned = False
+
+    def _check_schema(self, record: dict) -> None:
+        """Warn once per run if the expected translation fields are missing,
+        so a broken upstream pipeline doesn't silently degrade NER quality."""
+        if self._schema_warned:
+            return
+        missing = [k for k in ("content_en", "description_en") if k not in record]
+        if missing:
+            logger.warning(
+                f"Input records are missing field(s) {missing}. "
+                f"Falling back to 'sentences_en' / 'title_en' — this uses much "
+                f"less text per article than full content_en and will reduce "
+                f"NER recall. Check your translation step's output schema."
+            )
+            self._schema_warned = True
 
     def _build_text(self, record: dict) -> tuple[str, bool]:
-        """
-        Select best English text for NER.
-        Returns (text, is_content_quality).
-
-        Priority:
-          1. content_en — if translation quality passes heuristic check
-          2. title_en + description_en — fallback
-        """
         content_en = record.get("content_en", "").strip()
         content_th = record.get("content", "").strip()
 
+        # Preferred: full translated content
         if content_en and is_good_translation(content_en, content_th):
             return content_en[:MAX_TEXT_LENGTH * 4], True
 
+        # Fallback 1: reconstruct full text from translated sentence list.
+        sentences_en = record.get("sentences_en") or []
+        if sentences_en:
+            joined = " ".join(s.strip() for s in sentences_en if s and s.strip())
+            if joined and is_good_translation(joined, content_th):
+                return joined[:MAX_TEXT_LENGTH * 4], True
+
+        # Fallback 2: title + description only
         title    = record.get("title_en", "").strip()
         desc     = record.get("description_en", "").strip()
         fallback = f"{title}. {desc}".strip(". ")
         return fallback, False
 
     def _run_ner(self, text: str) -> list:
-        """Run NER with chunking to stay within the model's token limit."""
         if not text or not text.strip():
             return []
 
@@ -347,26 +416,7 @@ class EnglishBERTNERProcessor:
 
     def process(self, input_file: str, output_file: str) -> list:
         """
-        Load translated dataset, run NER, enrich BE years, and save.
-
-        Output record schema:
-        {
-            "url":                 str,
-            "title":               str,   <- English (title_en promoted)
-            "description":         str,   <- English (description_en promoted)
-            "content":             str,   <- English (content_en promoted)
-            "date":                str,
-            "emphasized_keywords": list,
-            "source":              str,
-            "ner_entities": {
-                "LOC":      [{"word", "entity_group", "score", "start", "end"}],
-                "TIME":     [{"word", "entity_group", "score", "start", "end", "calendar"?}],
-                "QUANTITY": [{"word", "entity_group", "score", "start", "end"}]
-            }
-        }
-        Note: Thai original fields dropped; _en fields promoted to base names.
-        TIME entities containing BE years include "calendar": "BE" and
-        the word is formatted as "2568 BE (2025 CE)" for clarity.
+        Load translated dataset, run Dual-Track NER (Thai Gazetteer + English BERT), enrich BE years, and save.
         """
         try:
             with open(input_file, "r", encoding="utf-8") as f:
@@ -378,57 +428,80 @@ class EnglishBERTNERProcessor:
             logger.error(f"JSON parse error: {e}")
             return []
 
-        logger.info(f"Processing {len(records)} records from {input_file}\n")
+        logger.info(f"Processing {len(records)} records with Dual-Track Entity Extraction from {input_file}\n")
 
-        results, used_content, used_fallback = [], 0, 0
+        results, used_content, used_sentences, used_fallback = [], 0, 0, 0
 
         for i, record in enumerate(records):
+            self._check_schema(record)
             text, is_content = self._build_text(record)
 
-            # Build clean output — English only, Thai fields dropped
+            thai_text = f"{record.get('title', '')} {record.get('content', '')}".strip()
+
+            if is_content:
+                source_used = "content_en" if record.get("content_en", "").strip() else "sentences_en"
+            else:
+                source_used = "fallback"
+
             out = {
+                "id":                  record.get("id", str(i+1)),
                 "url":                 record.get("url", ""),
-                "title":               record.get("title_en", ""),
-                "description":         record.get("description_en", ""),
-                "content":             record.get("content_en", ""),
+                "title":               record.get("title_en", "") or record.get("title", ""),
+                "title_th":            record.get("title", ""),
+                "title_en":            record.get("title_en", ""),
+                "description":         record.get("description_en", "") or record.get("description", ""),
+                "description_th":      record.get("description", ""),
+                "description_en":      record.get("description_en", ""),
+                "content":             record.get("content_en", "") or record.get("content", ""),
+                "content_th":          record.get("content", ""),
+                "content_en":          record.get("content_en", ""),
+                "sentences":           record.get("sentences", []),
+                "sentences_en":        record.get("sentences_en", []),
                 "date":                record.get("date", ""),
                 "emphasized_keywords": record.get("emphasized_keywords", []),
                 "source":              record.get("source", ""),
+                "used_content_source": source_used,
             }
 
-            if not text.strip():
+            if not text.strip() and not thai_text.strip():
                 logger.warning(f"  [{i+1}] Empty text, skipping NER: {out['url']}")
                 out["ner_entities"] = {"LOC": [], "TIME": [], "QUANTITY": []}
                 results.append(out)
                 continue
 
-            # NER — model-based LOC
-            raw_ner      = self._run_ner(text)
-            n_raw_loc    = len([e for e in raw_ner if e.get("entity_group") in {"LOC", "GPE", "PLC"}])
-            loc_entities = process_loc_entities(raw_ner)
+            # Track 2: English BERT NER
+            raw_ner = self._run_ner(text)
+            track2_locs = process_loc_entities(raw_ner)
 
-            # Regex-based TIME + BE year enrichment
+            # Track 3: Dual-Track Fusion (Track 1 Thai Gazetteer + Track 2 English BERT)
+            fused_locs, track1_locs, _ = fuse_dual_track_locations(thai_text, track2_locs)
+
+            # TIME & QUANTITY extraction
             time_ents_raw = extract_by_regex(text, TIME_PATTERNS, "TIME")
             time_ents     = enrich_be_years(time_ents_raw)
-
-            # Regex-based QUANTITY
-            qty_ents = extract_by_regex(text, QUANTITY_PATTERNS, "QUANTITY")
+            qty_ents      = extract_by_regex(text, QUANTITY_PATTERNS, "QUANTITY")
 
             out["ner_entities"] = {
-                "LOC":      loc_entities,
+                "LOC":      fused_locs,
                 "TIME":     time_ents,
                 "QUANTITY": qty_ents,
             }
+            out["track_stats"] = {
+                "track_1_thai_gazetteer_count": len(track1_locs),
+                "track_2_english_ner_count":    len(track2_locs),
+                "track_3_fused_loc_count":      len(fused_locs),
+            }
             results.append(out)
 
-            used_content  += is_content
-            used_fallback += not is_content
+            used_content   += source_used == "content_en"
+            used_sentences += source_used == "sentences_en"
+            used_fallback  += source_used == "fallback"
 
             logger.info(
-                f"  [{i+1}/{len(records)}] {'[content]' if is_content else '[fallback]'} "
-                f"{out['title'][:55]} → "
-                f"{len(loc_entities)} LOC (raw {n_raw_loc}) | "
-                f"{len(time_ents)} TIME | {len(qty_ents)} QTY"
+                f"  [{i+1}/{len(records)}] [{source_used}] "
+                f"{out['title'][:50]} → "
+                f"LOC: {len(fused_locs)} (T1: {len(track1_locs)}, T2: {len(track2_locs)}) | "
+                f"TIME: {len(time_ents)} | QTY: {len(qty_ents)}"
             )
 
         Path(output_file).parent.mkdir(parents=True, exist_ok=True)
@@ -436,9 +509,10 @@ class EnglishBERTNERProcessor:
             json.dump(results, f, indent=2, ensure_ascii=False)
 
         logger.info(f"\n✓ Done → {output_file}")
-        logger.info(f"  Total records    : {len(results)}")
-        logger.info(f"  NER from content : {used_content}")
-        logger.info(f"  NER from fallback: {used_fallback}")
+        logger.info(f"  Total records         : {len(results)}")
+        logger.info(f"  NER from content_en    : {used_content}")
+        logger.info(f"  NER from sentences_en  : {used_sentences}")
+        logger.info(f"  NER from fallback only : {used_fallback}")
         return results
 
 

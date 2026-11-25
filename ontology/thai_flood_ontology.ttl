@@ -1,0 +1,306 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix geo: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix flood: <http://example.org/ontology/flood#> .
+@prefix res: <http://example.org/resource/> .
+
+# =============================================================================
+# ONTOLOGY DECLARATION & METADATA
+# =============================================================================
+
+<http://example.org/ontology/flood> a owl:Ontology ;
+    rdfs:label "Thailand Flood Disaster Knowledge Graph Ontology"@en ;
+    rdfs:comment "An OWL ontology for semantic modeling of flood disasters, impacted locations, evacuation shelters, temporal anchors, and damage impacts in Thailand."@en ;
+    owl:versionInfo "1.0.0" .
+
+# =============================================================================
+# CLASS HIERARCHY
+# =============================================================================
+
+# --- 1. Core Event Class ---
+flood:FloodEvent a owl:Class ;
+    rdfs:label "Flood Event"@en , "เหตุการณ์อุทกภัย"@th ;
+    rdfs:comment "Represents a flood incident or disaster situation reported in news and official disaster bulletins."@en .
+
+# --- 2. Location Superclass & Administrative Subclasses ---
+flood:Location a owl:Class ;
+    rdfs:subClassOf geo:SpatialThing ;
+    rdfs:label "Location"@en , "สถานที่"@th ;
+    rdfs:comment "A geographic feature or place entity."@en .
+
+flood:AdministrativeArea a owl:Class ;
+    rdfs:subClassOf flood:Location ;
+    rdfs:label "Administrative Area"@en , "เขตการปกครอง"@th ;
+    rdfs:comment "Superclass for official administrative subdivisions in Thailand."@en .
+
+flood:Province a owl:Class ;
+    rdfs:subClassOf flood:AdministrativeArea ;
+    rdfs:label "Province"@en , "จังหวัด"@th ;
+    rdfs:comment "Level 1 Administrative Subdivision (Changwat), e.g., Chiang Mai, Songkhla, Ayutthaya."@en .
+
+flood:District a owl:Class ;
+    rdfs:subClassOf flood:AdministrativeArea ;
+    rdfs:label "District"@en , "อำเภอ / เขต"@th ;
+    rdfs:comment "Level 2 Administrative Subdivision (Amphoe / Khet), e.g., Hat Yai, Mae Sai, Ao Luek."@en .
+
+flood:Subdistrict a owl:Class ;
+    rdfs:subClassOf flood:AdministrativeArea ;
+    rdfs:label "Subdistrict"@en , "ตำบล / แขวง"@th ;
+    rdfs:comment "Level 3 Administrative Subdivision (Tambon / Khwaeng)."@en .
+
+flood:Village a owl:Class ;
+    rdfs:subClassOf flood:AdministrativeArea ;
+    rdfs:label "Village / Community"@en , "หมู่บ้าน / ชุมชน"@th ;
+    rdfs:comment "Level 4 Community or Village unit (Muban / Chumchon)."@en .
+
+flood:HydroBody a owl:Class ;
+    rdfs:subClassOf flood:Location ;
+    rdfs:label "Hydro Body"@en , "แหล่งน้ำ"@th ;
+    rdfs:comment "Level 5 Hydrological feature such as river, canal, basin, or reservoir (Mae Nam, Khlong, Ang Kep Nam)."@en .
+
+flood:GeneralLocation a owl:Class ;
+    rdfs:subClassOf flood:Location ;
+    rdfs:label "General Location"@en , "สถานที่ทั่วไป"@th ;
+    rdfs:comment "Level 6 Unclassified geographic reference, facility, or landmark."@en .
+
+# --- 3. Temporal Entity Class ---
+flood:TimeEntity a owl:Class ;
+    rdfs:label "Time Entity"@en , "ข้อมูลเวลา"@th ;
+    rdfs:comment "A temporal anchor or date expression associated with the flood event."@en .
+
+# --- 4. Impact Entity Class & Subclasses ---
+flood:ImpactEntity a owl:Class ;
+    rdfs:label "Impact Entity"@en , "ผลกระทบและความเสียหาย"@th ;
+    rdfs:comment "Quantitative metric, casualty figure, or damage measurement resulting from the flood event."@en .
+
+flood:HumanImpact a owl:Class ;
+    rdfs:subClassOf flood:ImpactEntity ;
+    rdfs:label "Human Impact"@en , "ผลกระทบต่อประชากร"@th ;
+    rdfs:comment "Casualties, affected residents, or displaced households."@en .
+
+flood:StructuralImpact a owl:Class ;
+    rdfs:subClassOf flood:ImpactEntity ;
+    rdfs:label "Structural Impact"@en , "ความเสียหายเชิงโครงสร้าง"@th ;
+    rdfs:comment "Damaged homes, collapsed bridges, or inundated buildings."@en .
+
+flood:HydrologicalMetric a owl:Class ;
+    rdfs:subClassOf flood:ImpactEntity ;
+    rdfs:label "Hydrological Metric"@en , "ตัวชี้วัดทางอุทกวิทยา"@th ;
+    rdfs:comment "Water depth, rainfall level in millimeters, or discharge volume."@en .
+
+
+# =============================================================================
+# OBJECT PROPERTIES (BIDIRECTIONAL & HIERARCHICAL)
+# =============================================================================
+
+# --- 1. Flood Occurrence Location (Bidirectional) ---
+flood:hasLocation_Flood a owl:ObjectProperty ;
+    rdfs:domain flood:FloodEvent ;
+    rdfs:range flood:Location ;
+    owl:inverseOf flood:isFloodLocationOf ;
+    rdfs:label "has location (flood occurrence)"@en , "เกิดน้ำท่วม ณ สถานที่"@th ;
+    rdfs:comment "Connects a FloodEvent to the geographic location where flood inundation actually occurred."@en .
+
+flood:isFloodLocationOf a owl:ObjectProperty ;
+    rdfs:domain flood:Location ;
+    rdfs:range flood:FloodEvent ;
+    owl:inverseOf flood:hasLocation_Flood ;
+    rdfs:label "is flood location of"@en , "เป็นสถานที่เกิดน้ำท่วมของ"@th ;
+    rdfs:comment "Inverse property connecting a Location back to the FloodEvent(s) that occurred there."@en .
+
+# --- 2. Evacuation / Shelter Location (Bidirectional) ---
+flood:hasLocation_Evacuation a owl:ObjectProperty ;
+    rdfs:domain flood:FloodEvent ;
+    rdfs:range flood:Location ;
+    owl:inverseOf flood:isEvacuationLocationOf ;
+    rdfs:label "has location (evacuation/shelter)"@en , "มีสถานที่อพยพ/ศูนย์พักพิง ณ"@th ;
+    rdfs:comment "Connects a FloodEvent to the location designated as an evacuation center, shelter, or safe destination."@en .
+
+flood:isEvacuationLocationOf a owl:ObjectProperty ;
+    rdfs:domain flood:Location ;
+    rdfs:range flood:FloodEvent ;
+    owl:inverseOf flood:hasLocation_Evacuation ;
+    rdfs:label "is evacuation location of"@en , "เป็นสถานที่อพยพ/ศูนย์พักพิงของ"@th ;
+    rdfs:comment "Inverse property connecting an evacuation shelter location back to the FloodEvent."@en .
+
+# --- 3. Spatial Hierarchy (Bidirectional & Transitive) ---
+flood:hasParentLocation a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:domain flood:Location ;
+    rdfs:range flood:Location ;
+    owl:inverseOf flood:hasSubLocation ;
+    rdfs:label "has parent location"@en , "อยู่ในเขตการปกครองระดับเหนือกว่า"@th ;
+    rdfs:comment "Hierarchical containment relation linking a child administrative area/POI to its parent (e.g., District -> Province)."@en .
+
+flood:hasSubLocation a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:domain flood:Location ;
+    rdfs:range flood:Location ;
+    owl:inverseOf flood:hasParentLocation ;
+    rdfs:label "has sub-location"@en , "ครอบคลุมพื้นที่ย่อย"@th ;
+    rdfs:comment "Hierarchical containment relation linking a parent administrative area to its child areas."@en .
+
+# --- 4. Temporal Relationship (Bidirectional) ---
+flood:occursOnDate a owl:ObjectProperty ;
+    rdfs:domain flood:FloodEvent ;
+    rdfs:range flood:TimeEntity ;
+    owl:inverseOf flood:isDateOfFlood ;
+    rdfs:label "occurs on date"@en , "เกิดขึ้นเมื่อวันที่"@th ;
+    rdfs:comment "Connects a FloodEvent to a TimeEntity representing the occurrence or reporting date."@en .
+
+flood:isDateOfFlood a owl:ObjectProperty ;
+    rdfs:domain flood:TimeEntity ;
+    rdfs:range flood:FloodEvent ;
+    owl:inverseOf flood:occursOnDate ;
+    rdfs:label "is date of flood"@en , "เป็นวันที่เกิดเหตุของ"@th ;
+    rdfs:comment "Inverse property connecting a TimeEntity back to the FloodEvent(s)."@en .
+
+# --- 5. Impact Relationship (Bidirectional) ---
+flood:hasImpact a owl:ObjectProperty ;
+    rdfs:domain flood:FloodEvent ;
+    rdfs:range flood:ImpactEntity ;
+    owl:inverseOf flood:isImpactOf ;
+    rdfs:label "has impact"@en , "ส่งผลกระทบ"@th ;
+    rdfs:comment "Connects a FloodEvent to an ImpactEntity describing damage, victims, or loss."@en .
+
+flood:isImpactOf a owl:ObjectProperty ;
+    rdfs:domain flood:ImpactEntity ;
+    rdfs:range flood:FloodEvent ;
+    owl:inverseOf flood:hasImpact ;
+    rdfs:label "is impact of"@en , "เป็นผลกระทบของ"@th ;
+    rdfs:comment "Inverse property connecting an ImpactEntity back to the originating FloodEvent."@en .
+
+
+# =============================================================================
+# DATA PROPERTIES (ATTRIBUTES & LITERALS)
+# =============================================================================
+
+# --- Attributes for flood:FloodEvent ---
+flood:articleId a owl:DatatypeProperty ;
+    rdfs:domain flood:FloodEvent ;
+    rdfs:range xsd:integer ;
+    rdfs:label "article ID"@en .
+
+flood:url a owl:DatatypeProperty ;
+    rdfs:domain flood:FloodEvent ;
+    rdfs:range xsd:anyURI ;
+    rdfs:label "source URL"@en .
+
+flood:title a owl:DatatypeProperty ;
+    rdfs:domain flood:FloodEvent ;
+    rdfs:range xsd:string ;
+    rdfs:label "title"@en .
+
+flood:titleTh a owl:DatatypeProperty ;
+    rdfs:domain flood:FloodEvent ;
+    rdfs:range xsd:string ;
+    rdfs:label "title (Thai)"@th .
+
+flood:titleEn a owl:DatatypeProperty ;
+    rdfs:domain flood:FloodEvent ;
+    rdfs:range xsd:string ;
+    rdfs:label "title (English)"@en .
+
+flood:publishDate a owl:DatatypeProperty ;
+    rdfs:domain flood:FloodEvent ;
+    rdfs:range xsd:string ;
+    rdfs:label "publish date"@en .
+
+flood:source a owl:DatatypeProperty ;
+    rdfs:domain flood:FloodEvent ;
+    rdfs:range xsd:string ;
+    rdfs:label "news source agency"@en .
+
+flood:contentSummary a owl:DatatypeProperty ;
+    rdfs:domain flood:FloodEvent ;
+    rdfs:range xsd:string ;
+    rdfs:label "content summary"@en .
+
+# --- Attributes for flood:Location ---
+flood:nodeId a owl:DatatypeProperty ;
+    rdfs:domain flood:Location ;
+    rdfs:range xsd:string ;
+    rdfs:label "spatial node ID"@en .
+
+flood:nameTh a owl:DatatypeProperty ;
+    rdfs:domain flood:Location ;
+    rdfs:range xsd:string ;
+    rdfs:label "location name (Thai)"@th .
+
+flood:nameEn a owl:DatatypeProperty ;
+    rdfs:domain flood:Location ;
+    rdfs:range xsd:string ;
+    rdfs:label "location name (English)"@en .
+
+flood:adminLevel a owl:DatatypeProperty ;
+    rdfs:domain flood:Location ;
+    rdfs:range xsd:integer ;
+    rdfs:label "administrative level"@en .
+
+flood:category a owl:DatatypeProperty ;
+    rdfs:domain flood:Location ;
+    rdfs:range xsd:string ;
+    rdfs:label "category"@en .
+
+flood:formattedAddress a owl:DatatypeProperty ;
+    rdfs:domain flood:Location ;
+    rdfs:range xsd:string ;
+    rdfs:label "formatted address"@en .
+
+flood:geocodeConfidence a owl:DatatypeProperty ;
+    rdfs:domain flood:Location ;
+    rdfs:range xsd:double ;
+    rdfs:label "geocoding confidence score"@en .
+
+flood:geocodeLevel a owl:DatatypeProperty ;
+    rdfs:domain flood:Location ;
+    rdfs:range xsd:string ;
+    rdfs:label "geocoding matched level"@en .
+
+# WGS84 Geo Coordinates
+geo:lat a owl:DatatypeProperty ;
+    rdfs:domain flood:Location ;
+    rdfs:range xsd:double ;
+    rdfs:label "latitude"@en .
+
+geo:long a owl:DatatypeProperty ;
+    rdfs:domain flood:Location ;
+    rdfs:range xsd:double ;
+    rdfs:label "longitude"@en .
+
+# --- Attributes for flood:TimeEntity ---
+flood:timeExpression a owl:DatatypeProperty ;
+    rdfs:domain flood:TimeEntity ;
+    rdfs:range xsd:string ;
+    rdfs:label "time expression"@en .
+
+flood:normalizedDate a owl:DatatypeProperty ;
+    rdfs:domain flood:TimeEntity ;
+    rdfs:range xsd:string ;
+    rdfs:label "normalized CE date"@en .
+
+flood:calendarSystem a owl:DatatypeProperty ;
+    rdfs:domain flood:TimeEntity ;
+    rdfs:range xsd:string ;
+    rdfs:label "calendar system (BE / CE)"@en .
+
+# --- Attributes for flood:ImpactEntity ---
+flood:rawImpactExpression a owl:DatatypeProperty ;
+    rdfs:domain flood:ImpactEntity ;
+    rdfs:range xsd:string ;
+    rdfs:label "raw impact text"@en .
+
+flood:quantityValue a owl:DatatypeProperty ;
+    rdfs:domain flood:ImpactEntity ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "quantity value"@en .
+
+flood:quantityUnit a owl:DatatypeProperty ;
+    rdfs:domain flood:ImpactEntity ;
+    rdfs:range xsd:string ;
+    rdfs:label "quantity unit"@en .
+
+flood:impactType a owl:DatatypeProperty ;
+    rdfs:domain flood:ImpactEntity ;
+    rdfs:range xsd:string ;
+    rdfs:label "impact category type"@en .
