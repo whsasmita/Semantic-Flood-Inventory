@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 from typing import List, Optional
 from pydantic import BaseModel
-from fastapi import FastAPI, HTTPException, BackgroundTasks
+from fastapi import FastAPI, APIRouter, HTTPException, BackgroundTasks
 from fastapi.middleware.cors import CORSMiddleware
 
 # Setup sys.path
@@ -45,7 +45,10 @@ class BatchProcessRequest(BaseModel):
     limit: int = 20
 
 
-@app.get("/api/nlp/health")
+nlp_router = APIRouter(prefix="/nlp")
+
+
+@nlp_router.get("/health")
 def health_check():
     """Health check endpoint."""
     import torch
@@ -65,7 +68,7 @@ def health_check():
     }
 
 
-@app.post("/api/nlp/translate/{article_id}")
+@nlp_router.post("/translate/{article_id}")
 def run_translation(article_id: int):
     """
     Step 1: Run Preprocessing & NLLB Machine Translation for single article.
@@ -83,7 +86,7 @@ def run_translation(article_id: int):
         raise HTTPException(status_code=500, detail=f"Translation failed: {str(e)}")
 
 
-@app.post("/api/nlp/extract/{article_id}")
+@nlp_router.post("/extract/{article_id}")
 def run_extraction_and_geocoding(article_id: int):
     """
     Step 2: Run Dual-Track NER, Hierarchical Fusion, and OSM Geocoding for single article.
@@ -101,7 +104,7 @@ def run_extraction_and_geocoding(article_id: int):
         raise HTTPException(status_code=500, detail=f"Extraction & Geocoding failed: {str(e)}")
 
 
-@app.post("/api/nlp/process-full/{article_id}")
+@nlp_router.post("/process-full/{article_id}")
 def run_full_pipeline_single(article_id: int):
     """
     Run Complete End-to-End Pipeline (Translate -> NER -> Geocode) for single article.
@@ -117,7 +120,7 @@ def run_full_pipeline_single(article_id: int):
         raise HTTPException(status_code=500, detail=f"Pipeline processing failed: {str(e)}")
 
 
-@app.post("/api/nlp/batch-process")
+@nlp_router.post("/batch-process")
 def run_batch_pipeline(req: BatchProcessRequest):
     """
     Batch process articles (either provided article_ids or all pending 'SCRAPED' articles).
@@ -154,6 +157,10 @@ def run_batch_pipeline(req: BatchProcessRequest):
         "results": results,
         "errors": errors
     }
+
+
+app.include_router(nlp_router, prefix="/api/v1")
+app.include_router(nlp_router, prefix="/api", include_in_schema=False)
 
 
 if __name__ == "__main__":
