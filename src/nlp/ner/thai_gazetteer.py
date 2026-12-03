@@ -8,7 +8,9 @@ Menyediakan:
 4. Transliterasi otomatis berbasis Royal Thai General System (RTGS) sebagai fallback
 """
 
+import json
 import re
+from pathlib import Path
 from typing import TypedDict
 import pythainlp
 from pythainlp.corpus import provinces
@@ -191,7 +193,32 @@ KNOWN_ADMIN_GAZETTEER: dict[str, dict[str, str]] = {
     'ประตูระบายน้ำบางนราตอนบน': {'en': 'Upper Bang Nara Sluice Gate', 'type': 'INFRASTRUCTURE', 'province': 'Narathiwat'},
     'ประตูระบายน้ำคลองลำเบ็ด': {'en': 'Lam Bet Canal Sluice Gate', 'type': 'INFRASTRUCTURE', 'province': 'Phatthalung'},
     'ประตูระบายน้ำแม่น้ำตรัง': {'en': 'Trang River Sluice Gate', 'type': 'INFRASTRUCTURE', 'province': 'Trang'},
+    # National Dams & Major Rivers (Canonical Nationwide Resolution)
+    'เขื่อนเจ้าพระยา': {'en': 'Chao Phraya Dam', 'type': 'INFRASTRUCTURE', 'province': 'Chai Nat'},
+    'เขื่อนภูมิพล': {'en': 'Bhumibol Dam', 'type': 'INFRASTRUCTURE', 'province': 'Tak'},
+    'เขื่อนสิริกิติ์': {'en': 'Sirikit Dam', 'type': 'INFRASTRUCTURE', 'province': 'Uttaradit'},
+    'เขื่อนป่าสักชลสิทธิ์': {'en': 'Pasak Jolasid Dam', 'type': 'INFRASTRUCTURE', 'province': 'Lopburi'},
+    'แม่น้ำโขง': {'en': 'Mekong River', 'type': 'RIVER', 'province': 'Nakhon Phanom'},
+    'แม่น้ำยม': {'en': 'Yom River', 'type': 'RIVER', 'province': 'Sukhothai'},
+    'แม่น้ำน่าน': {'en': 'Nan River', 'type': 'RIVER', 'province': 'Nan'},
+    'แม่น้ำชี': {'en': 'Chi River', 'type': 'RIVER', 'province': 'Khon Kaen'},
+    'แม่น้ำมูล': {'en': 'Mun River', 'type': 'RIVER', 'province': 'Ubon Ratchathani'},
+    'แม่น้ำป่าสัก': {'en': 'Pa Sak River', 'type': 'RIVER', 'province': 'Saraburi'},
+    'แม่น้ำท่าจีน': {'en': 'Tha Chin River', 'type': 'RIVER', 'province': 'Suphan Buri'},
+    'ทำเนียบรัฐบาล': {'en': 'Dusit District', 'type': 'DISTRICT', 'province': 'Bangkok'},
+    'กระทรวงการคลัง': {'en': 'Phaya Thai District', 'type': 'DISTRICT', 'province': 'Bangkok'},
 }
+
+# Load verified 427-district OpenStreetMap Thailand Amphoe Gazetteer separately
+# (Used for prefix-guarded district extraction & canonical District -> Province lookup without false substring matches on short words like 'คง'/'สอง')
+AMPHOE_PROVINCE_GAZETTEER: dict[str, dict[str, str]] = {}
+_AMPHOE_GAZ_PATH = Path(__file__).resolve().parent / "thai_amphoe_gazetteer.json"
+if _AMPHOE_GAZ_PATH.exists():
+    try:
+        with open(_AMPHOE_GAZ_PATH, "r", encoding="utf-8") as _f:
+            AMPHOE_PROVINCE_GAZETTEER = json.load(_f)
+    except Exception:
+        AMPHOE_PROVINCE_GAZETTEER = {}
 
 
 # ---------------------------------------------------------------------------
@@ -222,7 +249,7 @@ DOMAIN_AGENCIES_GLOSSARY: dict[str, str] = {
 # ---------------------------------------------------------------------------
 
 def transliterate_thai_name(name_th: str) -> str:
-    """Transliterasi nama Thai ke alfabet Latin menggunakan aturan RTGS resmi (Royin)."""
+    """Transliterasi nama Thai ke alfabet Latin menggunakan aturan RTGS resmi (Royin) bebas sisa diakritik."""
     if not name_th or not name_th.strip():
         return ""
     try:
@@ -232,6 +259,14 @@ def transliterate_thai_name(name_th: str) -> str:
             rom = romanize(name_th.strip())
         except Exception:
             rom = name_th.strip()
+    thai_mark_map = {
+        "ะ": "a", "า": "a", "ิ": "i", "ี": "i", "ึ": "ue", "ื": "ue",
+        "ุ": "u", "ู": "u", "เ": "e", "แ": "ae", "โ": "o", "ำ": "am",
+        "ใ": "ai", "ไ": "ai", "็": "", "์": "", "่": "", "้": "", "๊": "", "๋": ""
+    }
+    for k_m, v_m in thai_mark_map.items():
+        rom = rom.replace(k_m, v_m)
+    rom = re.sub(r'[\u0E00-\u0E7F]+', '', rom)
     cleaned = re.sub(r'\s+', ' ', rom).strip().title()
     return cleaned
 
@@ -292,6 +327,9 @@ ADMIN_STOPWORDS_PER_TOKEN: set[str] = {
     'ผู้ใหญ่บ้าน', 'เพื่อนบ้าน',
     # Verb & headline delimiters to avoid merging into location names
     'พบ', 'ลุย', 'เร่ง', 'จ่อ', 'เผย', 'เข้า', 'เห็น', 'เจอ', 'ติด', 'ค้าง',
+    'กระทบ', 'ประกอบด้วย', 'ใช้', 'ไป', 'รถ', 'นาน', 'บาดาล', 'จมบาดาล', 'ตามมา', 'ติดๆ',
+    'บริเวณ', 'สถานีตำรวจ', 'โรงพยาบาล', 'โรงเรียน', 'ตลาด', 'คลี่คลาย', 'ปกติ', 'เตรียม', 'พร้อม',
+    'ธรรมนัส', 'พรหมเผ่า', 'ณัฐพล', 'นาคพาณิชย์', 'ประยุทธ์', 'จันทร์โอชา', 'อนุทิน', 'แพทองธาร',
 }
 
 FOREIGN_INDICATORS: set[str] = {
@@ -384,10 +422,15 @@ def extract_thai_locations(text: str) -> list[dict]:
             else:
                 _add_loc(p_th, f"{p_en} Province", 'PROVINCE', 1.0, 'PROVINCE_GAZETTEER')
 
-    # 2. Match Known Amphoe, Tambon, & Hydrological features
+    # 2. Match Known Curated Amphoe, Tambon, & Hydrological features
     for k_th, meta in KNOWN_ADMIN_GAZETTEER.items():
         if k_th in text:
             _add_loc(k_th, meta['en'], meta['type'], 0.98, 'ADMIN_GAZETTEER')
+
+    # 2b. Match Verified 427 Amphoes when explicitly prefixed by อำเภอ / อ. / เขต (prevents short verb/number collisions)
+    for amp_th, meta in AMPHOE_PROVINCE_GAZETTEER.items():
+        if amp_th in text and re.search(rf'(?<![ก-ฮ\u0E00-\u0E7F\.])(?:อำเภอ|อ\.|เขต)\s*{re.escape(amp_th)}', text):
+            _add_loc(amp_th, meta['en'], meta['type'], 0.98, 'AMPHOE_OSM_GAZETTEER')
 
     # 3. Context Filter: Untuk berita luar negeri (China, dll.), skip pattern RTGS Thai
     #    dan biarkan Track 2 (BERT NER) mengekstrak toponim internasional.
@@ -397,7 +440,14 @@ def extract_thai_locations(text: str) -> list[dict]:
     # 4. Pattern Extraction untuk entitas administratif lokal baru (dengan tokenized boundaries)
     clean_text = text
 
-    # Pre-clean akronim organisasi resmi yang berisiko bentrok dengan singkatan administratif
+    # Pre-clean pangkat militer/kepolisian, gelar, dan akronim organisasi resmi yang berisiko bentrok dengan 'อ.'/'ต.'/'จ.'
+    clean_text = re.sub(
+        r'(?:พล\.ต\.อ\.|พล\.ต\.ท\.|พล\.ต\.ต\.|พล\.ร\.อ\.|พล\.อ\.อ\.|พล\.อ\.|พล\.ท\.|พล\.ต\.|'
+        r'พ\.ต\.อ\.|พ\.ต\.ท\.|พ\.ต\.ต\.|พ\.อ\.|พ\.ท\.|พ\.ต\.|ร\.ต\.อ\.|ร\.อ\.|ร\.ท\.|ร\.ต\.|'
+        r'จ\.ส\.อ\.|ส\.ต\.อ\.|กอ\.รมน\.|ศปช\.|รมว\.|รมช\.|ผอ\.|ส\.ส\.|ส\.ว\.|ดร\.)\s*[ก-ฮ\u0E00-\u0E7F]*',
+        ' ',
+        clean_text,
+    )
     clean_text = re.sub(r'กกต\.', ' ', clean_text)
     clean_text = re.sub(r'นอภ\.', ' ', clean_text)
     clean_text = re.sub(r'ผวจ\.', ' ', clean_text)
@@ -419,10 +469,10 @@ def extract_thai_locations(text: str) -> list[dict]:
     clean_text = re.sub(r'บ้านจัดสรร', ' ', clean_text)
 
     prefix_patterns = [
-        (r'(?<![ก-ฮ\u0E00-\u0E7F])(?:อำเภอ|อ\.)\s*', 'DISTRICT', 'District'),
-        (r'(?<![ก-ฮ\u0E00-\u0E7F])(?:ตำบล|ต\.)\s*', 'SUBDISTRICT', 'Subdistrict'),
-        (r'(?<![ก-ฮ\u0E00-\u0E7F])(?:บ้าน|ชุมชน)\s*', 'VILLAGE', 'Village'),
-        (r'(?<![ก-ฮ\u0E00-\u0E7F])(?:แม่น้ำ|คลอง|ลุ่มน้ำ|อ่างเก็บน้ำ|เขื่อน|ประตูระบายน้ำ)\s*', 'HYDRO_BODY', ''),
+        (r'(?<![ก-ฮ\u0E00-\u0E7F\.])(?:อำเภอ|อ\.)\s*', 'DISTRICT', 'District'),
+        (r'(?<![ก-ฮ\u0E00-\u0E7F\.])(?:ตำบล|ต\.)\s*', 'SUBDISTRICT', 'Subdistrict'),
+        (r'(?<![ก-ฮ\u0E00-\u0E7F\.])(?:บ้าน|ชุมชน)\s*', 'VILLAGE', 'Village'),
+        (r'(?<![ก-ฮ\u0E00-\u0E7F\.])(?:แม่น้ำ|คลอง|ลุ่มน้ำ|อ่างเก็บน้ำ|เขื่อน|ประตูระบายน้ำ)\s*', 'HYDRO_BODY', ''),
     ]
 
     existing_thai_names = {l['text_th'] for l in locations.values()}

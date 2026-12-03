@@ -61,6 +61,9 @@ from src.geocoder.geocoder_data import (
 )
 from src.ontology.build_rdf_graph import (
     is_valid_coordinate,
+    detect_node_role_with_score,
+    classify_article_location_roles,
+    _split_fine_english_sentences,
     EVAC_KEYWORDS_TH,
     EVAC_GENERAL_TH,
     FLOOD_KEYWORDS_TH,
@@ -190,98 +193,16 @@ def translate_text_nllb(text: str, max_length: int = 256) -> str:
     return res[0] if res else ""
 
 
-# Extended Contextual Keywords for Semantic Role Disambiguation
-EXTENDED_EVAC_KEYWORDS_TH = EVAC_KEYWORDS_TH + ['ศูนย์อพยพ', 'พื้นที่ปลอดภัย', 'พักพิง']
-EXTENDED_FLOOD_KEYWORDS_TH = FLOOD_KEYWORDS_TH + [
-    'น้ำป่า', 'ดินโคลนถล่ม', 'วิกฤต', 'ประสบภัย', 'พื้นที่เสี่ยง', 'ท่วม', 'จมน้ำ',
-    'ระดับน้ำ', 'หลาก', 'ล้นตลิ่ง', 'เสียหาย', 'ระบายน้ำ'
-]
-EXTENDED_EVAC_KEYWORDS_EN = EVAC_KEYWORDS_EN + ['safe haven', 'evacuation zone', 'sheltered in', 'relocated']
-EXTENDED_FLOOD_KEYWORDS_EN = FLOOD_KEYWORDS_EN + [
-    'landslide', 'mudslide', 'disaster area', 'affected area', 'damage', 'inundated',
-    'overflowing', 'crest', 'rising water', 'crisis', 'emergency'
-]
-
-# Relief/Volunteer Origin Cues (Prevent non-hazard origins like Area B from being tagged as FLOOD)
-ORIGIN_KEYWORDS_TH = [
-    'จาก', 'มาจาก', 'เดินทางมาจาก', 'อาสาสมัครจาก', 'ส่งความช่วยเหลือจาก',
-    'ทีมกู้ภัยจาก', 'บินมาจาก', 'ระดมกำลังจาก', 'หน่วยกู้ภัยจาก'
-]
-ORIGIN_KEYWORDS_EN = [
-    'from', 'originating from', 'dispatched from', 'traveled from',
-    'volunteers from', 'personnel from', 'relief from', 'deployed from'
-]
-
-
 def _detect_sentence_semantic_role(node: dict, sentences_th: list[str], sentences_en: list[str]) -> str:
     """
     Determine whether a location entity is:
-    - EVACUATION: safe zone, shelter, relocation destination (e.g. Area C)
-    - FLOOD: inundated disaster zone / hazard site (e.g. Area A)
-    - GENERAL: unaffected origin of volunteers/relief, administrative headquarters (e.g. Area B)
+    - EVACUATION: safe zone, shelter, relocation destination
+    - FLOOD: active inundated disaster zone / hazard site (strict proximity, non-advisory)
+    - GENERAL: advisory/forecast/watch-list area, origin of volunteers/relief, or broad container
     """
-    name_th = node.get("text_th", "")
-    name_en = node.get("text_en", "")
-    has_evac_cue = False
-    has_flood_cue = False
-    is_origin_cue = False
-
-    if name_th and sentences_th:
-        for s in sentences_th:
-            if name_th in s:
-                pos_loc = s.find(name_th)
-                # Check evacuation cues
-                if any(kw in s for kw in EXTENDED_EVAC_KEYWORDS_TH):
-                    has_evac_cue = True
-                elif any(kw in s for kw in EVAC_GENERAL_TH):
-                    pos_evac = s.find('อพยพ')
-                    if abs(pos_loc - pos_evac) <= 40:
-                        has_evac_cue = True
-
-                # Check origin / relief agent cues (e.g., "อาสาสมัครจาก กรุงเทพฯ")
-                for okw in ORIGIN_KEYWORDS_TH:
-                    pos_origin = s.find(okw)
-                    if pos_origin != -1 and 0 <= (pos_loc - (pos_origin + len(okw))) <= 15:
-                        is_origin_cue = True
-                        break
-
-                # Check flood hazard cues
-                if any(kw in s for kw in EXTENDED_FLOOD_KEYWORDS_TH):
-                    has_flood_cue = True
-
-    if not (has_evac_cue and has_flood_cue) and name_en and sentences_en:
-        for para in sentences_en:
-            fine_sents = re.split(r'\.\s+', para)
-            for s in fine_sents:
-                m_loc = re.search(rf'\b{re.escape(name_en)}\b', s, re.IGNORECASE)
-                if m_loc:
-                    # Check evacuation cues
-                    if any(re.search(rf'\b{re.escape(kw)}\b', s, re.IGNORECASE) for kw in EXTENDED_EVAC_KEYWORDS_EN):
-                        m_kws = [m for m in (re.search(rf'\b{re.escape(kw)}\b', s, re.IGNORECASE) for kw in EXTENDED_EVAC_KEYWORDS_EN) if m]
-                        if m_kws:
-                            m_kw = m_kws[0]
-                            if abs(m_loc.start() - m_kw.start()) <= 80:
-                                has_evac_cue = True
-
-                    # Check origin / relief agent cues (e.g., "volunteers from Bangkok")
-                    for okw in ORIGIN_KEYWORDS_EN:
-                        m_origin = re.search(rf'\b{re.escape(okw)}\s+{re.escape(name_en)}\b', s, re.IGNORECASE)
-                        if m_origin:
-                            is_origin_cue = True
-                            break
-
-                    # Check flood hazard cues
-                    if any(re.search(rf'\b{re.escape(kw)}\b', s, re.IGNORECASE) for kw in EXTENDED_FLOOD_KEYWORDS_EN):
-                        has_flood_cue = True
-
-    if has_evac_cue:
-        return "EVACUATION"
-    if is_origin_cue and not has_evac_cue:
-        # Origin of volunteers/relief without direct evacuation status is strictly GENERAL
-        return "GENERAL"
-    if has_flood_cue:
-        return "FLOOD"
-    return "GENERAL"
+    fine_sents_en = _split_fine_english_sentences(sentences_en)
+    role, _ = detect_node_role_with_score(node, sentences_th, fine_sents_en)
+    return role
 
 
 def translate_article_step(article_id: int) -> dict:
@@ -431,8 +352,6 @@ def extract_and_geocode_step(article_id: int) -> dict:
         if geocode_conf is None:
             geocode_conf = 0.90 if lat is not None else 0.0
 
-        role = _detect_sentence_semantic_role(node, sentences_th, sentences_en)
-
         candidate_loc = {
             "node_id": node.get("node_id"),
             "text_th": node.get("text_th") or node.get("text_en"),
@@ -445,7 +364,7 @@ def extract_and_geocode_step(article_id: int) -> dict:
             "geocode_level": geocode_level,
             "geocode_source": geocode_source,
             "geocode_confidence": geocode_conf,
-            "semantic_role": role,
+            "semantic_role": "GENERAL",
             "parent_path": node.get("parent_path", []),
             "is_foreign": is_foreign
         }
@@ -456,6 +375,18 @@ def extract_and_geocode_step(article_id: int) -> dict:
         candidate_loc["rejection_reason"] = None if valid_coord else reason
 
         resolved_locations.append(candidate_loc)
+
+    # Apply article-wide proximity + hierarchical deduplication role classification
+    has_complete_core = bool(impacts and times and any(r["validation_status"] != "REJECTED" for r in resolved_locations))
+    role_map = classify_article_location_roles(
+        resolved_locations,
+        sentences_th=sentences_th,
+        sentences_en=sentences_en,
+        aid=article_id,
+        ensure_primary_flood=has_complete_core,
+    )
+    for rloc in resolved_locations:
+        rloc["semantic_role"] = role_map.get(rloc.get("node_id"), "GENERAL")
 
     # Save cache if updated
     save_cache(cache, str(cache_path))

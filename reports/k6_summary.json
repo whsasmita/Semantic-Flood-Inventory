@@ -1,0 +1,438 @@
+{
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {
+            "01_Web_UI": {
+                "name": "01_Web_UI",
+                "path": "::01_Web_UI",
+                "id": "ab51c3f0e5c13f9097f6f464ada1e4dc",
+                "groups": {},
+                "checks": {
+                    "Web UI HTTP 200": {
+                        "name": "Web UI HTTP 200",
+                        "path": "::01_Web_UI::Web UI HTTP 200",
+                        "id": "2f5d4c5d4a10734b383723f8715d7583",
+                        "passes": 1871,
+                        "fails": 0
+                    },
+                    "Web UI serves HTML document": {
+                        "path": "::01_Web_UI::Web UI serves HTML document",
+                        "id": "6e3333b6b704520d80485ffc33edc59b",
+                        "passes": 1871,
+                        "fails": 0,
+                        "name": "Web UI serves HTML document"
+                    }
+                }
+            },
+            "02_Admin_Panel_UI": {
+                "name": "02_Admin_Panel_UI",
+                "path": "::02_Admin_Panel_UI",
+                "id": "919db056c131ed24939d4e15e52cdc7a",
+                "groups": {},
+                "checks": {
+                    "Admin Panel UI HTTP 200": {
+                        "name": "Admin Panel UI HTTP 200",
+                        "path": "::02_Admin_Panel_UI::Admin Panel UI HTTP 200",
+                        "id": "6a8574839a33e285482b0171690abae5",
+                        "passes": 1871,
+                        "fails": 0
+                    },
+                    "Admin Panel UI serves HTML document": {
+                        "name": "Admin Panel UI serves HTML document",
+                        "path": "::02_Admin_Panel_UI::Admin Panel UI serves HTML document",
+                        "id": "a0001538f0cf579b366a990f4de8213d",
+                        "passes": 1871,
+                        "fails": 0
+                    }
+                }
+            },
+            "03_REST_API": {
+                "name": "03_REST_API",
+                "path": "::03_REST_API",
+                "id": "4084735aec6f9cac0bb7048ad420241f",
+                "groups": {},
+                "checks": {
+                    "REST /health HTTP 200": {
+                        "name": "REST /health HTTP 200",
+                        "path": "::03_REST_API::REST /health HTTP 200",
+                        "id": "6bf6f543bad146bca0cdb7d54ebccb48",
+                        "passes": 1871,
+                        "fails": 0
+                    },
+                    "REST /health status OK": {
+                        "path": "::03_REST_API::REST /health status OK",
+                        "id": "47fa7ed21994d532b73b9c664244b347",
+                        "passes": 1871,
+                        "fails": 0,
+                        "name": "REST /health status OK"
+                    }
+                }
+            },
+            "04_GraphQL_API": {
+                "checks": {
+                    "GraphQL /health HTTP 200": {
+                        "id": "67fc89c136f848f818c818f00c413fdc",
+                        "passes": 1870,
+                        "fails": 1,
+                        "name": "GraphQL /health HTTP 200",
+                        "path": "::04_GraphQL_API::GraphQL /health HTTP 200"
+                    },
+                    "GraphQL [GetObservatoryOverview] HTTP 200": {
+                        "passes": 1871,
+                        "fails": 0,
+                        "name": "GraphQL [GetObservatoryOverview] HTTP 200",
+                        "path": "::04_GraphQL_API::GraphQL [GetObservatoryOverview] HTTP 200",
+                        "id": "516b11bd19445d948a8c3486f795012c"
+                    },
+                    "GraphQL [GetObservatoryOverview] valid data & no errors": {
+                        "name": "GraphQL [GetObservatoryOverview] valid data & no errors",
+                        "path": "::04_GraphQL_API::GraphQL [GetObservatoryOverview] valid data & no errors",
+                        "id": "e4e9cc62a7d529ff4471fede7b6986cd",
+                        "passes": 1871,
+                        "fails": 0
+                    },
+                    "GraphQL [GetProvincesList] HTTP 200": {
+                        "passes": 1871,
+                        "fails": 0,
+                        "name": "GraphQL [GetProvincesList] HTTP 200",
+                        "path": "::04_GraphQL_API::GraphQL [GetProvincesList] HTTP 200",
+                        "id": "80a5a3a7840df6e8566779c493b110f9"
+                    },
+                    "GraphQL [GetProvincesList] valid data & no errors": {
+                        "passes": 1871,
+                        "fails": 0,
+                        "name": "GraphQL [GetProvincesList] valid data & no errors",
+                        "path": "::04_GraphQL_API::GraphQL [GetProvincesList] valid data & no errors",
+                        "id": "70b29d169626e0c41e9bf131c718e028"
+                    },
+                    "GraphQL [GetProvinceDrilldown] HTTP 200": {
+                        "passes": 1871,
+                        "fails": 0,
+                        "name": "GraphQL [GetProvinceDrilldown] HTTP 200",
+                        "path": "::04_GraphQL_API::GraphQL [GetProvinceDrilldown] HTTP 200",
+                        "id": "df4787c5070ca34907f9ecbd6426f15a"
+                    },
+                    "GraphQL [GetProvinceDrilldown] valid data & no errors": {
+                        "name": "GraphQL [GetProvinceDrilldown] valid data & no errors",
+                        "path": "::04_GraphQL_API::GraphQL [GetProvinceDrilldown] valid data & no errors",
+                        "id": "4f1df1c2b302e0b5a0c9a983ea8ff51d",
+                        "passes": 1871,
+                        "fails": 0
+                    },
+                    "GraphQL [SearchKG] HTTP 200": {
+                        "name": "GraphQL [SearchKG] HTTP 200",
+                        "path": "::04_GraphQL_API::GraphQL [SearchKG] HTTP 200",
+                        "id": "62e9bedbb70038540968392e40dc4585",
+                        "passes": 965,
+                        "fails": 0
+                    },
+                    "GraphQL [SearchKG] valid data & no errors": {
+                        "name": "GraphQL [SearchKG] valid data & no errors",
+                        "path": "::04_GraphQL_API::GraphQL [SearchKG] valid data & no errors",
+                        "id": "7ac3fdda09b27da1f7275ce15f5a2ee1",
+                        "passes": 965,
+                        "fails": 0
+                    },
+                    "GraphQL [GetVisualGraph] HTTP 200": {
+                        "name": "GraphQL [GetVisualGraph] HTTP 200",
+                        "path": "::04_GraphQL_API::GraphQL [GetVisualGraph] HTTP 200",
+                        "id": "0c5a2567d2da5389ea625051afdc2750",
+                        "passes": 906,
+                        "fails": 0
+                    },
+                    "GraphQL [GetVisualGraph] valid data & no errors": {
+                        "name": "GraphQL [GetVisualGraph] valid data & no errors",
+                        "path": "::04_GraphQL_API::GraphQL [GetVisualGraph] valid data & no errors",
+                        "id": "0914e8bfbd37e8a6f14df8a3bac84788",
+                        "passes": 906,
+                        "fails": 0
+                    }
+                },
+                "name": "04_GraphQL_API",
+                "path": "::04_GraphQL_API",
+                "id": "4115016b48b63a83c583754759b8576a",
+                "groups": {}
+            },
+            "05_Core_Pipeline": {
+                "groups": {},
+                "checks": {
+                    "Core Pipeline /nlp/health HTTP 200": {
+                        "name": "Core Pipeline /nlp/health HTTP 200",
+                        "path": "::05_Core_Pipeline::Core Pipeline /nlp/health HTTP 200",
+                        "id": "b23b01da21a0fb1f20b185a07f739ca5",
+                        "passes": 1871,
+                        "fails": 0
+                    },
+                    "Core Pipeline status OK": {
+                        "passes": 1871,
+                        "fails": 0,
+                        "name": "Core Pipeline status OK",
+                        "path": "::05_Core_Pipeline::Core Pipeline status OK",
+                        "id": "c95c7d409fc7170d3922d2a746f6673a"
+                    },
+                    "Core Pipeline /openapi.json HTTP 200": {
+                        "name": "Core Pipeline /openapi.json HTTP 200",
+                        "path": "::05_Core_Pipeline::Core Pipeline /openapi.json HTTP 200",
+                        "id": "7e1ab9e62fedb46817fde24b6c270942",
+                        "passes": 1871,
+                        "fails": 0
+                    }
+                },
+                "name": "05_Core_Pipeline",
+                "path": "::05_Core_Pipeline",
+                "id": "8c876ac45aff5f809ec04273539c3e6f"
+            }
+        },
+        "checks": {}
+    },
+    "metrics": {
+        "http_req_waiting": {
+            "max": 4233.4476,
+            "p(90)": 118.97537000000008,
+            "p(95)": 132.62667,
+            "avg": 96.73655889898433,
+            "min": 42.6964,
+            "med": 87.8117
+        },
+        "group_duration": {
+            "avg": 201.436615446285,
+            "min": 66.758,
+            "med": 96.2021,
+            "max": 4331.7382,
+            "p(90)": 512.92862,
+            "p(95)": 555.9074299999999
+        },
+        "iteration_duration": {
+            "min": 4378.9111,
+            "med": 4999.3218,
+            "max": 9802.9012,
+            "p(90)": 5407.953,
+            "p(95)": 5486.2881,
+            "avg": 5013.406707803314
+        },
+        "sfi_core_pipeline_duration_ms": {
+            "avg": 89.83722124532362,
+            "min": 66.1344,
+            "med": 82.83645,
+            "max": 3946.8158,
+            "p(90)": 95.43997,
+            "p(95)": 106.25119,
+            "thresholds": {
+                "p(95)<3500": false
+            }
+        },
+        "iterations": {
+            "count": 1871,
+            "rate": 7.758438474522176
+        },
+        "data_received": {
+            "count": 52089987,
+            "rate": 216000.51270879744
+        },
+        "http_req_duration{service:core_pipeline}": {
+            "avg": 89.83722124532362,
+            "min": 66.1344,
+            "med": 82.83645,
+            "max": 3946.8158,
+            "p(90)": 95.43997,
+            "p(95)": 106.25119,
+            "thresholds": {
+                "p(95)<3500": false
+            }
+        },
+        "http_req_failed": {
+            "passes": 1,
+            "fails": 18709,
+            "thresholds": {
+                "rate<0.05": false
+            },
+            "value": 0.00005344735435595938
+        },
+        "http_req_duration{service:graphql_api}": {
+            "avg": 104.41316388027839,
+            "min": 42.6964,
+            "med": 97.0837,
+            "max": 2766.8671,
+            "p(90)": 131.28656,
+            "p(95)": 146.3269,
+            "thresholds": {
+                "p(95)<5000": false
+            }
+        },
+        "sfi_graphql_logical_errors": {
+            "passes": 0,
+            "fails": 7484,
+            "thresholds": {
+                "rate<0.05": false
+            },
+            "value": 0
+        },
+        "http_req_duration{service:admin_ui}": {
+            "max": 3421.4344,
+            "p(90)": 102.0528,
+            "p(95)": 109.27725,
+            "avg": 92.63299160876531,
+            "min": 70.1572,
+            "med": 84.0505,
+            "thresholds": {
+                "p(95)<2500": false
+            }
+        },
+        "http_req_duration{service:rest_api}": {
+            "avg": 92.53456071619469,
+            "min": 70.749,
+            "med": 82.8786,
+            "max": 4233.4476,
+            "p(90)": 100.2145,
+            "p(95)": 108.6846,
+            "thresholds": {
+                "p(95)<3000": false
+            }
+        },
+        "http_req_duration{expected_response:true}": {
+            "p(95)": 134.85897999999997,
+            "avg": 97.84059526431102,
+            "min": 66.1344,
+            "med": 88.7871,
+            "max": 4233.4476,
+            "p(90)": 120.44188000000001
+        },
+        "http_req_tls_handshaking": {
+            "avg": 1.472090502405131,
+            "min": 0,
+            "med": 0,
+            "max": 359.676,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_blocked": {
+            "avg": 2.671642977017638,
+            "min": 0,
+            "med": 0,
+            "max": 898.0291,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "data_sent": {
+            "count": 5279412,
+            "rate": 21892.0327010444
+        },
+        "vus_max": {
+            "value": 100,
+            "min": 100,
+            "max": 100
+        },
+        "sfi_rest_api_duration_ms": {
+            "avg": 92.53456071619469,
+            "min": 70.749,
+            "med": 82.8786,
+            "max": 4233.4476,
+            "p(90)": 100.2145,
+            "p(95)": 108.6846,
+            "thresholds": {
+                "p(95)<3000": false
+            }
+        },
+        "http_req_duration": {
+            "avg": 97.83764795296605,
+            "min": 42.6964,
+            "med": 88.7867,
+            "max": 4233.4476,
+            "p(90)": 120.44119000000002,
+            "p(95)": 134.85828999999998,
+            "thresholds": {
+                "p(95)<4000": false
+            }
+        },
+        "http_reqs": {
+            "count": 18710,
+            "rate": 77.58438474522177
+        },
+        "checks": {
+            "passes": 33677,
+            "fails": 1,
+            "thresholds": {
+                "rate>0.95": false
+            },
+            "value": 0.9999703070253578
+        },
+        "http_req_receiving": {
+            "p(90)": 2.205540000000003,
+            "p(95)": 3.5592549999999985,
+            "avg": 0.9593830358097282,
+            "min": 0,
+            "med": 0,
+            "max": 292.5472
+        },
+        "sfi_web_ui_duration_ms": {
+            "avg": 91.46866531266716,
+            "min": 66.758,
+            "med": 83.8586,
+            "max": 2306.5579,
+            "p(90)": 101.3632,
+            "p(95)": 108.3843,
+            "thresholds": {
+                "p(95)<2500": false
+            }
+        },
+        "http_req_duration{service:web_ui}": {
+            "min": 66.758,
+            "med": 83.8586,
+            "max": 2306.5579,
+            "p(90)": 101.3632,
+            "p(95)": 108.3843,
+            "avg": 91.46866531266716,
+            "thresholds": {
+                "p(95)<2500": false
+            }
+        },
+        "sfi_admin_ui_duration_ms": {
+            "p(95)": 109.27725,
+            "avg": 92.63299160876531,
+            "min": 70.1572,
+            "med": 84.0505,
+            "max": 3421.4344,
+            "p(90)": 102.0528,
+            "thresholds": {
+                "p(95)<2500": false
+            }
+        },
+        "http_req_sending": {
+            "med": 0,
+            "max": 11.876,
+            "p(90)": 0.5342,
+            "p(95)": 0.6037549999999999,
+            "avg": 0.14170601817210057,
+            "min": 0
+        },
+        "sfi_graphql_api_duration_ms": {
+            "p(95)": 146.3269,
+            "avg": 104.41316388027839,
+            "min": 42.6964,
+            "med": 97.0837,
+            "max": 2766.8671,
+            "p(90)": 131.28656,
+            "thresholds": {
+                "p(95)<5000": false
+            }
+        },
+        "http_req_connecting": {
+            "avg": 1.0879563228220195,
+            "min": 0,
+            "med": 0,
+            "max": 107.818,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "vus": {
+            "max": 100,
+            "value": 2,
+            "min": 1
+        }
+    },
+    "setup_data": {
+        "token": ""
+    }
+}

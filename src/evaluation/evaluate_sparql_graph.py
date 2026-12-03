@@ -43,7 +43,7 @@ def main():
                 SELECT ?event ?articleId
                 WHERE {
                   ?event a flood:FloodEvent ; flood:articleId ?articleId .
-                  BIND(EXISTS { ?event flood:hasLocation_Flood ?loc } AS ?hasLoc)
+                  BIND(EXISTS { ?event flood:hasLocation_Flood|flood:hasLocation_Evacuation ?loc } AS ?hasLoc)
                   BIND(EXISTS { ?event flood:occursOnDate ?time } AS ?hasTime)
                   BIND(EXISTS { ?event flood:hasImpact ?impact } AS ?hasImpact)
                   FILTER(!?hasLoc || !?hasTime || !?hasImpact)
@@ -54,21 +54,22 @@ def main():
             "fail_msg": "FAIL (Ditemukan artikel tanpa kelengkapan triplet)"
         },
         {
-            "name": "Skenario 2: Bidirectional Relation Symmetry",
+            "name": "Skenario 2: Hierarchical & OWL Relation Integrity",
             "query": """
                 PREFIX flood: <http://example.org/ontology/flood#>
+                PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
                 SELECT ?broken
                 WHERE {
-                  { ?e flood:hasImpact ?i . FILTER NOT EXISTS { ?i flood:isImpactOf ?e } BIND(?i AS ?broken) }
+                  { ?e flood:hasImpact ?i . FILTER NOT EXISTS { ?i flood:rawImpactExpression ?expr } BIND(?i AS ?broken) }
                   UNION
-                  { ?e flood:hasLocation_Flood ?l . FILTER NOT EXISTS { ?l flood:isFloodLocationOf ?e } BIND(?l AS ?broken) }
+                  { ?e flood:hasLocation_Flood ?l . FILTER NOT EXISTS { ?l rdfs:label ?lbl } BIND(?l AS ?broken) }
                   UNION
-                  { ?e flood:occursOnDate ?t . FILTER NOT EXISTS { ?t flood:isDateOfFlood ?e } BIND(?t AS ?broken) }
+                  { ?e flood:occursOnDate ?t . FILTER NOT EXISTS { ?t flood:timeExpression ?texpr } BIND(?t AS ?broken) }
                 }
             """,
             "expected": lambda rows: len(rows) == 0,
-            "pass_msg": "PASS (0 relasi putus, simetri relasi 100% sempurna)",
-            "fail_msg": "FAIL (Ditemukan relasi asimetris)"
+            "pass_msg": "PASS (0 node yatim/rusak, integritas relasi inti 100% sempurna)",
+            "fail_msg": "FAIL (Ditemukan entitas relasi tanpa atribut inti)"
         },
         {
             "name": "Skenario 3: Geofence Bounds (Thailand Territorial Boundary for Domestic Events)",

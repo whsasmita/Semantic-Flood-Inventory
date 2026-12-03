@@ -1,0 +1,2137 @@
+{
+  "กงหรา": {
+    "en": "Kongra District",
+    "type": "DISTRICT",
+    "province": "Phatthalung"
+  },
+  "กบินทร์บุรี": {
+    "en": "Kabinburi District",
+    "type": "DISTRICT",
+    "province": "Prachinburi"
+  },
+  "กระทุ่มแบน": {
+    "en": "Krathum Baen District",
+    "type": "DISTRICT",
+    "province": "Samut Sakhon"
+  },
+  "กระบุรี": {
+    "en": "Kraburi District",
+    "type": "DISTRICT",
+    "province": "Ranong"
+  },
+  "กระสัง": {
+    "en": "Krasang District",
+    "type": "DISTRICT",
+    "province": "Buriram"
+  },
+  "กระแสสินธุ์": {
+    "en": "Krasaesin District",
+    "type": "DISTRICT",
+    "province": "Songkhla"
+  },
+  "กะทู้": {
+    "en": "Kathu District",
+    "type": "DISTRICT",
+    "province": "Phuket"
+  },
+  "กันตัง": {
+    "en": "Kantang District",
+    "type": "DISTRICT",
+    "province": "Trang"
+  },
+  "กันทรวิชัย": {
+    "en": "Kantnwichai District",
+    "type": "DISTRICT",
+    "province": "Maha Sarakham"
+  },
+  "กาญจนดิษฐ์": {
+    "en": "Kayachondit District",
+    "type": "DISTRICT",
+    "province": "Surat Thani"
+  },
+  "กาบัง": {
+    "en": "Kabang District",
+    "type": "DISTRICT",
+    "province": "Yala"
+  },
+  "กาบเชิง": {
+    "en": "Kapchoeng District",
+    "type": "DISTRICT",
+    "province": "Surin"
+  },
+  "กุดจับ": {
+    "en": "Kutchap District",
+    "type": "DISTRICT",
+    "province": "Udon Thani"
+  },
+  "กุมภวาปี": {
+    "en": "Kumpwapi District",
+    "type": "DISTRICT",
+    "province": "Udon Thani"
+  },
+  "ขนอม": {
+    "en": "Khanom District",
+    "type": "DISTRICT",
+    "province": "Nakhon Si Thammarat"
+  },
+  "ขลุง": {
+    "en": "Khlung District",
+    "type": "DISTRICT",
+    "province": "Chanthaburi"
+  },
+  "ขามสะแกแสง": {
+    "en": "Khamsakaesaeng District",
+    "type": "DISTRICT",
+    "province": "Nakhon Ratchasima"
+  },
+  "ขุนตาล": {
+    "en": "Khuntan District",
+    "type": "DISTRICT",
+    "province": "Chiang Rai"
+  },
+  "ขุนยวม": {
+    "en": "Khunyuam District",
+    "type": "DISTRICT",
+    "province": "Mae Hong Son"
+  },
+  "คง": {
+    "en": "Khong District",
+    "type": "DISTRICT",
+    "province": "Nakhon Ratchasima"
+  },
+  "ครบุรี": {
+    "en": "Khraburi District",
+    "type": "DISTRICT",
+    "province": "Nakhon Ratchasima"
+  },
+  "คลองท่อม": {
+    "en": "Khlong Thom District",
+    "type": "DISTRICT",
+    "province": "Krabi"
+  },
+  "คลองลาน": {
+    "en": "Khlonglan District",
+    "type": "DISTRICT",
+    "province": "Kamphaeng Phet"
+  },
+  "คลองหลวง": {
+    "en": "Khlongluang District",
+    "type": "DISTRICT",
+    "province": "Pathum Thani"
+  },
+  "คลองหอยโข่ง": {
+    "en": "Khlong Hoi Khong District",
+    "type": "DISTRICT",
+    "province": "Songkhla"
+  },
+  "คลองใหญ่": {
+    "en": "Khlongain District",
+    "type": "DISTRICT",
+    "province": "Trat"
+  },
+  "ควนกาหลง": {
+    "en": "Khuankanng District",
+    "type": "DISTRICT",
+    "province": "Satun"
+  },
+  "ควนขนุน": {
+    "en": "Khuankhanun District",
+    "type": "DISTRICT",
+    "province": "Phatthalung"
+  },
+  "ควนเนียง": {
+    "en": "Khuan Niang District",
+    "type": "DISTRICT",
+    "province": "Songkhla"
+  },
+  "ควนโดน": {
+    "en": "Khuandon District",
+    "type": "DISTRICT",
+    "province": "Satun"
+  },
+  "คอนสวรรค์": {
+    "en": "Khonsuaan District",
+    "type": "DISTRICT",
+    "province": "Chaiyaphum"
+  },
+  "คอนสาร": {
+    "en": "Khonsan District",
+    "type": "DISTRICT",
+    "province": "Chaiyaphum"
+  },
+  "คีรีมาศ": {
+    "en": "Khirimat District",
+    "type": "DISTRICT",
+    "province": "Sukhothai"
+  },
+  "คูเมือง": {
+    "en": "Khumueang District",
+    "type": "DISTRICT",
+    "province": "Buriram"
+  },
+  "งาว": {
+    "en": "Ngao District",
+    "type": "DISTRICT",
+    "province": "Lampang"
+  },
+  "จอมทอง": {
+    "en": "Chomthong District",
+    "type": "DISTRICT",
+    "province": "Chiang Mai"
+  },
+  "จักราช": {
+    "en": "Chakrat District",
+    "type": "DISTRICT",
+    "province": "Nakhon Ratchasima"
+  },
+  "จัตุรัส": {
+    "en": "Chaturat District",
+    "type": "DISTRICT",
+    "province": "Chaiyaphum"
+  },
+  "จุฬาภรณ์": {
+    "en": "Chulapn District",
+    "type": "DISTRICT",
+    "province": "Nakhon Si Thammarat"
+  },
+  "ฉวาง": {
+    "en": "Chwang District",
+    "type": "DISTRICT",
+    "province": "Nakhon Si Thammarat"
+  },
+  "ชนแดน": {
+    "en": "Chondaen District",
+    "type": "DISTRICT",
+    "province": "Phetchabun"
+  },
+  "ชะอวด": {
+    "en": "Chauat District",
+    "type": "DISTRICT",
+    "province": "Nakhon Si Thammarat"
+  },
+  "ชัยบาดาล": {
+    "en": "Chaibadan District",
+    "type": "DISTRICT",
+    "province": "Lopburi"
+  },
+  "ชาติตระการ": {
+    "en": "Chatitrakan District",
+    "type": "DISTRICT",
+    "province": "Phitsanulok"
+  },
+  "ชุมแพ": {
+    "en": "Chumphae District",
+    "type": "DISTRICT",
+    "province": "Khon Kaen"
+  },
+  "ชุมแสง": {
+    "en": "Chumsaeng District",
+    "type": "DISTRICT",
+    "province": "Nakhon Sawan"
+  },
+  "ช้างกลาง": {
+    "en": "Changklang District",
+    "type": "DISTRICT",
+    "province": "Nakhon Si Thammarat"
+  },
+  "ดอกคำใต้": {
+    "en": "Dokkhamtai District",
+    "type": "DISTRICT",
+    "province": "Phayao"
+  },
+  "ดอนสัก": {
+    "en": "Donsak District",
+    "type": "DISTRICT",
+    "province": "Surat Thani"
+  },
+  "ดอยสะเก็ด": {
+    "en": "Doisaket District",
+    "type": "DISTRICT",
+    "province": "Chiang Mai"
+  },
+  "ดอยหลวง": {
+    "en": "Doiluang District",
+    "type": "DISTRICT",
+    "province": "Chiang Rai"
+  },
+  "ด่านซ้าย": {
+    "en": "Dansai District",
+    "type": "DISTRICT",
+    "province": "Loei"
+  },
+  "ตรอน": {
+    "en": "Tron District",
+    "type": "DISTRICT",
+    "province": "Uttaradit"
+  },
+  "ตะกั่วป่า": {
+    "en": "Takuapa District",
+    "type": "DISTRICT",
+    "province": "Phang Nga"
+  },
+  "ตะพานหิน": {
+    "en": "Taphanin District",
+    "type": "DISTRICT",
+    "province": "Phichit"
+  },
+  "ตะโหมด": {
+    "en": "Tahomt District",
+    "type": "DISTRICT",
+    "province": "Phatthalung"
+  },
+  "ตากใบ": {
+    "en": "Takbai District",
+    "type": "DISTRICT",
+    "province": "Narathiwat"
+  },
+  "ถลาง": {
+    "en": "Thlang District",
+    "type": "DISTRICT",
+    "province": "Phuket"
+  },
+  "ทองแสนขัน": {
+    "en": "Thongsaenkhan District",
+    "type": "DISTRICT",
+    "province": "Uttaradit"
+  },
+  "ทับคล้อ": {
+    "en": "Thapkhlo District",
+    "type": "DISTRICT",
+    "province": "Phichit"
+  },
+  "ทับสะแก": {
+    "en": "Thapsakae District",
+    "type": "DISTRICT",
+    "province": "Prachuap Khiri Khan"
+  },
+  "ทัพทัน": {
+    "en": "Thapthan District",
+    "type": "DISTRICT",
+    "province": "Uthai Thani"
+  },
+  "ทุ่งช้าง": {
+    "en": "Thungchang District",
+    "type": "DISTRICT",
+    "province": "Nan"
+  },
+  "ทุ่งสง": {
+    "en": "Thungtng District",
+    "type": "DISTRICT",
+    "province": "Nakhon Si Thammarat"
+  },
+  "ทุ่งหัวช้าง": {
+    "en": "Thunghuachang District",
+    "type": "DISTRICT",
+    "province": "Lamphun"
+  },
+  "ทุ่งเสลี่ยม": {
+    "en": "Thungselim District",
+    "type": "DISTRICT",
+    "province": "Sukhothai"
+  },
+  "ท่าชนะ": {
+    "en": "Thachana District",
+    "type": "DISTRICT",
+    "province": "Surat Thani"
+  },
+  "ท่าบ่อ": {
+    "en": "Thabo District",
+    "type": "DISTRICT",
+    "province": "Nong Khai"
+  },
+  "ท่าปลา": {
+    "en": "Thapla District",
+    "type": "DISTRICT",
+    "province": "Uttaradit"
+  },
+  "ท่าวังผา": {
+    "en": "Thawangpha District",
+    "type": "DISTRICT",
+    "province": "Nan"
+  },
+  "ท่าศาลา": {
+    "en": "Thasala District",
+    "type": "DISTRICT",
+    "province": "Nakhon Si Thammarat"
+  },
+  "ท่าสองยาง": {
+    "en": "Thasongyang District",
+    "type": "DISTRICT",
+    "province": "Tak"
+  },
+  "ท่าหลวง": {
+    "en": "Thaluang District",
+    "type": "DISTRICT",
+    "province": "Lopburi"
+  },
+  "ท่าอุเทน": {
+    "en": "Thauthen District",
+    "type": "DISTRICT",
+    "province": "Nakhon Phanom"
+  },
+  "ท่าใหม่": {
+    "en": "Thaaim District",
+    "type": "DISTRICT",
+    "province": "Chanthaburi"
+  },
+  "ท้ายเหมือง": {
+    "en": "Thaiemueng District",
+    "type": "DISTRICT",
+    "province": "Phang Nga"
+  },
+  "ธัญบุรี": {
+    "en": "Thanburi District",
+    "type": "DISTRICT",
+    "province": "Pathum Thani"
+  },
+  "ธาตุพนม": {
+    "en": "Thatuphanom District",
+    "type": "DISTRICT",
+    "province": "Nakhon Phanom"
+  },
+  "ธารโต": {
+    "en": "Thanto District",
+    "type": "DISTRICT",
+    "province": "Yala"
+  },
+  "นครชัยศรี": {
+    "en": "Nakhon Chai Si District",
+    "type": "DISTRICT",
+    "province": "Nakhon Pathom"
+  },
+  "นครหลวง": {
+    "en": "Nakhrahluang District",
+    "type": "DISTRICT",
+    "province": "Phra Nakhon Si Ayutthaya"
+  },
+  "นบพิตำ": {
+    "en": "Nopphitam District",
+    "type": "DISTRICT",
+    "province": "Nakhon Si Thammarat"
+  },
+  "นาดี": {
+    "en": "Nadi District",
+    "type": "DISTRICT",
+    "province": "Prachinburi"
+  },
+  "นาด้วง": {
+    "en": "Naduang District",
+    "type": "DISTRICT",
+    "province": "Loei"
+  },
+  "นาตาล": {
+    "en": "Natan District",
+    "type": "DISTRICT",
+    "province": "Ubon Ratchathani"
+  },
+  "นาทวี": {
+    "en": "Nathwi District",
+    "type": "DISTRICT",
+    "province": "Songkhla"
+  },
+  "นาน้อย": {
+    "en": "Nanoi District",
+    "type": "DISTRICT",
+    "province": "Nan"
+  },
+  "นาบอน": {
+    "en": "Nabon District",
+    "type": "DISTRICT",
+    "province": "Nakhon Si Thammarat"
+  },
+  "นาหมื่น": {
+    "en": "Namuen District",
+    "type": "DISTRICT",
+    "province": "Nan"
+  },
+  "นาหม่อม": {
+    "en": "Namom District",
+    "type": "DISTRICT",
+    "province": "Songkhla"
+  },
+  "นาหว้า": {
+    "en": "Nawa District",
+    "type": "DISTRICT",
+    "province": "Nakhon Phanom"
+  },
+  "นาโยง": {
+    "en": "Nayong District",
+    "type": "DISTRICT",
+    "province": "Trang"
+  },
+  "บางกรวย": {
+    "en": "Bangkruai District",
+    "type": "DISTRICT",
+    "province": "Nonthaburi"
+  },
+  "บางกระทุ่ม": {
+    "en": "Bangkrathum District",
+    "type": "DISTRICT",
+    "province": "Phitsanulok"
+  },
+  "บางกล่ำ": {
+    "en": "Bangklam District",
+    "type": "DISTRICT",
+    "province": "Songkhla"
+  },
+  "บางขัน": {
+    "en": "Bangkhan District",
+    "type": "DISTRICT",
+    "province": "Nakhon Si Thammarat"
+  },
+  "บางซ้าย": {
+    "en": "Bangsai District",
+    "type": "DISTRICT",
+    "province": "Phra Nakhon Si Ayutthaya"
+  },
+  "บางบาล": {
+    "en": "Bangban District",
+    "type": "DISTRICT",
+    "province": "Phra Nakhon Si Ayutthaya"
+  },
+  "บางปลาม้า": {
+    "en": "Bangplama District",
+    "type": "DISTRICT",
+    "province": "Suphan Buri"
+  },
+  "บางปะหัน": {
+    "en": "Bangpaan District",
+    "type": "DISTRICT",
+    "province": "Phra Nakhon Si Ayutthaya"
+  },
+  "บางปะอิน": {
+    "en": "Bangpain District",
+    "type": "DISTRICT",
+    "province": "Phra Nakhon Si Ayutthaya"
+  },
+  "บางพลี": {
+    "en": "Bangphli District",
+    "type": "DISTRICT",
+    "province": "Samut Prakan"
+  },
+  "บางระกำ": {
+    "en": "Bangrakam District",
+    "type": "DISTRICT",
+    "province": "Phitsanulok"
+  },
+  "บางละมุง": {
+    "en": "Banglamung District",
+    "type": "DISTRICT",
+    "province": "Chonburi"
+  },
+  "บางสะพาน": {
+    "en": "Bang Saphan District",
+    "type": "DISTRICT",
+    "province": "Prachuap Khiri Khan"
+  },
+  "บางเลน": {
+    "en": "Banglen District",
+    "type": "DISTRICT",
+    "province": "Nakhon Pathom"
+  },
+  "บางเสาธง": {
+    "en": "Bangsaotng District",
+    "type": "DISTRICT",
+    "province": "Samut Prakan"
+  },
+  "บางแก้ว": {
+    "en": "Bangkaeo District",
+    "type": "DISTRICT",
+    "province": "Phatthalung"
+  },
+  "บางใหญ่": {
+    "en": "Bangain District",
+    "type": "DISTRICT",
+    "province": "Nonthaburi"
+  },
+  "บางไทร": {
+    "en": "Bangthrai District",
+    "type": "DISTRICT",
+    "province": "Phra Nakhon Si Ayutthaya"
+  },
+  "บาเจาะ": {
+    "en": "Bacho District",
+    "type": "DISTRICT",
+    "province": "Narathiwat"
+  },
+  "บำเหน็จณรงค์": {
+    "en": "Bamhentnrong District",
+    "type": "DISTRICT",
+    "province": "Chaiyaphum"
+  },
+  "บึงนาราง": {
+    "en": "Buengnarang District",
+    "type": "DISTRICT",
+    "province": "Phichit"
+  },
+  "บึงสามพัน": {
+    "en": "Buengsamphan District",
+    "type": "DISTRICT",
+    "province": "Phetchabun"
+  },
+  "บุณฑริก": {
+    "en": "Buntrik District",
+    "type": "DISTRICT",
+    "province": "Ubon Ratchathani"
+  },
+  "บุ่งคล้า": {
+    "en": "Bungkla District",
+    "type": "DISTRICT",
+    "province": "Bueng Kan"
+  },
+  "บ่อเกลือ": {
+    "en": "Bokelue District",
+    "type": "DISTRICT",
+    "province": "Nan"
+  },
+  "บ่อไร่": {
+    "en": "Bo Rai District",
+    "type": "DISTRICT",
+    "province": "Trat"
+  },
+  "บ้านดุง": {
+    "en": "Bandung District",
+    "type": "DISTRICT",
+    "province": "Udon Thani"
+  },
+  "บ้านด่านลานหอย": {
+    "en": "Bandanlanhoi District",
+    "type": "DISTRICT",
+    "province": "Sukhothai"
+  },
+  "บ้านตาขุน": {
+    "en": "Bantakhun District",
+    "type": "DISTRICT",
+    "province": "Surat Thani"
+  },
+  "บ้านธิ": {
+    "en": "Banthi District",
+    "type": "DISTRICT",
+    "province": "Lamphun"
+  },
+  "บ้านนาเดิม": {
+    "en": "Ban Na Doem District",
+    "type": "DISTRICT",
+    "province": "Surat Thani"
+  },
+  "บ้านผือ": {
+    "en": "Banphue District",
+    "type": "DISTRICT",
+    "province": "Udon Thani"
+  },
+  "บ้านม่วง": {
+    "en": "Banmuang District",
+    "type": "DISTRICT",
+    "province": "Sakon Nakhon"
+  },
+  "บ้านหลวง": {
+    "en": "Banluang District",
+    "type": "DISTRICT",
+    "province": "Nan"
+  },
+  "บ้านเขว้า": {
+    "en": "Bankhewa District",
+    "type": "DISTRICT",
+    "province": "Chaiyaphum"
+  },
+  "บ้านแท่น": {
+    "en": "Banthaen District",
+    "type": "DISTRICT",
+    "province": "Chaiyaphum"
+  },
+  "บ้านแพง": {
+    "en": "Banphaeng District",
+    "type": "DISTRICT",
+    "province": "Nakhon Phanom"
+  },
+  "บ้านแพรก": {
+    "en": "Banphaenk District",
+    "type": "DISTRICT",
+    "province": "Phra Nakhon Si Ayutthaya"
+  },
+  "บ้านโฮ่ง": {
+    "en": "Banhong District",
+    "type": "DISTRICT",
+    "province": "Lamphun"
+  },
+  "บ้านไผ่": {
+    "en": "Banphai District",
+    "type": "DISTRICT",
+    "province": "Khon Kaen"
+  },
+  "บ้านไร่": {
+    "en": "Banrai District",
+    "type": "DISTRICT",
+    "province": "Uthai Thani"
+  },
+  "ประจันตคาม": {
+    "en": "Prachantkham District",
+    "type": "DISTRICT",
+    "province": "Prachinburi"
+  },
+  "ปราสาท": {
+    "en": "Prasat District",
+    "type": "DISTRICT",
+    "province": "Surin"
+  },
+  "ปลวกแดง": {
+    "en": "Pluakdaeng District",
+    "type": "DISTRICT",
+    "province": "Rayong"
+  },
+  "ปลายพระยา": {
+    "en": "Plaiphraya District",
+    "type": "DISTRICT",
+    "province": "Krabi"
+  },
+  "ปะเหลียน": {
+    "en": "Paelin District",
+    "type": "DISTRICT",
+    "province": "Trang"
+  },
+  "ปักธงชัย": {
+    "en": "Pakthangachai District",
+    "type": "DISTRICT",
+    "province": "Nakhon Ratchasima"
+  },
+  "ปัว": {
+    "en": "Pua District",
+    "type": "DISTRICT",
+    "province": "Nan"
+  },
+  "ปากคาด": {
+    "en": "Pakkhat District",
+    "type": "DISTRICT",
+    "province": "Bueng Kan"
+  },
+  "ปากชม": {
+    "en": "Pakachom District",
+    "type": "DISTRICT",
+    "province": "Loei"
+  },
+  "ปากช่อง": {
+    "en": "Pakchong District",
+    "type": "DISTRICT",
+    "province": "Nakhon Ratchasima"
+  },
+  "ปากท่อ": {
+    "en": "Paktho District",
+    "type": "DISTRICT",
+    "province": "Ratchaburi"
+  },
+  "ปากพนัง": {
+    "en": "Pak Phanang District",
+    "type": "DISTRICT",
+    "province": "Nakhon Si Thammarat"
+  },
+  "ปากพะยูน": {
+    "en": "Pakphayun District",
+    "type": "DISTRICT",
+    "province": "Phatthalung"
+  },
+  "ปากเกร็ด": {
+    "en": "Pakkert District",
+    "type": "DISTRICT",
+    "province": "Nonthaburi"
+  },
+  "ปางมะผ้า": {
+    "en": "Pangmapha District",
+    "type": "DISTRICT",
+    "province": "Mae Hong Son"
+  },
+  "ปางศิลาทอง": {
+    "en": "Pangsilathong District",
+    "type": "DISTRICT",
+    "province": "Kamphaeng Phet"
+  },
+  "ปาย": {
+    "en": "Pai District",
+    "type": "DISTRICT",
+    "province": "Mae Hong Son"
+  },
+  "ป่าซาง": {
+    "en": "Pasang District",
+    "type": "DISTRICT",
+    "province": "Lamphun"
+  },
+  "ป่าบอน": {
+    "en": "Pabon District",
+    "type": "DISTRICT",
+    "province": "Phatthalung"
+  },
+  "ป่าพะยอม": {
+    "en": "Paphayom District",
+    "type": "DISTRICT",
+    "province": "Phatthalung"
+  },
+  "ป่าโมก": {
+    "en": "Pamok District",
+    "type": "DISTRICT",
+    "province": "Ang Thong"
+  },
+  "ผักไห่": {
+    "en": "Phakhai District",
+    "type": "DISTRICT",
+    "province": "Phra Nakhon Si Ayutthaya"
+  },
+  "ฝาง": {
+    "en": "Fang District",
+    "type": "DISTRICT",
+    "province": "Chiang Mai"
+  },
+  "พญาเม็งราย": {
+    "en": "Phayamengrai District",
+    "type": "DISTRICT",
+    "province": "Chiang Rai"
+  },
+  "พบพระ": {
+    "en": "Phopphra District",
+    "type": "DISTRICT",
+    "province": "Tak"
+  },
+  "พยุหะคีรี": {
+    "en": "Phayuhakhiri District",
+    "type": "DISTRICT",
+    "province": "Nakhon Sawan"
+  },
+  "พรหมคีรี": {
+    "en": "Phrahomkhiri District",
+    "type": "DISTRICT",
+    "province": "Nakhon Si Thammarat"
+  },
+  "พรหมบุรี": {
+    "en": "Phrahomburi District",
+    "type": "DISTRICT",
+    "province": "Sing Buri"
+  },
+  "พรหมพิราม": {
+    "en": "Phrahomphiram District",
+    "type": "DISTRICT",
+    "province": "Phitsanulok"
+  },
+  "พระนครศรีอยุธยา": {
+    "en": "Phrankntriyutya District",
+    "type": "DISTRICT",
+    "province": "Phra Nakhon Si Ayutthaya"
+  },
+  "พระประแดง": {
+    "en": "Phrapradaeng District",
+    "type": "DISTRICT",
+    "province": "Samut Prakan"
+  },
+  "พระพรหม": {
+    "en": "Phrapnm District",
+    "type": "DISTRICT",
+    "province": "Nakhon Si Thammarat"
+  },
+  "พระสมุทรเจดีย์": {
+    "en": "Phrasamutnchedi District",
+    "type": "DISTRICT",
+    "province": "Samut Prakan"
+  },
+  "พระแสง": {
+    "en": "Phra Saeng District",
+    "type": "DISTRICT",
+    "province": "Surat Thani"
+  },
+  "พรานกระต่าย": {
+    "en": "Phrankratai District",
+    "type": "DISTRICT",
+    "province": "Kamphaeng Phet"
+  },
+  "พร้าว": {
+    "en": "Phrao District",
+    "type": "DISTRICT",
+    "province": "Chiang Mai"
+  },
+  "พลับพลาชัย": {
+    "en": "Phlapplachai District",
+    "type": "DISTRICT",
+    "province": "Buriram"
+  },
+  "พัฒนานิคม": {
+    "en": "Phatnanikm District",
+    "type": "DISTRICT",
+    "province": "Lopburi"
+  },
+  "พิปูน": {
+    "en": "Phipun District",
+    "type": "DISTRICT",
+    "province": "Nakhon Si Thammarat"
+  },
+  "พิมาย": {
+    "en": "Phimai District",
+    "type": "DISTRICT",
+    "province": "Nakhon Ratchasima"
+  },
+  "พุนพิน": {
+    "en": "Phunphin District",
+    "type": "DISTRICT",
+    "province": "Surat Thani"
+  },
+  "ภูกระดึง": {
+    "en": "Phukradueng District",
+    "type": "DISTRICT",
+    "province": "Loei"
+  },
+  "ภูซาง": {
+    "en": "Phusang District",
+    "type": "DISTRICT",
+    "province": "Phayao"
+  },
+  "ภูผาม่าน": {
+    "en": "Phuphaman District",
+    "type": "DISTRICT",
+    "province": "Khon Kaen"
+  },
+  "ภูเขียว": {
+    "en": "Phukhiao District",
+    "type": "DISTRICT",
+    "province": "Chaiyaphum"
+  },
+  "ภูเพียง": {
+    "en": "Phuphiang District",
+    "type": "DISTRICT",
+    "province": "Nan"
+  },
+  "มวกเหล็ก": {
+    "en": "Muakhelk District",
+    "type": "DISTRICT",
+    "province": "Saraburi"
+  },
+  "มหาราช": {
+    "en": "Maharat District",
+    "type": "DISTRICT",
+    "province": "Phra Nakhon Si Ayutthaya"
+  },
+  "มายอ": {
+    "en": "Mayo District",
+    "type": "DISTRICT",
+    "province": "Pattani"
+  },
+  "มโนรมย์": {
+    "en": "Manonm District",
+    "type": "DISTRICT",
+    "province": "Chai Nat"
+  },
+  "ยี่งอ": {
+    "en": "Yingo District",
+    "type": "DISTRICT",
+    "province": "Narathiwat"
+  },
+  "ย่านตาขาว": {
+    "en": "Yantakhao District",
+    "type": "DISTRICT",
+    "province": "Trang"
+  },
+  "ระแงะ": {
+    "en": "Rangae District",
+    "type": "DISTRICT",
+    "province": "Narathiwat"
+  },
+  "ระโนด": {
+    "en": "Ranot District",
+    "type": "DISTRICT",
+    "province": "Songkhla"
+  },
+  "รัตภูมิ": {
+    "en": "Rattaphum District",
+    "type": "DISTRICT",
+    "province": "Songkhla"
+  },
+  "รัษฎา": {
+    "en": "Ratda District",
+    "type": "DISTRICT",
+    "province": "Trang"
+  },
+  "รามัน": {
+    "en": "Raman District",
+    "type": "DISTRICT",
+    "province": "Yala"
+  },
+  "รือเสาะ": {
+    "en": "Rueso District",
+    "type": "DISTRICT",
+    "province": "Narathiwat"
+  },
+  "ร่อนพิบูลย์": {
+    "en": "Ronphibun District",
+    "type": "DISTRICT",
+    "province": "Nakhon Si Thammarat"
+  },
+  "ลอง": {
+    "en": "Long District",
+    "type": "DISTRICT",
+    "province": "Phrae"
+  },
+  "ละงู": {
+    "en": "Langu District",
+    "type": "DISTRICT",
+    "province": "Satun"
+  },
+  "ลาดบัวหลวง": {
+    "en": "Latbualuang District",
+    "type": "DISTRICT",
+    "province": "Phra Nakhon Si Ayutthaya"
+  },
+  "ลาดยาว": {
+    "en": "Latyao District",
+    "type": "DISTRICT",
+    "province": "Nakhon Sawan"
+  },
+  "ลานสกา": {
+    "en": "Lantka District",
+    "type": "DISTRICT",
+    "province": "Nakhon Si Thammarat"
+  },
+  "วชิรบารมี": {
+    "en": "Wachinbanmi District",
+    "type": "DISTRICT",
+    "province": "Phichit"
+  },
+  "วังชิ้น": {
+    "en": "Wangchin District",
+    "type": "DISTRICT",
+    "province": "Phrae"
+  },
+  "วังทอง": {
+    "en": "Wangthong District",
+    "type": "DISTRICT",
+    "province": "Phitsanulok"
+  },
+  "วังยาง": {
+    "en": "Wangyang District",
+    "type": "DISTRICT",
+    "province": "Nakhon Phanom"
+  },
+  "วังสะพุง": {
+    "en": "Wangsaphung District",
+    "type": "DISTRICT",
+    "province": "Loei"
+  },
+  "วังเหนือ": {
+    "en": "Wangenue District",
+    "type": "DISTRICT",
+    "province": "Lampang"
+  },
+  "วังโป่ง": {
+    "en": "Wangpong District",
+    "type": "DISTRICT",
+    "province": "Phetchabun"
+  },
+  "วัฒนานคร": {
+    "en": "Watnankn District",
+    "type": "DISTRICT",
+    "province": "Sa Kaeo"
+  },
+  "วัดสิงห์": {
+    "en": "Watsing District",
+    "type": "DISTRICT",
+    "province": "Chai Nat"
+  },
+  "วานรนิวาส": {
+    "en": "Wannnioat District",
+    "type": "DISTRICT",
+    "province": "Sakon Nakhon"
+  },
+  "วารินชำราบ": {
+    "en": "Warinchamrap District",
+    "type": "DISTRICT",
+    "province": "Ubon Ratchathani"
+  },
+  "วิเชียรบุรี": {
+    "en": "Wichianburi District",
+    "type": "DISTRICT",
+    "province": "Phetchabun"
+  },
+  "วิเศษชัยชาญ": {
+    "en": "Wisetchaichan District",
+    "type": "DISTRICT",
+    "province": "Ang Thong"
+  },
+  "ศรีนครินทร์": {
+    "en": "Srinkrin District",
+    "type": "DISTRICT",
+    "province": "Phatthalung"
+  },
+  "ศรีบรรพต": {
+    "en": "Sribapt District",
+    "type": "DISTRICT",
+    "province": "Phatthalung"
+  },
+  "ศรีประจันต์": {
+    "en": "Sriprachan District",
+    "type": "DISTRICT",
+    "province": "Suphan Buri"
+  },
+  "ศรีมหาโพธิ": {
+    "en": "Srimahaphothi District",
+    "type": "DISTRICT",
+    "province": "Prachinburi"
+  },
+  "ศรีราชา": {
+    "en": "Sriracha District",
+    "type": "DISTRICT",
+    "province": "Chonburi"
+  },
+  "ศรีสงคราม": {
+    "en": "Srisangakhram District",
+    "type": "DISTRICT",
+    "province": "Nakhon Phanom"
+  },
+  "ศรีสัชนาลัย": {
+    "en": "Srisatnalai District",
+    "type": "DISTRICT",
+    "province": "Sukhothai"
+  },
+  "ศรีสำโรง": {
+    "en": "Srisamrong District",
+    "type": "DISTRICT",
+    "province": "Sukhothai"
+  },
+  "ศรีเชียงใหม่": {
+    "en": "Srichianghaim District",
+    "type": "DISTRICT",
+    "province": "Nong Khai"
+  },
+  "สบปราบ": {
+    "en": "Sopprap District",
+    "type": "DISTRICT",
+    "province": "Lampang"
+  },
+  "สบเมย": {
+    "en": "Sopmey District",
+    "type": "DISTRICT",
+    "province": "Mae Hong Son"
+  },
+  "สรรพยา": {
+    "en": "Sapya District",
+    "type": "DISTRICT",
+    "province": "Chai Nat"
+  },
+  "สวรรคโลก": {
+    "en": "Suaaklok District",
+    "type": "DISTRICT",
+    "province": "Sukhothai"
+  },
+  "สวี": {
+    "en": "Swi District",
+    "type": "DISTRICT",
+    "province": "Chumphon"
+  },
+  "สว่างอารมณ์": {
+    "en": "Swangan District",
+    "type": "DISTRICT",
+    "province": "Uthai Thani"
+  },
+  "สอง": {
+    "en": "Song District",
+    "type": "DISTRICT",
+    "province": "Phrae"
+  },
+  "สอยดาว": {
+    "en": "Soidao District",
+    "type": "DISTRICT",
+    "province": "Chanthaburi"
+  },
+  "สะบ้าย้อย": {
+    "en": "Saba Yoi District",
+    "type": "DISTRICT",
+    "province": "Songkhla"
+  },
+  "สะเดา": {
+    "en": "Sadao District",
+    "type": "DISTRICT",
+    "province": "Songkhla"
+  },
+  "สะเมิง": {
+    "en": "Samoeng District",
+    "type": "DISTRICT",
+    "province": "Chiang Mai"
+  },
+  "สังขะ": {
+    "en": "Sangkha District",
+    "type": "DISTRICT",
+    "province": "Surin"
+  },
+  "สังคม": {
+    "en": "Sangkm District",
+    "type": "DISTRICT",
+    "province": "Nong Khai"
+  },
+  "สันกำแพง": {
+    "en": "Sankamphaeng District",
+    "type": "DISTRICT",
+    "province": "Chiang Mai"
+  },
+  "สันทราย": {
+    "en": "Santhrai District",
+    "type": "DISTRICT",
+    "province": "Chiang Mai"
+  },
+  "สันป่าตอง": {
+    "en": "Sanpatong District",
+    "type": "DISTRICT",
+    "province": "Chiang Mai"
+  },
+  "สามพราน": {
+    "en": "Sam Phran District",
+    "type": "DISTRICT",
+    "province": "Nakhon Pathom"
+  },
+  "สามเงา": {
+    "en": "Samngao District",
+    "type": "DISTRICT",
+    "province": "Tak"
+  },
+  "สามโคก": {
+    "en": "Samkhok District",
+    "type": "DISTRICT",
+    "province": "Pathum Thani"
+  },
+  "สายบุรี": {
+    "en": "Saiburi District",
+    "type": "DISTRICT",
+    "province": "Pattani"
+  },
+  "สารภี": {
+    "en": "Sanphi District",
+    "type": "DISTRICT",
+    "province": "Chiang Mai"
+  },
+  "สิงหนคร": {
+    "en": "Singhanakhon District",
+    "type": "DISTRICT",
+    "province": "Songkhla"
+  },
+  "สิชล": {
+    "en": "Sichon District",
+    "type": "DISTRICT",
+    "province": "Nakhon Si Thammarat"
+  },
+  "สีคิ้ว": {
+    "en": "Sikhio District",
+    "type": "DISTRICT",
+    "province": "Nakhon Ratchasima"
+  },
+  "สุขสำราญ": {
+    "en": "Suksamran District",
+    "type": "DISTRICT",
+    "province": "Ranong"
+  },
+  "สุไหงโก-ลก": {
+    "en": "Su-ngai Kolok District",
+    "type": "DISTRICT",
+    "province": "Narathiwat"
+  },
+  "หนองจิก": {
+    "en": "Nongchik District",
+    "type": "DISTRICT",
+    "province": "Pattani"
+  },
+  "หนองนาคำ": {
+    "en": "Nongnakham District",
+    "type": "DISTRICT",
+    "province": "Khon Kaen"
+  },
+  "หนองบัวระเหว": {
+    "en": "Nongbuaraheo District",
+    "type": "DISTRICT",
+    "province": "Chaiyaphum"
+  },
+  "หนองมะโมง": {
+    "en": "Nongmamong District",
+    "type": "DISTRICT",
+    "province": "Chai Nat"
+  },
+  "หนองม่วงไข่": {
+    "en": "Nongmuangkhai District",
+    "type": "DISTRICT",
+    "province": "Phrae"
+  },
+  "หนองวัวซอ": {
+    "en": "Nongwuaso District",
+    "type": "DISTRICT",
+    "province": "Udon Thani"
+  },
+  "หนองสองห้อง": {
+    "en": "Nongsongong District",
+    "type": "DISTRICT",
+    "province": "Khon Kaen"
+  },
+  "หนองไผ่": {
+    "en": "Nongphai District",
+    "type": "DISTRICT",
+    "province": "Phetchabun"
+  },
+  "หล่มสัก": {
+    "en": "Lamasak District",
+    "type": "DISTRICT",
+    "province": "Phetchabun"
+  },
+  "หล่มเก่า": {
+    "en": "Lomkao District",
+    "type": "DISTRICT",
+    "province": "Phetchabun"
+  },
+  "หัวหิน": {
+    "en": "Huain District",
+    "type": "DISTRICT",
+    "province": "Prachuap Khiri Khan"
+  },
+  "หัวไทร": {
+    "en": "Hua Sai District",
+    "type": "DISTRICT",
+    "province": "Nakhon Si Thammarat"
+  },
+  "หางดง": {
+    "en": "Angadong District",
+    "type": "DISTRICT",
+    "province": "Chiang Mai"
+  },
+  "หาดใหญ่": {
+    "en": "Hat Yai District",
+    "type": "DISTRICT",
+    "province": "Songkhla"
+  },
+  "ห้วยคต": {
+    "en": "Huaikhot District",
+    "type": "DISTRICT",
+    "province": "Uthai Thani"
+  },
+  "ห้วยแถลง": {
+    "en": "Huaithaenng District",
+    "type": "DISTRICT",
+    "province": "Nakhon Ratchasima"
+  },
+  "ห้างฉัตร": {
+    "en": "Angchatn District",
+    "type": "DISTRICT",
+    "province": "Lampang"
+  },
+  "องครักษ์": {
+    "en": "Ngakhrak District",
+    "type": "DISTRICT",
+    "province": "Nakhon Nayok"
+  },
+  "อรัญประเทศ": {
+    "en": "Ranprathet District",
+    "type": "DISTRICT",
+    "province": "Sa Kaeo"
+  },
+  "อินทร์บุรี": {
+    "en": "Inburi District",
+    "type": "DISTRICT",
+    "province": "Sing Buri"
+  },
+  "อุทัย": {
+    "en": "Uthai District",
+    "type": "DISTRICT",
+    "province": "Phra Nakhon Si Ayutthaya"
+  },
+  "อุทุมพรพิสัย": {
+    "en": "Uthumpnphisai District",
+    "type": "DISTRICT",
+    "province": "Sisaket"
+  },
+  "อุบลรัตน์": {
+    "en": "Upnrat District",
+    "type": "DISTRICT",
+    "province": "Khon Kaen"
+  },
+  "อุ้มผาง": {
+    "en": "Umphang District",
+    "type": "DISTRICT",
+    "province": "Tak"
+  },
+  "อ่าวลึก": {
+    "en": "Ao Luek District",
+    "type": "DISTRICT",
+    "province": "Krabi"
+  },
+  "ฮอด": {
+    "en": "Hot District",
+    "type": "DISTRICT",
+    "province": "Chiang Mai"
+  },
+  "เกษตรสมบูรณ์": {
+    "en": "Kettnsamabun District",
+    "type": "DISTRICT",
+    "province": "Chaiyaphum"
+  },
+  "เกาะกูด": {
+    "en": "Kokut District",
+    "type": "DISTRICT",
+    "province": "Trat"
+  },
+  "เกาะคา": {
+    "en": "Kokha District",
+    "type": "DISTRICT",
+    "province": "Lampang"
+  },
+  "เกาะช้าง": {
+    "en": "Ko Chang District",
+    "type": "DISTRICT",
+    "province": "Trat"
+  },
+  "เกาะพะงัน": {
+    "en": "Kophangan District",
+    "type": "DISTRICT",
+    "province": "Surat Thani"
+  },
+  "เกาะยาว": {
+    "en": "Koyao District",
+    "type": "DISTRICT",
+    "province": "Phang Nga"
+  },
+  "เกาะลันตา": {
+    "en": "Kolanta District",
+    "type": "DISTRICT",
+    "province": "Krabi"
+  },
+  "เกาะสมุย": {
+    "en": "Kosamui District",
+    "type": "DISTRICT",
+    "province": "Surat Thani"
+  },
+  "เขมราฐ": {
+    "en": "Khemrath District",
+    "type": "DISTRICT",
+    "province": "Ubon Ratchathani"
+  },
+  "เขาพนม": {
+    "en": "Khao Phanom District",
+    "type": "DISTRICT",
+    "province": "Krabi"
+  },
+  "เขาสมิง": {
+    "en": "Khao Saming District",
+    "type": "DISTRICT",
+    "province": "Trat"
+  },
+  "เคียนซา": {
+    "en": "Khian Sa District",
+    "type": "DISTRICT",
+    "province": "Surat Thani"
+  },
+  "เจาะไอร้อง": {
+    "en": "Choairong District",
+    "type": "DISTRICT",
+    "province": "Narathiwat"
+  },
+  "เชียงกลาง": {
+    "en": "Chiangklang District",
+    "type": "DISTRICT",
+    "province": "Nan"
+  },
+  "เชียงของ": {
+    "en": "Chiangkhong District",
+    "type": "DISTRICT",
+    "province": "Chiang Rai"
+  },
+  "เชียงคาน": {
+    "en": "Chiangkhan District",
+    "type": "DISTRICT",
+    "province": "Loei"
+  },
+  "เชียงคำ": {
+    "en": "Chiangkham District",
+    "type": "DISTRICT",
+    "province": "Phayao"
+  },
+  "เชียงดาว": {
+    "en": "Chiangdao District",
+    "type": "DISTRICT",
+    "province": "Chiang Mai"
+  },
+  "เชียงม่วน": {
+    "en": "Chiangmuan District",
+    "type": "DISTRICT",
+    "province": "Phayao"
+  },
+  "เชียงแสน": {
+    "en": "Chiangsaen District",
+    "type": "DISTRICT",
+    "province": "Chiang Rai"
+  },
+  "เชียรใหญ่": {
+    "en": "Chianhain District",
+    "type": "DISTRICT",
+    "province": "Nakhon Si Thammarat"
+  },
+  "เซกา": {
+    "en": "Seka District",
+    "type": "DISTRICT",
+    "province": "Bueng Kan"
+  },
+  "เดชอุดม": {
+    "en": "Detutm District",
+    "type": "DISTRICT",
+    "province": "Ubon Ratchathani"
+  },
+  "เด่นชัย": {
+    "en": "Denchai District",
+    "type": "DISTRICT",
+    "province": "Phrae"
+  },
+  "เต่างอย": {
+    "en": "Taongoi District",
+    "type": "DISTRICT",
+    "province": "Sakon Nakhon"
+  },
+  "เถิน": {
+    "en": "Thoen District",
+    "type": "DISTRICT",
+    "province": "Lampang"
+  },
+  "เทพา": {
+    "en": "Thepha District",
+    "type": "DISTRICT",
+    "province": "Songkhla"
+  },
+  "เทิง": {
+    "en": "Thoeng District",
+    "type": "DISTRICT",
+    "province": "Chiang Rai"
+  },
+  "เนินมะปราง": {
+    "en": "Noenmaprang District",
+    "type": "DISTRICT",
+    "province": "Phitsanulok"
+  },
+  "เนินสง่า": {
+    "en": "Noensanga District",
+    "type": "DISTRICT",
+    "province": "Chaiyaphum"
+  },
+  "เบตง": {
+    "en": "Betng District",
+    "type": "DISTRICT",
+    "province": "Yala"
+  },
+  "เรณูนคร": {
+    "en": "Renunakhon District",
+    "type": "DISTRICT",
+    "province": "Nakhon Phanom"
+  },
+  "เวียงชัย": {
+    "en": "Wiangchai District",
+    "type": "DISTRICT",
+    "province": "Chiang Rai"
+  },
+  "เวียงป่าเป้า": {
+    "en": "Wiang Pa Pao District",
+    "type": "DISTRICT",
+    "province": "Chiang Rai"
+  },
+  "เวียงสา": {
+    "en": "Wiangsa District",
+    "type": "DISTRICT",
+    "province": "Nan"
+  },
+  "เวียงเชียงรุ้ง": {
+    "en": "Wiangchiangrung District",
+    "type": "DISTRICT",
+    "province": "Chiang Rai"
+  },
+  "เวียงแก่น": {
+    "en": "Wiangkaen District",
+    "type": "DISTRICT",
+    "province": "Chiang Rai"
+  },
+  "เวียงแหง": {
+    "en": "Wiangaeng District",
+    "type": "DISTRICT",
+    "province": "Chiang Mai"
+  },
+  "เสนา": {
+    "en": "Sena District",
+    "type": "DISTRICT",
+    "province": "Phra Nakhon Si Ayutthaya"
+  },
+  "เสิงสาง": {
+    "en": "Soengsang District",
+    "type": "DISTRICT",
+    "province": "Nakhon Ratchasima"
+  },
+  "เหนือคลอง": {
+    "en": "Enuekhlong District",
+    "type": "DISTRICT",
+    "province": "Krabi"
+  },
+  "แก่งคอย": {
+    "en": "Kaengkhoi District",
+    "type": "DISTRICT",
+    "province": "Saraburi"
+  },
+  "แก้งคร้อ": {
+    "en": "Kaengkro District",
+    "type": "DISTRICT",
+    "province": "Chaiyaphum"
+  },
+  "แก้งสนามนาง": {
+    "en": "Kaengsanamnang District",
+    "type": "DISTRICT",
+    "province": "Nakhon Ratchasima"
+  },
+  "แจ้ห่ม": {
+    "en": "Chaeom District",
+    "type": "DISTRICT",
+    "province": "Lampang"
+  },
+  "แปลงยาว": {
+    "en": "Paenngyao District",
+    "type": "DISTRICT",
+    "province": "Chachoengsao"
+  },
+  "แม่จัน": {
+    "en": "Maechan District",
+    "type": "DISTRICT",
+    "province": "Chiang Rai"
+  },
+  "แม่ทะ": {
+    "en": "Maetha District",
+    "type": "DISTRICT",
+    "province": "Lampang"
+  },
+  "แม่ทา": {
+    "en": "Maetha District",
+    "type": "DISTRICT",
+    "province": "Lamphun"
+  },
+  "แม่พริก": {
+    "en": "Maephrik District",
+    "type": "DISTRICT",
+    "province": "Lampang"
+  },
+  "แม่ฟ้าหลวง": {
+    "en": "Maefaluang District",
+    "type": "DISTRICT",
+    "province": "Chiang Rai"
+  },
+  "แม่ระมาด": {
+    "en": "Maeramat District",
+    "type": "DISTRICT",
+    "province": "Tak"
+  },
+  "แม่ริม": {
+    "en": "Maerim District",
+    "type": "DISTRICT",
+    "province": "Chiang Mai"
+  },
+  "แม่ลาว": {
+    "en": "Maelao District",
+    "type": "DISTRICT",
+    "province": "Chiang Rai"
+  },
+  "แม่วาง": {
+    "en": "Maewang District",
+    "type": "DISTRICT",
+    "province": "Chiang Mai"
+  },
+  "แม่สรวย": {
+    "en": "Maesonwo District",
+    "type": "DISTRICT",
+    "province": "Chiang Rai"
+  },
+  "แม่สอด": {
+    "en": "Maesot District",
+    "type": "DISTRICT",
+    "province": "Tak"
+  },
+  "แม่สะเรียง": {
+    "en": "Maesariang District",
+    "type": "DISTRICT",
+    "province": "Mae Hong Son"
+  },
+  "แม่สาย": {
+    "en": "Maesai District",
+    "type": "DISTRICT",
+    "province": "Chiang Rai"
+  },
+  "แม่ออน": {
+    "en": "Maeon District",
+    "type": "DISTRICT",
+    "province": "Chiang Mai"
+  },
+  "แม่อาย": {
+    "en": "Maeai District",
+    "type": "DISTRICT",
+    "province": "Chiang Mai"
+  },
+  "แม่เมาะ": {
+    "en": "Maemo District",
+    "type": "DISTRICT",
+    "province": "Lampang"
+  },
+  "แม่แจ่ม": {
+    "en": "Maechaem District",
+    "type": "DISTRICT",
+    "province": "Chiang Mai"
+  },
+  "แม่แตง": {
+    "en": "Maetaeng District",
+    "type": "DISTRICT",
+    "province": "Chiang Mai"
+  },
+  "แวงน้อย": {
+    "en": "Waengnoi District",
+    "type": "DISTRICT",
+    "province": "Khon Kaen"
+  },
+  "แว้ง": {
+    "en": "Waeng District",
+    "type": "DISTRICT",
+    "province": "Narathiwat"
+  },
+  "แหลมงอบ": {
+    "en": "Laem Ngop District",
+    "type": "DISTRICT",
+    "province": "Trat"
+  },
+  "แหลมสิงห์": {
+    "en": "Aenmsing District",
+    "type": "DISTRICT",
+    "province": "Chanthaburi"
+  },
+  "โกสัมพีนคร": {
+    "en": "Kosamphinakhon District",
+    "type": "DISTRICT",
+    "province": "Kamphaeng Phet"
+  },
+  "โขงเจียม": {
+    "en": "Khongchiam District",
+    "type": "DISTRICT",
+    "province": "Ubon Ratchathani"
+  },
+  "โคกสูง": {
+    "en": "Khoksung District",
+    "type": "DISTRICT",
+    "province": "Sa Kaeo"
+  },
+  "โคกโพธิ์": {
+    "en": "Khokpho District",
+    "type": "DISTRICT",
+    "province": "Pattani"
+  },
+  "โนนสะอาด": {
+    "en": "Nonsaat District",
+    "type": "DISTRICT",
+    "province": "Udon Thani"
+  },
+  "โนนสูง": {
+    "en": "Nonsung District",
+    "type": "DISTRICT",
+    "province": "Nakhon Ratchasima"
+  },
+  "โพทะเล": {
+    "en": "Phothale District",
+    "type": "DISTRICT",
+    "province": "Phichit"
+  },
+  "โพธิ์ประทับช้าง": {
+    "en": "Phoprathapchang District",
+    "type": "DISTRICT",
+    "province": "Phichit"
+  },
+  "โพธิ์ไทร": {
+    "en": "Phothrai District",
+    "type": "DISTRICT",
+    "province": "Ubon Ratchathani"
+  },
+  "โพนสวรรค์": {
+    "en": "Phonsuaan District",
+    "type": "DISTRICT",
+    "province": "Nakhon Phanom"
+  },
+  "ไชยา": {
+    "en": "Chaia District",
+    "type": "DISTRICT",
+    "province": "Surat Thani"
+  },
+  "ไชโย": {
+    "en": "Chaiyo District",
+    "type": "DISTRICT",
+    "province": "Ang Thong"
+  },
+  "เมืองสมุทรปราการ": {
+    "en": "Mueang Samut Prakan District",
+    "type": "DISTRICT",
+    "province": "Samut Prakan"
+  },
+  "เมืองนนทบุรี": {
+    "en": "Mueang Nonthaburi District",
+    "type": "DISTRICT",
+    "province": "Nonthaburi"
+  },
+  "เมืองปทุมธานี": {
+    "en": "Mueang Pathum Thani District",
+    "type": "DISTRICT",
+    "province": "Pathum Thani"
+  },
+  "เมืองพระนครศรีอยุธยา": {
+    "en": "Mueang Phra Nakhon Si Ayutthaya District",
+    "type": "DISTRICT",
+    "province": "Phra Nakhon Si Ayutthaya"
+  },
+  "เมืองอ่างทอง": {
+    "en": "Mueang Ang Thong District",
+    "type": "DISTRICT",
+    "province": "Ang Thong"
+  },
+  "เมืองลพบุรี": {
+    "en": "Mueang Lopburi District",
+    "type": "DISTRICT",
+    "province": "Lopburi"
+  },
+  "เมืองสิงห์บุรี": {
+    "en": "Mueang Sing Buri District",
+    "type": "DISTRICT",
+    "province": "Sing Buri"
+  },
+  "เมืองชัยนาท": {
+    "en": "Mueang Chai Nat District",
+    "type": "DISTRICT",
+    "province": "Chai Nat"
+  },
+  "เมืองสระบุรี": {
+    "en": "Mueang Saraburi District",
+    "type": "DISTRICT",
+    "province": "Saraburi"
+  },
+  "เมืองชลบุรี": {
+    "en": "Mueang Chonburi District",
+    "type": "DISTRICT",
+    "province": "Chonburi"
+  },
+  "เมืองระยอง": {
+    "en": "Mueang Rayong District",
+    "type": "DISTRICT",
+    "province": "Rayong"
+  },
+  "เมืองจันทบุรี": {
+    "en": "Mueang Chanthaburi District",
+    "type": "DISTRICT",
+    "province": "Chanthaburi"
+  },
+  "เมืองตราด": {
+    "en": "Mueang Trat District",
+    "type": "DISTRICT",
+    "province": "Trat"
+  },
+  "เมืองฉะเชิงเทรา": {
+    "en": "Mueang Chachoengsao District",
+    "type": "DISTRICT",
+    "province": "Chachoengsao"
+  },
+  "เมืองปราจีนบุรี": {
+    "en": "Mueang Prachinburi District",
+    "type": "DISTRICT",
+    "province": "Prachinburi"
+  },
+  "เมืองนครนายก": {
+    "en": "Mueang Nakhon Nayok District",
+    "type": "DISTRICT",
+    "province": "Nakhon Nayok"
+  },
+  "เมืองสระแก้ว": {
+    "en": "Mueang Sa Kaeo District",
+    "type": "DISTRICT",
+    "province": "Sa Kaeo"
+  },
+  "เมืองนครราชสีมา": {
+    "en": "Mueang Nakhon Ratchasima District",
+    "type": "DISTRICT",
+    "province": "Nakhon Ratchasima"
+  },
+  "เมืองบุรีรัมย์": {
+    "en": "Mueang Buriram District",
+    "type": "DISTRICT",
+    "province": "Buriram"
+  },
+  "เมืองสุรินทร์": {
+    "en": "Mueang Surin District",
+    "type": "DISTRICT",
+    "province": "Surin"
+  },
+  "เมืองศรีสะเกษ": {
+    "en": "Mueang Sisaket District",
+    "type": "DISTRICT",
+    "province": "Sisaket"
+  },
+  "เมืองอุบลราชธานี": {
+    "en": "Mueang Ubon Ratchathani District",
+    "type": "DISTRICT",
+    "province": "Ubon Ratchathani"
+  },
+  "เมืองยโสธร": {
+    "en": "Mueang Yasothon District",
+    "type": "DISTRICT",
+    "province": "Yasothon"
+  },
+  "เมืองชัยภูมิ": {
+    "en": "Mueang Chaiyaphum District",
+    "type": "DISTRICT",
+    "province": "Chaiyaphum"
+  },
+  "เมืองอำนาจเจริญ": {
+    "en": "Mueang Amnat Charoen District",
+    "type": "DISTRICT",
+    "province": "Amnat Charoen"
+  },
+  "เมืองบึงกาฬ": {
+    "en": "Mueang Bueng Kan District",
+    "type": "DISTRICT",
+    "province": "Bueng Kan"
+  },
+  "เมืองหนองบัวลำภู": {
+    "en": "Mueang Nong Bua Lamphu District",
+    "type": "DISTRICT",
+    "province": "Nong Bua Lamphu"
+  },
+  "เมืองขอนแก่น": {
+    "en": "Mueang Khon Kaen District",
+    "type": "DISTRICT",
+    "province": "Khon Kaen"
+  },
+  "เมืองอุดรธานี": {
+    "en": "Mueang Udon Thani District",
+    "type": "DISTRICT",
+    "province": "Udon Thani"
+  },
+  "เมืองเลย": {
+    "en": "Mueang Loei District",
+    "type": "DISTRICT",
+    "province": "Loei"
+  },
+  "เมืองหนองคาย": {
+    "en": "Mueang Nong Khai District",
+    "type": "DISTRICT",
+    "province": "Nong Khai"
+  },
+  "เมืองมหาสารคาม": {
+    "en": "Mueang Maha Sarakham District",
+    "type": "DISTRICT",
+    "province": "Maha Sarakham"
+  },
+  "เมืองร้อยเอ็ด": {
+    "en": "Mueang Roi Et District",
+    "type": "DISTRICT",
+    "province": "Roi Et"
+  },
+  "เมืองกาฬสินธุ์": {
+    "en": "Mueang Kalasin District",
+    "type": "DISTRICT",
+    "province": "Kalasin"
+  },
+  "เมืองสกลนคร": {
+    "en": "Mueang Sakon Nakhon District",
+    "type": "DISTRICT",
+    "province": "Sakon Nakhon"
+  },
+  "เมืองนครพนม": {
+    "en": "Mueang Nakhon Phanom District",
+    "type": "DISTRICT",
+    "province": "Nakhon Phanom"
+  },
+  "เมืองมุกดาหาร": {
+    "en": "Mueang Mukdahan District",
+    "type": "DISTRICT",
+    "province": "Mukdahan"
+  },
+  "เมืองเชียงใหม่": {
+    "en": "Mueang Chiang Mai District",
+    "type": "DISTRICT",
+    "province": "Chiang Mai"
+  },
+  "เมืองลำพูน": {
+    "en": "Mueang Lamphun District",
+    "type": "DISTRICT",
+    "province": "Lamphun"
+  },
+  "เมืองลำปาง": {
+    "en": "Mueang Lampang District",
+    "type": "DISTRICT",
+    "province": "Lampang"
+  },
+  "เมืองอุตรดิตถ์": {
+    "en": "Mueang Uttaradit District",
+    "type": "DISTRICT",
+    "province": "Uttaradit"
+  },
+  "เมืองแพร่": {
+    "en": "Mueang Phrae District",
+    "type": "DISTRICT",
+    "province": "Phrae"
+  },
+  "เมืองน่าน": {
+    "en": "Mueang Nan District",
+    "type": "DISTRICT",
+    "province": "Nan"
+  },
+  "เมืองพะเยา": {
+    "en": "Mueang Phayao District",
+    "type": "DISTRICT",
+    "province": "Phayao"
+  },
+  "เมืองเชียงราย": {
+    "en": "Mueang Chiang Rai District",
+    "type": "DISTRICT",
+    "province": "Chiang Rai"
+  },
+  "เมืองแม่ฮ่องสอน": {
+    "en": "Mueang Mae Hong Son District",
+    "type": "DISTRICT",
+    "province": "Mae Hong Son"
+  },
+  "เมืองนครสวรรค์": {
+    "en": "Mueang Nakhon Sawan District",
+    "type": "DISTRICT",
+    "province": "Nakhon Sawan"
+  },
+  "เมืองอุทัยธานี": {
+    "en": "Mueang Uthai Thani District",
+    "type": "DISTRICT",
+    "province": "Uthai Thani"
+  },
+  "เมืองกำแพงเพชร": {
+    "en": "Mueang Kamphaeng Phet District",
+    "type": "DISTRICT",
+    "province": "Kamphaeng Phet"
+  },
+  "เมืองตาก": {
+    "en": "Mueang Tak District",
+    "type": "DISTRICT",
+    "province": "Tak"
+  },
+  "เมืองสุโขทัย": {
+    "en": "Mueang Sukhothai District",
+    "type": "DISTRICT",
+    "province": "Sukhothai"
+  },
+  "เมืองพิษณุโลก": {
+    "en": "Mueang Phitsanulok District",
+    "type": "DISTRICT",
+    "province": "Phitsanulok"
+  },
+  "เมืองพิจิตร": {
+    "en": "Mueang Phichit District",
+    "type": "DISTRICT",
+    "province": "Phichit"
+  },
+  "เมืองเพชรบูรณ์": {
+    "en": "Mueang Phetchabun District",
+    "type": "DISTRICT",
+    "province": "Phetchabun"
+  },
+  "เมืองราชบุรี": {
+    "en": "Mueang Ratchaburi District",
+    "type": "DISTRICT",
+    "province": "Ratchaburi"
+  },
+  "เมืองกาญจนบุรี": {
+    "en": "Mueang Kanchanaburi District",
+    "type": "DISTRICT",
+    "province": "Kanchanaburi"
+  },
+  "เมืองสุพรรณบุรี": {
+    "en": "Mueang Suphan Buri District",
+    "type": "DISTRICT",
+    "province": "Suphan Buri"
+  },
+  "เมืองนครปฐม": {
+    "en": "Mueang Nakhon Pathom District",
+    "type": "DISTRICT",
+    "province": "Nakhon Pathom"
+  },
+  "เมืองสมุทรสาคร": {
+    "en": "Mueang Samut Sakhon District",
+    "type": "DISTRICT",
+    "province": "Samut Sakhon"
+  },
+  "เมืองสมุทรสงคราม": {
+    "en": "Mueang Samut Songkhram District",
+    "type": "DISTRICT",
+    "province": "Samut Songkhram"
+  },
+  "เมืองเพชรบุรี": {
+    "en": "Mueang Phetchaburi District",
+    "type": "DISTRICT",
+    "province": "Phetchaburi"
+  },
+  "เมืองประจวบคีรีขันธ์": {
+    "en": "Mueang Prachuap Khiri Khan District",
+    "type": "DISTRICT",
+    "province": "Prachuap Khiri Khan"
+  },
+  "เมืองนครศรีธรรมราช": {
+    "en": "Mueang Nakhon Si Thammarat District",
+    "type": "DISTRICT",
+    "province": "Nakhon Si Thammarat"
+  },
+  "เมืองกระบี่": {
+    "en": "Mueang Krabi District",
+    "type": "DISTRICT",
+    "province": "Krabi"
+  },
+  "เมืองพังงา": {
+    "en": "Mueang Phang Nga District",
+    "type": "DISTRICT",
+    "province": "Phang Nga"
+  },
+  "เมืองภูเก็ต": {
+    "en": "Mueang Phuket District",
+    "type": "DISTRICT",
+    "province": "Phuket"
+  },
+  "เมืองสุราษฎร์ธานี": {
+    "en": "Mueang Surat Thani District",
+    "type": "DISTRICT",
+    "province": "Surat Thani"
+  },
+  "เมืองระนอง": {
+    "en": "Mueang Ranong District",
+    "type": "DISTRICT",
+    "province": "Ranong"
+  },
+  "เมืองชุมพร": {
+    "en": "Mueang Chumphon District",
+    "type": "DISTRICT",
+    "province": "Chumphon"
+  },
+  "เมืองสงขลา": {
+    "en": "Mueang Songkhla District",
+    "type": "DISTRICT",
+    "province": "Songkhla"
+  },
+  "เมืองสตูล": {
+    "en": "Mueang Satun District",
+    "type": "DISTRICT",
+    "province": "Satun"
+  },
+  "เมืองตรัง": {
+    "en": "Mueang Trang District",
+    "type": "DISTRICT",
+    "province": "Trang"
+  },
+  "เมืองพัทลุง": {
+    "en": "Mueang Phatthalung District",
+    "type": "DISTRICT",
+    "province": "Phatthalung"
+  },
+  "เมืองปัตตานี": {
+    "en": "Mueang Pattani District",
+    "type": "DISTRICT",
+    "province": "Pattani"
+  },
+  "เมืองยะลา": {
+    "en": "Mueang Yala District",
+    "type": "DISTRICT",
+    "province": "Yala"
+  },
+  "เมืองนราธิวาส": {
+    "en": "Mueang Narathiwat District",
+    "type": "DISTRICT",
+    "province": "Narathiwat"
+  }
+}

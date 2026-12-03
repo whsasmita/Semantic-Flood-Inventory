@@ -232,12 +232,11 @@ def build_hierarchical_candidate_queries(
             queries.append((f"{clean_stem_th}, China", "THAI_FOREIGN", 0.90))
         return queries
 
-    # Case B: Foreign Toponym Guard
+    # Case B: Foreign Toponym Guard — never fall back a foreign city/region to a Thai province!
     if clean_stem_en.lower() in KNOWN_FOREIGN_TOPONYMS:
-        if clean_parents:
-            fallback_q = f"{', '.join(clean_parents)}, Thailand"
-            queries.append((fallback_q, "PARENT_FALLBACK", 0.70))
-        return queries
+        return []
+
+    category = (node.get('category') or 'GENERAL_LOCATION').upper()
 
     # 1. Tier 1: Exact Hierarchical Query (English)
     en_variants = expand_transliteration_variants(clean_stem_en)
@@ -262,19 +261,22 @@ def build_hierarchical_candidate_queries(
         if clean_raw_path and clean_raw_path not in [q[0] for q in queries]:
             queries.append((clean_raw_path, "RAW_PATH", 0.85))
 
-    # 4. Tier 4: Intermediate Administrative Fallbacks
-    if len(clean_parents) >= 2:
-        # Node has both District and Province: Fallback to District
+    # 4. Tier 4: Intermediate Administrative Fallbacks (only for genuine Thai micro-units with District parent)
+    if len(clean_parents) >= 2 and category in ('SUBDISTRICT', 'VILLAGE', 'CANAL', 'HYDRO_BODY', 'INFRASTRUCTURE'):
         district_q = f"Amphoe {clean_parents[0]}, {clean_parents[1]}, Thailand"
         queries.append((district_q, "DISTRICT_FALLBACK", 0.70))
         district_clean_q = f"{clean_parents[0]}, {clean_parents[1]}, Thailand"
         queries.append((district_clean_q, "DISTRICT_FALLBACK", 0.68))
 
-    # 5. Tier 5: Province Fallback
-    if clean_parents:
+    # 5. Tier 5: Province Fallback — allowed for PROVINCE nodes and authentic Thai-script micro-units (SUBDISTRICT/VILLAGE/CANAL),
+    # never for unverified Track-2 English GENERAL_LOCATIONs or unverified DISTRICT strings
+    if category == 'PROVINCE' and clean_stem_en:
+        prov_q = f"{clean_stem_en}, Thailand"
+        queries.append((prov_q, "PROVINCE_FALLBACK", 0.85))
+    elif clean_parents and clean_stem_th and category in ('SUBDISTRICT', 'VILLAGE', 'CANAL', 'HYDRO_BODY', 'INFRASTRUCTURE'):
         prov_name = clean_parents[-1]
         prov_q = f"{prov_name}, Thailand"
-        queries.append((prov_q, "PROVINCE_FALLBACK", 0.50))
+        queries.append((prov_q, "PARENT_FALLBACK", 0.60))
 
     # Deduplicate while preserving priority order
     seen = set()
@@ -310,13 +312,11 @@ def save_cache(cache: Dict[str, Any], cache_file: str):
 
 
 def resolve_offline_province_fallback(node: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-    """Resolves coordinates using pre-verified 77 Thailand Province Centroids when offline."""
-    parent_path = node.get('parent_path', [])
+    """Resolves coordinates using pre-verified 77 Thailand Province Centroids strictly for PROVINCE nodes."""
+    if (node.get('category') or '').upper() != 'PROVINCE':
+        return None
     text_en = node.get('text_en', '')
-
     candidate_provinces = []
-    if parent_path:
-        candidate_provinces.append(strip_admin_affixes(parent_path[-1]))
     if text_en:
         candidate_provinces.append(strip_admin_affixes(text_en))
 

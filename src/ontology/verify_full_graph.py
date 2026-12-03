@@ -107,11 +107,12 @@ FOREIGN_ARTICLES = {3, 4, 37, 158, 196, 300, 322, 672, 674, 678, 680, 692}
 
 q2 = """
 PREFIX flood: <http://example.org/ontology/flood#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT ?event ?rel ?loc ?nameEn ?addr WHERE {
     { ?event flood:hasLocation_Flood ?loc . BIND("hasLocation_Flood" AS ?rel) }
     UNION
     { ?event flood:hasLocation_Evacuation ?loc . BIND("hasLocation_Evacuation" AS ?rel) }
-    ?loc flood:nameEn ?nameEn .
+    ?loc rdfs:label ?nameEn .
     OPTIONAL { ?loc flood:formattedAddress ?addr . }
     ?event flood:articleId ?aid .
 }

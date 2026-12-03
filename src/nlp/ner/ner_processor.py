@@ -74,11 +74,19 @@ FORBIDDEN_NER_LOCS = {
     "hospital", "school", "market", "mall", "center",
     "north", "south", "east", "west", "northern", "southern", "eastern", "western", "central",
     "government", "ministry", "department", "bureau", "committee", "parliament", "senate", "cabinet",
-    # Known Helsinki-NLP mistranslation artifacts (real-world places outside
-    # Thailand that show up because the model hallucinated a substitute for
-    # an untranslatable Thai proper noun):
+    # Macro / non-specific regions & oceans
+    "thailand", "kingdom of thailand", "gulf of thailand", "andaman sea", "pacific ocean",
+    "indian ocean", "south china sea", "northern province", "southern province",
+    "northern thailand", "southern thailand", "central thailand", "northeast thailand",
+    "northeastern thailand", "isan", "drainage basin", "melwater areas", "old town",
+    "2nd ward", "seventh street", "central court house", "oolong conference hall",
+    "autonomous region", "autonomous region of",
+    # Known NLLB / Helsinki-NLP mistranslation & foreign artifacts:
     "yangtze", "yangtze river", "yangtze gorge", "great wall", "beijing",
-    "china", "the great wall",
+    "china", "the great wall", "xiamen", "guangdong", "chongqing", "jiangsu",
+    "nanjing", "jining", "zhejiang", "taipei", "taiwan", "nagano", "nagano prefecture",
+    "naga county", "punanegara", "punanegara county", "pyongyang", "ostrava", "ossetia",
+    "sri lanka", "maharashtra", "hue", "tabrik", "panjiang", "lunglung", "bonbon",
 }
 
 # ---------------------------------------------------------------------------
@@ -344,13 +352,39 @@ def process_loc_entities(raw_ner: list) -> list:
     ]
 
 
+def _canonical_loc_key(name: str) -> str:
+    """Space-, hyphen-, and affix-insensitive key for deduplicating Track 1 vs Track 2 toponyms."""
+    if not name:
+        return ""
+    s = re.sub(
+        r'\b(?:province|district|subdistrict|village|community|municipality|metropolitan|'
+        r'city|county|prefecture|amphoe|amphur|tambon|muban|ban|mueang|muang|river|canal|basin)\b',
+        '',
+        name,
+        flags=re.I,
+    )
+    return re.sub(r'[^a-z0-9]', '', s.lower())
+
+
+def clean_track2_span(word: str) -> str:
+    """Clean punctuation artifacts, trailing noise markers, and glued facility suffixes from BERT NER spans."""
+    if not word:
+        return ""
+    w = re.sub(r"\s*'\s*s\b", "'s", word.strip())
+    w = re.sub(r'[#*@]+', '', w)
+    w = re.sub(r'\s+[XZ]\s*$', '', w)
+    w = re.sub(r'^(?:the|at|in|of|from)\s+', '', w, flags=re.I)
+    w = re.sub(r'\s+(?:of|in|at|after|before)$', '', w, flags=re.I)
+    w = re.sub(r'\s+', ' ', w).strip(' .,;:-/()[]"\'')
+    return w
+
+
 def fuse_dual_track_locations(thai_text: str, track2_locs: list) -> tuple[list, list, list]:
     """
     Dual-Track Entity Fusion (Track 3):
     - Track 1 (Thai): Lokasi diekstrak langsung dari teks Thai asli via gazetteer + transliterasi RTGS.
     - Track 2 (English): Lokasi diekstrak via dslim/bert-base-NER dari teks terjemahan Inggris.
-    - Track 3 (Fusion): Menggabungkan kedua track, dengan memprioritaskan Track 1 untuk memastikan
-      akurasi toponim administratif Thailand dan menghindari distorsi terjemahan.
+    - Track 3 (Fusion): Menggabungkan kedua track secara ketat (space/hyphen-insensitive) dengan memprioritaskan Track 1.
     """
     track1_ents = extract_thai_locations(thai_text)
     fused = []
@@ -359,8 +393,9 @@ def fuse_dual_track_locations(thai_text: str, track2_locs: list) -> tuple[list, 
     # 1. Prioritaskan seluruh entitas Track 1 Thai Gazetteer
     for ent in track1_ents:
         en_name = ent["text_en"]
-        norm_key = re.sub(r'\b(?:province|district|subdistrict|village|river|canal|basin)\b', '', en_name, flags=re.I).strip().lower()
-        seen_keys.add(norm_key)
+        norm_key = _canonical_loc_key(en_name)
+        if norm_key:
+            seen_keys.add(norm_key)
         fused.append({
             "word":         en_name,
             "text_th":      ent["text_th"],
@@ -371,21 +406,27 @@ def fuse_dual_track_locations(thai_text: str, track2_locs: list) -> tuple[list, 
             "track":        "TRACK_1_THAI_GAZETTEER",
         })
 
-    # 2. Tambahkan entitas Track 2 English BERT NER yang valid & non-duplikat (mis. lokasi internasional/non-gazetteer)
+    # 2. Tambahkan entitas Track 2 English BERT NER yang bersih & non-duplikat
     for ent in track2_locs:
-        word = ent["word"].strip()
-        norm_word = re.sub(r'\b(?:province|district|subdistrict|village|river|canal|basin)\b', '', word, flags=re.I).strip().lower()
-        if norm_word and norm_word not in seen_keys and len(norm_word) >= 3:
-            seen_keys.add(norm_word)
-            fused.append({
-                "word":         word,
-                "text_th":      "",
-                "category":     "GENERAL_LOCATION",
-                "entity_group": "LOC",
-                "score":        round(float(ent.get("score", 0.8)), 4),
-                "source":       "BERT_NER",
-                "track":        "TRACK_2_ENGLISH_NER",
-            })
+        word = clean_track2_span(ent["word"])
+        if not word or word.lower() in FORBIDDEN_NER_LOCS:
+            continue
+        norm_word = _canonical_loc_key(word)
+        if not norm_word or len(norm_word) < 3 or norm_word in seen_keys:
+            continue
+        # Skip merged spans that already contain an extracted Track 1 stem + province
+        if any(len(k) >= 5 and k in norm_word for k in seen_keys):
+            continue
+        seen_keys.add(norm_word)
+        fused.append({
+            "word":         word,
+            "text_th":      "",
+            "category":     "GENERAL_LOCATION",
+            "entity_group": "LOC",
+            "score":        round(float(ent.get("score", 0.8)), 4),
+            "source":       "BERT_NER",
+            "track":        "TRACK_2_ENGLISH_NER",
+        })
 
     return fused, track1_ents, track2_locs
 
